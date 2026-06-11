@@ -18,11 +18,11 @@ def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Connectio
         cur.execute(query, (user_credentials.username,))
         user : schemas.UserResponse | None = cur.fetchone()
         if user is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Invalid Credentials")
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
         
         # Verify the provided password against the stored hashed password
         if not verify_password(user_credentials.password, user.password):
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Invalid Credentials")
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
         
         cur.execute("SELECT name FROM roles WHERE id = %s;", (user.role_id,))
         role = cur.fetchone()

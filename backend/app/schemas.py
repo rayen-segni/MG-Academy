@@ -5,7 +5,6 @@ class User(BaseModel):
     first_name: str
     last_name: str
     email: EmailStr
-    role_id: int
 
     model_config = {
         "from_attributes": True
@@ -25,6 +24,7 @@ class UserUpdate(User):
 class UserResponse(User):
     id: int
     is_active: bool
+    role: str
 
 class Token(BaseModel):
     access_token: str

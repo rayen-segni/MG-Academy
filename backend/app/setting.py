@@ -7,6 +7,9 @@ class Settings(BaseSettings):
     DATABASE_NAME: str
     DATABASE_USERNAME: str
     DATABASE_PASSWORD: str
+    SECRET_KEY: str
+    ALGORITHM: str
+    ACCESS_TOKEN_EXPIRE_MINUTES: int
 
     # Tells Pydantic to read directly from your .env file
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")

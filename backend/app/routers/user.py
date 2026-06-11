@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from psycopg import Connection
-from app.database import get_db
-from ..schemas import UserResponse, UserCreate, UserUpdate
+
+from app import oauth2
+from .. import schemas, database, oauth2
+from app.utils import hash_password 
 
 
 router = APIRouter(
@@ -10,18 +12,18 @@ router = APIRouter(
 )
 
 
-@router.get("/{id}", response_model=UserResponse)
-def get_one_user(id: int, db: Connection = Depends(get_db)):
+@router.get("/{id}", response_model=schemas.UserResponse)
+def get_one_user(id: int, db: Connection = Depends(database.get_db)):
     with db.cursor() as cur:
         cur.execute("SELECT * FROM users WHERE id = %s;", (id,))
-        user : UserResponse | None = cur.fetchone()
+        user : schemas.UserResponse | None = cur.fetchone()
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
         return {"result": user}
 
 
-@router.get("/", response_model=list[UserResponse])
-def get_users(db: Connection = Depends(get_db), limit: int = 10, offset: int = 0, search: str | None = None):
+@router.get("/", response_model=list[schemas.UserResponse])
+def get_users(db: Connection = Depends(database.get_db), limit: int = 10, offset: int = 0, search: str | None = None):
     with db.cursor() as cur:
         if search is not None:
             query = "SELECT * FROM users WHERE first_name ILIKE %s OR last_name ILIKE %s OR email ILIKE %s LIMIT %s OFFSET %s;"
@@ -37,8 +39,11 @@ def get_users(db: Connection = Depends(get_db), limit: int = 10, offset: int = 0
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
-def create_user(user: UserCreate, db: Connection = Depends(get_db)):
+def create_user(user: schemas.UserCreate, db: Connection = Depends(database.get_db), current_user: schemas.TokenData = Depends(oauth2.get_current_user)):
+    if current_user.role_id != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only admins can create new users")
 
+    # Check if a user with the same email already exists
     query = "SELECT id FROM users WHERE email = %s;"
     with db.cursor() as cur:
         cur.execute(query, (user.email,))
@@ -46,12 +51,19 @@ def create_user(user: UserCreate, db: Connection = Depends(get_db)):
         if existing_user is not None:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"User with email {user.email} already exists")
 
+    # If a role_id was provided, check if it exists in the roles table
     if user.role_id is not None:
         with db.cursor() as cur:
             cur.execute("SELECT id FROM roles WHERE id = %s;", (user.role_id,))
             role = cur.fetchone()
             if role is None:
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Role with id {user.role_id} does not exist")
+    
+    # Hash the password before storing it in the database
+    hashed_password = hash_password(user.password)
+    user.password = hashed_password
+
+
     with db.cursor() as cur:
         cur.execute(
             "INSERT INTO users (first_name, last_name, email, password, role_id) VALUES (%s, %s, %s, %s, %s) RETURNING id;",
@@ -64,7 +76,7 @@ def create_user(user: UserCreate, db: Connection = Depends(get_db)):
 
 
 @router.put("/{id}")
-def update_user(id: int, user_data: UserUpdate, db: Connection = Depends(get_db)):
+def update_user(id: int, user_data: schemas.UserUpdate, db: Connection = Depends(database.get_db)):
     query = "SELECT * FROM users WHERE id = %s;"
     with db.cursor() as cur:
         cur.execute(query, (id,))
@@ -98,13 +110,13 @@ def update_user(id: int, user_data: UserUpdate, db: Connection = Depends(get_db)
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_user(id: int, db: Connection = Depends(get_db)):
+def delete_user(id: int, db: Connection = Depends(database.get_db)):
     query = "DELETE FROM users WHERE id = %s;"
     with db.cursor() as cur:
         cur.execute(query, (id,))
         deleted_rows = cur.rowcount
         db.commit()
-
+        # If no rows were deleted, it means the user with the given ID does not exist
         if deleted_rows == 0:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"User with id {id} does not exist")
         

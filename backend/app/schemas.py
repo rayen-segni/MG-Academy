@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 
-
+# User schemas for request and response validation
 class User(BaseModel):
     first_name: str
     last_name: str
@@ -26,5 +26,10 @@ class UserResponse(User):
     id: int
     is_active: bool
 
+class Token(BaseModel):
+    access_token: str
+    token_type: str
 
-
+class TokenData(BaseModel):
+    user_id: str | None = None
+    role_id: str | None = None

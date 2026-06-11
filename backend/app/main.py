@@ -1,17 +1,17 @@
-from fastapi import FastAPI, Depends, HTTPException
-from psycopg import Connection
-from app.database import get_db
+from fastapi import FastAPI
+from .routers import user
 
 app = FastAPI()
 
-@app.get("/")
-def root():
-    return {"message": "Hello World !"}
+app.include_router(user.router)
 
-@app.get("/version")
-def version(db: Connection = Depends(get_db)):
-    with db.cursor() as cur:
-        cur.execute("SELECT * FROM alembic_version;")
-        row = cur.fetchall()
-        return {"version": row[0][0]}
+@app.get("/v1")
+def root():
+    return {"message": "Welcome to the API v1!"}
+
+
+
+
+
+
 

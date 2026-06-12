@@ -26,12 +26,12 @@ def verify_access_token(token: str, credentials_exception):
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user_id: str = payload.get("user_id")
-        role_id: str = payload.get("role_id")
+        role: str = payload.get("role")
 
-        if user_id is None or role_id is None:
+        if user_id is None or role is None:
             raise credentials_exception
         
-        token_data = schemas.TokenData(user_id=user_id, role_id=role_id)
+        token_data = schemas.TokenData(user_id=user_id, role=role)
     except JWTError:
         raise credentials_exception
     

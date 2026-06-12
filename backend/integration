@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+read -r -e "Write comment on the following code changes: " comment
+
+git add .
+
+git commit -m "$comment"
+
+read -r -e "Enter the name of the remote branch to push to: " branch
+
+git push origin "$branch"
+

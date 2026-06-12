@@ -23,7 +23,7 @@ def get_one_user(id: int,
 
     with db.cursor() as cur:
         query = """
-                SELECT u.id, u.first_name, u.last_name, u.email, u.is_active, r.name AS role 
+                SELECT u.id, u.first_name, u.last_name, u.email, u.phone, u.is_active, r.name AS role 
                 FROM users u
                 INNER JOIN roles r ON u.role_id = r.id
                 WHERE u.id = %s;
@@ -48,7 +48,7 @@ def get_users(db: Connection = Depends(database.get_db),
         if search is not None:
             # 1. Use INNER JOIN to map role_id to r.name, aliased as 'role'
             query = """
-                SELECT u.id, u.first_name, u.last_name, u.email, u.is_active, r.name AS role 
+                SELECT u.id, u.first_name, u.last_name, u.email, u.phone, u.is_active, r.name AS role 
                 FROM users u
                 INNER JOIN roles r ON u.role_id = r.id
                 WHERE u.first_name ILIKE %s OR u.last_name ILIKE %s OR u.email ILIKE %s 
@@ -59,7 +59,7 @@ def get_users(db: Connection = Depends(database.get_db),
         else:
             # 2. Replicated INNER JOIN for the default pagination view
             query = """
-                SELECT u.id, u.first_name, u.last_name, u.email, u.is_active, r.name AS role 
+                SELECT u.id, u.first_name, u.last_name, u.email, u.phone, u.is_active, r.name AS role 
                 FROM users u
                 INNER JOIN roles r ON u.role_id = r.id
                 LIMIT %s OFFSET %s;
@@ -80,9 +80,9 @@ def create_user(user: schemas.UserCreate,
 
     with db.cursor() as cur:
         try:
-            query = """INSERT INTO users (first_name, last_name, email, password)
-                    VALUES (%s, %s, %s, %s) RETURNING id;"""
-            cur.execute(query, (user.first_name, user.last_name, user.email, user.password))
+            query = """INSERT INTO users (first_name, last_name, email, phone, password)
+                    VALUES (%s, %s, %s, %s, %s) RETURNING id;"""
+            cur.execute(query, (user.first_name, user.last_name, user.email, user.phone, user.password))
             new_user = cur.fetchone()
             db.commit() # Commit changes if the insert succeeds
             return new_user
@@ -144,7 +144,7 @@ def update_user(id: int,
     table_name="users", 
     data=update_dict, 
     id_val=id,
-    returning_fields="id, first_name, last_name, email, is_active, (SELECT name FROM roles WHERE id = role_id) AS role"
+    returning_fields="id, first_name, last_name, email, phone, is_active, (SELECT name FROM roles WHERE id = role_id) AS role"
 )
     
     try:

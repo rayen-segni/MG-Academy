@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Response
 from psycopg import Connection
 from psycopg.errors import UniqueViolation
-
 from app import oauth2
 from .. import schemas, database, oauth2
 from app.utils import check_id_exists, hash_password, build_update_query

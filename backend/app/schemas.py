@@ -41,9 +41,13 @@ class TokenData(BaseModel):
 # Course schemas
 class Course(BaseModel):
     title: str
+    slug : str
     description: str
     price: float
     duration: int
+    is_published : bool
+    display_order: int
+    thumbnail_url : str
 
     model_config = {
         "from_attributes": True
@@ -59,4 +63,8 @@ class CourseUpdate(Course):
     duration: Optional[int] = None
     is_published: Optional[bool] = None
     display_order: Optional[int] = None
-    
+    thumbnail_url: Optional[str] = None
+
+
+class CourseResponse(Course):
+    pass

@@ -54,7 +54,9 @@ def create_certificate_admin(
                 "issued_at": row["issued_at"],
                 "status": row["status"],
                 "pdf_url": row["pdf_url"],
-                "certification_url": path
+                "certification_url": path,
+                "certificate_code": cert_code,
+                
             }
 
         except UniqueViolation:

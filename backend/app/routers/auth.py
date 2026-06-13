@@ -15,7 +15,7 @@ router = APIRouter(
 def login(user_credentials: OAuth2PasswordRequestForm = Depends(),
             db: Connection = Depends(database.get_db)):
     
-    query = """SELECT u.id id, u.password password, r.name role
+    query = """SELECT u.id id, u.password password, u.is_active, r.name role
     FROM users u 
     INNER JOIN roles r ON r.id = u.role_id 
     WHERE email = %s;
@@ -29,6 +29,9 @@ def login(user_credentials: OAuth2PasswordRequestForm = Depends(),
         # Verify the provided password against the stored hashed password
         if not verify_password(user_credentials.password, user.password):
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
+        
+        if not user.is_active:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="User is not active")
         
 
         access_token = oauth2.create_access_token(data={"user_id": user.id, "role": user.role})

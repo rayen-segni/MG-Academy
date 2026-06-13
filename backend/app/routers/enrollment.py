@@ -6,6 +6,7 @@ from psycopg.rows import dict_row
 from app import oauth2, database, schemas
 
 
+
 router = APIRouter(
     prefix="/v1/enrollment",
     tags=["Course Enrollment"],
@@ -116,6 +117,38 @@ def enroll_from_user(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="You are already enrolled in this course."
             )
+
+@router.get("/admin", response_model=list[schemas.EnrollmentAdminListItem])
+def get_enrollments_for_admin(
+    db: Connection = Depends(database.get_db),
+    limit: int = 10,
+    offset: int = 0,
+    current_user: schemas.TokenData = Depends(oauth2.get_current_user),
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins can view enrollments",
+        )
+
+    with db.cursor(row_factory=dict_row) as cur:
+        cur.execute(
+            """
+            SELECT
+                c.title AS course_title,
+                ce.user_id AS user_id,
+                ce.enrolled_at AS enrolled_at
+            FROM course_enrollments ce
+            INNER JOIN courses c ON c.id = ce.course_id
+            ORDER BY ce.enrolled_at DESC, ce.user_id ASC
+            LIMIT %s OFFSET %s;
+            """,
+            (limit, offset),
+        )
+        rows = cur.fetchall()
+
+    return rows
+
 
 @router.delete("/", status_code=status.HTTP_204_NO_CONTENT)
 def delete_enrollment(

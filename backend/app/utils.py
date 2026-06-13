@@ -1,4 +1,11 @@
 import bcrypt
+from uuid import uuid4
+import qrcode
+from qrcode.image.base import BaseImage
+import os
+from datetime import datetime
+from app.setting import settings
+
 
 def hash_password(plain_password: str) -> str:
     
@@ -44,3 +51,36 @@ def check_id_exists(table_name: str, id_val: int, db):
         cur.execute(query, (id_val,))
         existing_id = cur.fetchone()
         return existing_id is not None
+
+
+
+BASE_URL = "http://127.0.0.1:8000"
+
+
+def generate_certificate_code() -> str:
+    """1. Generates a unique certificate code using UUID v4."""
+    return uuid4().hex
+
+
+def generate_verification_url(certificate_code: str) -> str:
+    """2. Generates the verification public URL string based on the certificate code."""
+    return f"{BASE_URL}/certificates/verify/{certificate_code}"
+
+
+def generate_qr_image(url: str) -> BaseImage:
+    """3. Generates a QR code image from a given URL and returns the PIL/Image object."""
+    return qrcode.make(url)
+
+def generate_img_path(course_id: int, user_id: int) -> str:
+    """4. Saves the QR image to the specified path and returns the file path."""
+    folder = settings.CERT_QR_FOLDER
+    os.makedirs(folder, exist_ok=True)
+    
+    # Keeping your original hourly-timestamped filename structure
+    filename = f"{course_id}-{user_id}-{datetime.utcnow().strftime('%Y-%m-%d-%H')}.png"
+    file_path = os.path.join(folder, filename)
+
+    return file_path
+
+def save_qr_image(img: BaseImage, path: str):
+    img.save(path)

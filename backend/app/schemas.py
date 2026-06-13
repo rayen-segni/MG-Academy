@@ -69,3 +69,23 @@ class CourseUpdate(Course):
 
 class CourseResponse(Course):
     pass
+
+class Enrollment(BaseModel):
+    course_id : int
+
+class EnrollFromUser(Enrollment):
+    pass
+
+class EnrollFromAdmin(Enrollment):
+    user_id : int
+
+class DeleteEnrollment(Enrollment):
+    user_id: int
+
+class EnrollmentResponse(BaseModel):
+    first_name: str
+    last_name: str
+    title : str
+    
+
+

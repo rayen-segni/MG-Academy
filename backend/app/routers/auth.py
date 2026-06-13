@@ -12,7 +12,8 @@ router = APIRouter(
 )
 
 @router.post("/", status_code=status.HTTP_200_OK)
-def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Connection = Depends(database.get_db)):
+def login(user_credentials: OAuth2PasswordRequestForm = Depends(),
+            db: Connection = Depends(database.get_db)):
     
     query = """SELECT u.id id, u.password password, r.name role
     FROM users u 

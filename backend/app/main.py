@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from .routers import user, auth, course, enrollment, certificate
+from .routers import user, auth, course, enrollment, certificate, news
 
 
 app = FastAPI()
@@ -9,6 +9,7 @@ app.include_router(user.router)
 app.include_router(course.router)
 app.include_router(enrollment.router)
 app.include_router(certificate.router)
+app.include_router(news.router)
 
 
 @app.get("/v1")

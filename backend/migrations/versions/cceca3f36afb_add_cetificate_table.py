@@ -30,8 +30,8 @@ def upgrade() -> None:
         pdf_url VARCHAR(255) NOT NULL,
         certification_url VARCHAR(255) NOT NULL,
         PRIMARY KEY (user_id, course_id),
-        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
-        FOREIGN KEY (course_id) REFERENCES courses (id) ON DELETE CASCADE ON UPDATE CASCADE,
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL ON UPDATE CASCADE,
+        FOREIGN KEY (course_id) REFERENCES courses (id) ON DELETE SET NULL ON UPDATE CASCADE,
         CHECK (status IN ('valid', 'revoked'))
     )
     """)

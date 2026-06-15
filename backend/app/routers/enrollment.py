@@ -135,6 +135,7 @@ def get_enrollments_for_admin(
         cur.execute(
             """
             SELECT
+                ce.course_id AS course_id,
                 c.title AS course_title,
                 ce.user_id AS user_id,
                 ce.enrolled_at AS enrolled_at
@@ -178,3 +179,4 @@ def delete_enrollment(
 
     return None
 
+#Add Enroolment endpoint to show history for users

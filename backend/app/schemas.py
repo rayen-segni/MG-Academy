@@ -46,6 +46,7 @@ class TokenData(BaseModel):
 
 # Course schemas
 class Course(BaseModel):
+    id : int
     title: str
     slug: str
     description: str
@@ -77,6 +78,7 @@ class CourseUpdate(Course):
 class CourseResponse(Course):
     pass
 
+# Enrollments
 
 class Enrollment(BaseModel):
     course_id: int
@@ -100,7 +102,7 @@ class EnrollmentResponse(BaseModel):
     title: str
 
 
-class EnrollmentAdminListItem(BaseModel):
+class EnrollmentAdminListItem(Enrollment):
     course_title: str
     user_id: int
     enrolled_at: datetime
@@ -136,4 +138,74 @@ class CertificateUpdate(CertificateBase):
     course_id: int
     status: Optional[Literal['valid', 'revoked']] = None
     pdf_url: Optional[str] = None
+
+# News
+
+class News(BaseModel):
+    title: str
+    slug: str
+    content: str
+    cover_image: str
+    course_id: Optional[int] = None
+    published_at: Optional[datetime] = None
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class NewsCreate(News):
+    published: bool = False
+    display_order: int = 0
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class NewsUpdate(BaseModel):
+    title: Optional[str] = None
+    slug: Optional[str] = None
+    content: Optional[str] = None
+    cover_image: Optional[str] = None
+    course_id: Optional[int] = None
+    published: Optional[bool] = None
+    published_at: Optional[datetime] = None
+    display_order: Optional[int] = None
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class NewsResponseAdmin(BaseModel):
+    id: int
+    title: str
+    slug: str
+    content: str
+    cover_image: str
+    published: bool
+    published_at: Optional[datetime] = None
+    display_order: int
+    course_id: Optional[int] = None
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class NewsResponseUser(BaseModel):
+    id: int
+    title: str
+    slug: str
+    cover_image: str
+    published_at: Optional[datetime] = None
+    display_order: int
+    course_id: Optional[int] = None
+
+    model_config = {
+        "from_attributes": True
+    }
 

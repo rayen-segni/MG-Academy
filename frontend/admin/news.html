@@ -262,6 +262,33 @@
             };
         };
     </script>
+        <!-- Dependency Scripts Loader -->
+    <script type=module>
+        import { CONFIG } from "../config.js";
+        import { storage } from "../utils/storage.js";
+        import { helpers } from "../utils/helpers.js";
+        import { validators } from "../utils/validators.js";
+        import { notifications } from "../utils/notifications.js";
+
+        import { tokenManager } from "../scripts/tokenManager.js";
+        import { routeGuard } from "../scripts/routeGuard.js";
+        import { apiClient } from "../services/apiClient.js";
+        import { authService } from "../services/authService.js";
+
+        import { appStore } from "../stores/appStore.js";
+        import { authStore } from "../stores/authStore.js";
+        import { authBootstrap } from "../scripts/auth.js";
+
+        // Register Alpine stores on initialization
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('app', appStore);
+            Alpine.store('auth', authStore);
+
+            // Bootstrap Auth (checks sessions and guards active route)
+            authBootstrap();
+        });
+    </script>
+
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>

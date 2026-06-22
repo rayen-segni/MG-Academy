@@ -1,21 +1,169 @@
 <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200" x-data>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex items-center space-x-8">
-                <!-- Logo -->
-                <a :href="helpers.getBasePath() + '/index.html'" class="flex-shrink-0 flex items-center space-x-2">
-                    <img :src="helpers.getBasePath() + '/assets/logo.png'" alt="MG Academy Logo" class="h-9 w-auto">
-                    <span class="font-bold text-xl tracking-tight text-slate-800">MG-Academy</span>
-                </a>
+        <div class="flex justify-between items-center h-20">
+            <!-- Left: Logo -->
+            <a :href="helpers.getBasePath() + '/index.html'" class="flex-shrink-0 flex items-center space-x-2">
+                <img :src="helpers.getBasePath() + '/assets/logo.png'" alt="MG Academy Logo" class="h-11 w-auto">
+                <span class="font-bold text-xl tracking-tight text-slate-800">MG-Academy</span>
+            </a>
+            
+            <!-- Center: Public Navigation Links -->
+            <div class="hidden md:flex flex-grow justify-center items-center space-x-6">
+                <!-- Home -->
+                <a :href="helpers.getBasePath() + '/index.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Home</a>
                 
-                <!-- Public Navigation Links -->
-                <div class="hidden md:flex space-x-1">
-                    <a :href="helpers.getBasePath() + '/pages/catalog.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Catalog</a>
-                    <a :href="helpers.getBasePath() + '/pages/news.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">News</a>
-                    <a :href="helpers.getBasePath() + '/pages/verify.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Verify Cert</a>
-                    <a :href="helpers.getBasePath() + '/pages/about.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
-                    <a :href="helpers.getBasePath() + '/pages/contact.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Contact</a>
+                <!-- Courses Dropdown -->
+                <div class="relative" 
+                     x-data="{ 
+                         open: false, 
+                         items: [], 
+                         loading: false,
+                         async fetchCourses() {
+                             if (this.items.length > 0) return;
+                             this.loading = true;
+                             try {
+                                 const basePath = helpers.getBasePath();
+                                 const module = await import(basePath + '/services/courseService.js');
+                                 const data = await module.courseService.getCourses({ limit: 4 });
+                                 this.items = data || [];
+                             } catch(err) {
+                                 console.error('Dropdown courses fetch failed', err);
+                             } finally {
+                                 this.loading = false;
+                             }
+                         }
+                     }" 
+                     @mouseenter="open = true; fetchCourses();" 
+                     @mouseleave="open = false">
+                    
+                    <a :href="helpers.getBasePath() + '/pages/catalog.html'" 
+                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </a>
+
+                    <!-- Dropdown Panel -->
+                    <div x-show="open" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 translate-y-1"
+                         style="display: none;"
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 z-50">
+                         
+                         <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Featured Courses</div>
+                         
+                         <template x-if="loading">
+                             <div class="flex items-center justify-center py-4">
+                                 <i class="fa-solid fa-spinner animate-spin text-indigo-500"></i>
+                             </div>
+                         </template>
+                         
+                         <template x-if="!loading && items.length > 0">
+                             <div class="space-y-1">
+                                 <template x-for="course in items" :key="course.id">
+                                     <a :href="helpers.getBasePath() + '/pages/course-details.html?slug=' + course.slug" 
+                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
+                                         <div class="text-sm font-bold text-slate-800 truncate" x-text="course.title"></div>
+                                         <div class="text-xs text-slate-500 truncate" x-text="course.description"></div>
+                                     </a>
+                                 </template>
+                                 <hr class="border-slate-100 my-2">
+                                 <a :href="helpers.getBasePath() + '/pages/catalog.html'" 
+                                    class="block text-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition py-1">
+                                     View All Courses <i class="fa-solid fa-arrow-right ml-1"></i>
+                                 </a>
+                             </div>
+                         </template>
+                         
+                         <template x-if="!loading && items.length === 0">
+                             <div class="text-center text-xs text-slate-400 py-4">No courses available</div>
+                         </template>
+                    </div>
                 </div>
+
+                <!-- Services -->
+                <a :href="helpers.getBasePath() + '/pages/services.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Services</a>
+
+                <!-- News Dropdown -->
+                <div class="relative" 
+                     x-data="{ 
+                         open: false, 
+                         items: [], 
+                         loading: false,
+                         async fetchNews() {
+                             if (this.items.length > 0) return;
+                             this.loading = true;
+                             try {
+                                 const basePath = helpers.getBasePath();
+                                 const module = await import(basePath + '/services/newsService.js');
+                                 const data = await module.newsService.getNews({ limit: 4 });
+                                 this.items = data || [];
+                             } catch(err) {
+                                 console.error('Dropdown news fetch failed', err);
+                             } finally {
+                                 this.loading = false;
+                             }
+                         }
+                     }" 
+                     @mouseenter="open = true; fetchNews();" 
+                     @mouseleave="open = false">
+                    
+                    <a :href="helpers.getBasePath() + '/pages/news.html'" 
+                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+                        <span>News</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </a>
+
+                    <!-- Dropdown Panel -->
+                    <div x-show="open" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 translate-y-1"
+                         style="display: none;"
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 z-50">
+                         
+                         <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Latest Announcements</div>
+                         
+                         <template x-if="loading">
+                             <div class="flex items-center justify-center py-4">
+                                 <i class="fa-solid fa-spinner animate-spin text-indigo-500"></i>
+                             </div>
+                         </template>
+                         
+                         <template x-if="!loading && items.length > 0">
+                             <div class="space-y-1">
+                                 <template x-for="item in items" :key="item.id">
+                                     <a :href="helpers.getBasePath() + '/pages/news-details.html?slug=' + item.slug" 
+                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
+                                         <div class="text-sm font-bold text-slate-800 truncate" x-text="item.title"></div>
+                                         <div class="text-xs text-slate-500" x-text="item.published_at ? new Date(item.published_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : 'Recently'"></div>
+                                     </a>
+                                 </template>
+                                 <hr class="border-slate-100 my-2">
+                                 <a :href="helpers.getBasePath() + '/pages/news.html'" 
+                                    class="block text-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition py-1">
+                                     View All News <i class="fa-solid fa-arrow-right ml-1"></i>
+                                 </a>
+                             </div>
+                         </template>
+                         
+                         <template x-if="!loading && items.length === 0">
+                             <div class="text-center text-xs text-slate-400 py-4">No announcements</div>
+                         </template>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <a :href="helpers.getBasePath() + '/pages/contact.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+                
+                <!-- Who Us -->
+                <a :href="helpers.getBasePath() + '/pages/about.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Who Us</a>
             </div>
             
             <!-- Right area: Authentication controls -->

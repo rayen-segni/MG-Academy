@@ -61,13 +61,14 @@
 
     <!-- Custom Style System -->
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" href="assets/logo.png">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="scripts/tailwindConfig.js"></script>
 </head>
 
-<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="homeController()">
 
     <!-- Global App Loader -->
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
@@ -81,106 +82,513 @@
 
     <!-- Hero / Main content section -->
     <main class="flex-grow flex flex-col justify-center animate-fade-in">
-        <section class="relative py-20 overflow-hidden bg-slate-900 text-white">
+        <section class="relative min-h-[calc(100vh-5rem)] py-12 md:py-20 flex items-center overflow-hidden bg-slate-900 text-white">
             <!-- Background grids/decorations -->
             <div
                 class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]">
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
-                <span
-                    class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-600/30 text-indigo-300 border border-brand-600/50 mb-6">
-                    Unlock Unlimited Knowledge
-                </span>
+            <!-- Glowing decorative blurs -->
+            <div class="absolute w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl -top-20 -left-20"></div>
+            <div class="absolute w-96 h-96 rounded-full bg-rose-500/5 blur-3xl bottom-0 right-0"></div>
 
-                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight">
-                    Empower Your Career with <span class="text-indigo-400">MG-Academy</span>
-                </h1>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left: Content Column -->
+                    <div class="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+                        <span
+                            class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-600/30 text-indigo-300 border border-brand-600/50">
+                            Unlock Unlimited Knowledge
+                        </span>
 
-                <p class="mt-6 text-xl text-slate-300 max-w-2xl">
-                    High-quality courses designed by industrial experts. Learn at your own pace, get recognized
-                    certificates, and stay updated with technology.
-                </p>
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                            Empower Your Career with <span class="text-indigo-400">MG-Academy</span>
+                        </h1>
 
-                <div class="mt-10 flex flex-wrap justify-center gap-4">
-                    <a href="pages/catalog.html"
-                        class="px-8 py-4 rounded-xl font-medium text-white shadow-lg bg-indigo-600 hover:bg-indigo-700 transition duration-150 transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-graduation-cap mr-2"></i>Explore Catalog
-                    </a>
-                    <a href="pages/verify.html"
-                        class="px-8 py-4 rounded-xl font-medium text-indigo-400 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition duration-150 transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-certificate mr-2"></i>Verify Certificate
-                    </a>
-                </div>
+                        <p class="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
+                            High-quality courses designed by industrial experts. Learn at your own pace, get recognized
+                            certificates, and stay updated with technology.
+                        </p>
 
-                <!-- Fast Info Grid -->
-                <div
-                    class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-5xl border-t border-slate-800 pt-12 text-left">
-                    <div>
-                        <p class="text-4xl font-bold text-indigo-400">20+</p>
-                        <p class="text-slate-400 text-sm mt-1">Professional Courses</p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="pages/catalog.html"
+                                class="px-8 py-4 rounded-xl font-medium text-white shadow-lg bg-indigo-600 hover:bg-indigo-700 transition duration-150 transform hover:-translate-y-0.5 flex items-center">
+                                <i class="fa-solid fa-graduation-cap mr-2"></i>Explore Catalog
+                            </a>
+                            <a href="pages/verify.html"
+                                class="px-8 py-4 rounded-xl font-medium text-indigo-400 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition duration-150 transform hover:-translate-y-0.5 flex items-center">
+                                <i class="fa-solid fa-certificate mr-2"></i>Verify Certificate
+                            </a>
+                        </div>
+
+                        <!-- Fast Info Grid -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full border-t border-slate-800 pt-8 mt-6">
+                            <div>
+                                <p class="text-3xl font-bold text-indigo-400">20+</p>
+                                <p class="text-slate-400 text-xs mt-1">Professional Courses</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-indigo-400">5k+</p>
+                                <p class="text-slate-400 text-xs mt-1">Active Students</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-indigo-400">100%</p>
+                                <p class="text-slate-400 text-xs mt-1">Online & Self-Paced</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-indigo-400">FastAPI</p>
+                                <p class="text-slate-400 text-xs mt-1">Backed Security</p>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-4xl font-bold text-indigo-400">5k+</p>
-                        <p class="text-slate-400 text-sm mt-1">Active Students</p>
-                    </div>
-                    <div>
-                        <p class="text-4xl font-bold text-indigo-400">100%</p>
-                        <p class="text-slate-400 text-sm mt-1">Online & Self-Paced</p>
-                    </div>
-                    <div>
-                        <p class="text-4xl font-bold text-indigo-400">FastAPI</p>
-                        <p class="text-slate-400 text-sm mt-1">Backed Security</p>
+                    
+                    <!-- Right: Picture / Modern Visual Mockup -->
+                    <div class="lg:col-span-5 relative flex justify-center items-center py-8">
+                        <div class="absolute w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl -z-10"></div>
+                        
+                        <!-- IDE Code Mockup -->
+                        <div class="glass-panel-dark border border-slate-700/50 rounded-2xl shadow-2xl p-6 w-full max-w-md relative select-none">
+                            <!-- Code header bar -->
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                                </div>
+                                <div class="text-xs text-slate-500 font-mono">api_service.py</div>
+                            </div>
+                            
+                            <!-- Mock Code Content -->
+                            <div class="font-mono text-xs sm:text-sm space-y-2 text-left leading-relaxed">
+                                <div><span class="text-rose-400">from</span> fastapi <span class="text-rose-400">import</span> FastAPI</div>
+                                <div><span class="text-rose-400">from</span> app.routers <span class="text-rose-400">import</span> user</div>
+                                <div class="text-slate-500"># Initialize backend academy application</div>
+                                <div>app = <span class="text-amber-400">FastAPI</span>(title=<span class="text-emerald-400">"MG-Academy"</span>)</div>
+                                <div>&nbsp;</div>
+                                <div><span class="text-indigo-400">@app.post</span>(<span class="text-emerald-400">"/v1/enrollment/"</span>)</div>
+                                <div><span class="text-rose-400">async def</span> <span class="text-sky-400">enroll_student</span>(data: StudentSchema):</div>
+                                <div class="pl-4">success = <span class="text-rose-400">await</span> register(data)</div>
+                                <div class="pl-4"><span class="text-rose-400">return</span> {<span class="text-emerald-400">"status"</span>: <span class="text-emerald-400">"verified"</span>}</div>
+                            </div>
+                            
+                            <!-- Floating badges -->
+                            <!-- Badge 1: API Online -->
+                            <div class="absolute -top-4 -right-4 bg-emerald-500/20 border border-emerald-500/50 backdrop-blur-md text-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold shadow-lg flex items-center space-x-1.5 animate-pulse-soft">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>API Live (200 OK)</span>
+                            </div>
+                            
+                            <!-- Badge 2: Certified Student Badge -->
+                            <div class="absolute -bottom-6 -left-6 bg-slate-800/90 border border-slate-700/80 backdrop-blur-md p-4 rounded-xl shadow-xl flex items-center space-x-3 max-w-[240px]">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-lg">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-xs font-bold text-white">Cryptographic Certificate</p>
+                                    <p class="text-[10px] text-slate-400">Secure QR Verification Enabled</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Course Categories/Highlights -->
-        <section class="py-16 bg-slate-50">
+        <!-- Section 1: Who Us -->
+        <section class="py-20 bg-white border-b border-slate-100">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left: Who Us Image -->
+                    <div class="lg:col-span-5 relative group">
+                        <div class="absolute inset-0 bg-indigo-600/10 rounded-3xl transform translate-x-4 translate-y-4 transition group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                        <img src="assets/home/who-us.jpg" alt="Who We Are - MG-Academy" class="relative z-10 w-full h-[350px] object-cover rounded-3xl shadow-xl transition-all duration-300 group-hover:scale-[1.02]">
+                    </div>
+                    <!-- Right: Content -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
+                            Who We Are
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                            Pioneering Next-Gen <span class="gradient-text">Software Engineering</span> Education
+                        </h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            At MG-Academy, we bridge the gap between academic theory and industry reality. Founded by senior system architects, we specialize in high-impact backend training, cloud-native design patterns, database performance profiling, and secure ASGI system integrations.
+                        </p>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            Whether you're an aspiring developer wanting to master professional API systems or an enterprise team upgrading your technical stack, our structured bootcamps deliver validated, hands-on mastery.
+                        </p>
+                        <div class="pt-2">
+                            <a href="pages/about.html" class="inline-flex items-center px-6 py-3.5 rounded-xl font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                                Discover Our Journey <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Our Services -->
+        <section class="py-20 bg-slate-50 border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-150">
+                        Our Services
+                    </span>
                     <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                        Start Learning In Minutes
+                        Tailored Professional Solutions
                     </h2>
-                    <p class="mt-4 text-lg text-slate-500">
-                        Follow our guided paths designed to take you from a complete beginner to a production-ready
-                        engineer.
+                    <p class="text-slate-500 text-lg">
+                        Empowering builders with expert mentorship, interactive bootcamps, and accredited career certificates.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Feature Card 1 -->
-                    <div class="p-8 rounded-2xl bg-white border border-slate-200 hover-card">
-                        <div
-                            class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
-                            <i class="fa-solid fa-code"></i>
+                <!-- Services Grid (Fetches dynamically) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Loading Skeletons -->
+                    <template x-if="loadingServices">
+                        <template x-for="i in [1, 2, 3, 4]" :key="i">
+                            <div class="p-8 bg-white border border-slate-200 rounded-3xl space-y-4">
+                                <div class="w-12 h-12 rounded-2xl skeleton"></div>
+                                <div class="h-6 w-3/4 rounded skeleton"></div>
+                                <div class="h-4 w-full rounded skeleton"></div>
+                                <div class="h-4 w-5/6 rounded skeleton"></div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- Actual Service Cards -->
+                    <template x-if="!loadingServices">
+                        <template x-for="service in services" :key="service.id">
+                            <div class="p-8 bg-white border border-slate-200 hover-card rounded-3xl flex flex-col justify-between h-full space-y-6">
+                                <div class="space-y-4">
+                                    <!-- Dynamic Color Classes -->
+                                    <div :class="{
+                                        'bg-indigo-50 text-indigo-600': service.color_class === 'indigo',
+                                        'bg-rose-50 text-rose-600': service.color_class === 'rose',
+                                        'bg-emerald-50 text-emerald-600': service.color_class === 'emerald',
+                                        'bg-amber-50 text-amber-600': service.color_class === 'amber'
+                                    }" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl">
+                                        <i :class="service.icon"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-slate-800" x-text="service.title"></h3>
+                                    <p class="text-slate-600 text-sm leading-relaxed" x-text="service.description"></p>
+                                </div>
+                                <div class="pt-2">
+                                    <a href="pages/services.html" class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm inline-flex items-center group">
+                                        Learn More <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Our Vision -->
+        <section class="py-20 bg-white border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                    <!-- Left: Content & Values -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-150">
+                            Our Vision
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                            Building a World of <span class="gradient-text">Competent Builders</span>
+                        </h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            Our vision is simple: to make world-class developer education accessible, practical, and highly rigorous. We believe software engineering is about solving real-world constraints, not just memorizing syntax.
+                        </p>
+                        
+                        <!-- Core Values Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Industry-Aligned Mastery</h4>
+                                    <p class="text-slate-500 text-xs mt-1">Our curriculum mirrors tools and constraints used at modern tech firms.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Cryptographic Verification</h4>
+                                    <p class="text-slate-500 text-xs mt-1">Every certificate represents verifiable, cryptographically signed credentials.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Active Developer Community</h4>
+                                    <p class="text-slate-500 text-xs mt-1">Graduate into a lifelong network of backend builders and engineering peers.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Practical Coding Labs</h4>
+                                    <p class="text-slate-500 text-xs mt-1">Hands-on profiling and stress-testing rather than static slide lectures.</p>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Modern Development</h3>
-                        <p class="text-slate-500">Master backend frameworks, databases, and deployment pipelines using
-                            modern software engineering patterns.</p>
+                    </div>
+                    
+                    <!-- Right: Collage of two vision images (magazine styled overlapping layout) -->
+                    <div class="lg:col-span-6 relative h-[480px] w-full flex items-center justify-center">
+                        <!-- Main/Background image -->
+                        <div class="absolute top-0 left-0 w-[65%] h-[320px] rounded-3xl overflow-hidden shadow-xl border border-slate-100 transition duration-300 hover:scale-[1.01]">
+                            <img src="assets/home/our-vision-1.jpg" alt="Our Vision Main - MG-Academy" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <!-- Overlaying/Foreground image -->
+                        <div class="absolute bottom-0 right-0 w-[58%] h-[270px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white transition duration-300 hover:scale-[1.02] z-20">
+                            <img src="assets/home/our-vision-2.jpg" alt="Our Vision Detail - MG-Academy" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <!-- Decorative glow blob -->
+                        <div class="absolute w-64 h-64 rounded-full bg-rose-500/5 blur-3xl -bottom-10 -left-10 -z-10 animate-pulse-soft"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: News -->
+        <section class="py-20 bg-slate-50 border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div class="space-y-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
+                            Academy News
+                        </span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Latest Platform & Class Announcements
+                        </h2>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <a href="pages/news.html" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 font-semibold text-sm group">
+                            Read All Articles <i class="fa-solid fa-arrow-right ml-1.5 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Loading Skeletons -->
+                    <template x-if="loadingNews">
+                        <template x-for="i in [1, 2]" :key="i">
+                            <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col sm:flex-row gap-6">
+                                <div class="w-full sm:w-1/3 h-44 rounded-2xl skeleton"></div>
+                                <div class="w-full sm:w-2/3 space-y-3 flex flex-col justify-center">
+                                    <div class="h-4 w-1/4 rounded skeleton"></div>
+                                    <div class="h-6 w-3/4 rounded skeleton"></div>
+                                    <div class="h-4 w-full rounded skeleton"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- Actual News Items -->
+                    <template x-if="!loadingNews">
+                        <template x-for="item in news" :key="item.id">
+                            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden hover-card flex flex-col sm:flex-row gap-6 p-6">
+                                <!-- Image Column -->
+                                <div class="w-full sm:w-40 sm:h-40 h-48 rounded-2xl overflow-hidden flex-shrink-0 relative">
+                                    <img :src="item.cover_image || 'assets/logo.png'" alt="News Image" class="w-full h-full object-cover transition duration-300 hover:scale-[1.05]">
+                                </div>
+                                <!-- Content Column -->
+                                <div class="flex flex-col justify-between flex-grow">
+                                    <div class="space-y-2">
+                                        <div class="text-xs text-slate-400 font-medium flex items-center space-x-2">
+                                            <i class="fa-regular fa-calendar-days mr-1 text-slate-300"></i>
+                                            <span x-text="item.published_at ? new Date(item.published_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : 'Recently'"></span>
+                                        </div>
+                                        <h3 class="text-lg font-bold text-slate-800 hover:text-indigo-600 transition line-clamp-2">
+                                            <a :href="'pages/news-details.html?slug=' + item.slug" x-text="item.title"></a>
+                                        </h3>
+                                        <p class="text-slate-500 text-sm line-clamp-2 leading-relaxed">
+                                            Stay up-to-date with our latest learning updates, schedules, and developer resources.
+                                        </p>
+                                    </div>
+                                    <div class="pt-3">
+                                        <a :href="'pages/news-details.html?slug=' + item.slug" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold inline-flex items-center group">
+                                            Read More <i class="fa-solid fa-chevron-right ml-1 text-[10px] transition-transform group-hover:translate-x-0.5"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Contact Snapshot -->
+        <section class="py-20 bg-white border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden relative">
+                    <!-- Background decor -->
+                    <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+                    <div class="absolute w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl -top-20 -left-20"></div>
+                    <div class="absolute w-96 h-96 rounded-full bg-rose-500/5 blur-3xl bottom-0 right-0"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 p-8 sm:p-12 md:p-16 relative z-10">
+                        <!-- Left: Info -->
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                            <div class="space-y-4 text-left">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                                    Get In Touch
+                                </span>
+                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                                    Have Questions? Let's Build Together.
+                                </h2>
+                                <p class="text-slate-400 text-base leading-relaxed">
+                                    Need help picking a course? Want custom training details for your dev team? Our coordinators are here to support your goals.
+                                </p>
+                            </div>
+
+                            <!-- Fast details -->
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-indigo-400">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <span class="text-sm">support@mg-trainingcenter.com</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-indigo-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <span class="text-sm">+216 55 336 699</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-indigo-400">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <span class="text-sm">Tunis, Tunisia</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Form Snapshot -->
+                        <div class="lg:col-span-7 bg-slate-800/50 border border-slate-700/50 backdrop-blur-md rounded-3xl p-6 sm:p-8 space-y-6">
+                            <h3 class="text-xl font-bold text-white text-left">Send a Fast Message</h3>
+                            
+                            <form @submit.prevent="submitContact" class="space-y-4 text-left">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="space-y-2">
+                                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Name</label>
+                                        <input type="text" x-model="contactForm.name" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Email Address</label>
+                                        <input type="email" x-model="contactForm.email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm">
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Message</label>
+                                    <textarea x-model="contactForm.message" rows="3" placeholder="Tell us how we can help you..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm resize-none"></textarea>
+                                </div>
+                                <button type="submit" :disabled="sendingContact" class="w-full py-4 rounded-xl font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition flex items-center justify-center space-x-2 shadow-lg disabled:opacity-50">
+                                    <template x-if="sendingContact">
+                                        <i class="fa-solid fa-spinner animate-spin"></i>
+                                    </template>
+                                    <template x-if="!sendingContact">
+                                        <span>Send Message</span>
+                                    </template>
+                                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Who Confidence Us (Vertical Scrolling Marquee) -->
+        <section class="py-20 bg-slate-50 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Column: Content -->
+                    <div class="lg:col-span-6 space-y-6 text-left">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
+                            Enterprise Trust
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                            Who Confidences Us
+                        </h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            Graduates and professional teams from leading engineering organizations worldwide leverage our training center. We collaborate with companies to build resilient backend workflows and scalable microservices.
+                        </p>
+                        
+                        <!-- Mini trust stats -->
+                        <div class="flex space-x-8 pt-4">
+                            <div>
+                                <p class="text-3xl font-extrabold text-indigo-600">50+</p>
+                                <p class="text-slate-500 text-xs mt-1">Global Tech Partners</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-extrabold text-indigo-600">1.2k+</p>
+                                <p class="text-slate-500 text-xs mt-1">Enterprise Graduates</p>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Feature Card 2 -->
-                    <div class="p-8 rounded-2xl bg-white border border-slate-200 hover-card">
-                        <div
-                            class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Verified Certifications</h3>
-                        <p class="text-slate-500">Generate secure certificates with unique validation codes and QR
-                            verification links immediately upon course completion.</p>
-                    </div>
+                    <!-- Right Column: Vertical Marquee of SVG Logos -->
+                    <div class="lg:col-span-6 h-[300px] relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-6 flex justify-center items-center">
+                        <!-- Top Fade Overlay -->
+                        <div class="absolute top-0 left-0 w-full h-12 bg-gradient-to-b from-white to-transparent z-10 pointer-events-none"></div>
+                        <!-- Bottom Fade Overlay -->
+                        <div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none"></div>
 
-                    <!-- Feature Card 3 -->
-                    <div class="p-8 rounded-2xl bg-white border border-slate-200 hover-card">
-                        <div
-                            class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
-                            <i class="fa-solid fa-bullhorn"></i>
+                        <!-- Scrolling Marquee Wrap -->
+                        <div class="w-full flex justify-around items-center">
+                            <!-- Column of Logos -->
+                            <div class="flex flex-col space-y-8 animate-marquee-vertical py-4">
+                                <!-- Group 1 -->
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.113-5.111 4.113-3.418 0-6.19-2.772-6.19-6.19 0-3.417 2.772-6.19 6.19-6.19 1.483 0 2.844.526 3.916 1.402l2.966-2.966C18.824 2.052 15.69 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.223 10.87-11.195 0-.649-.078-1.285-.23-2H12.24z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.354c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h3.6l4.4 12.8L16.4 0H20v24h-3.6V11.2L12 24H8.4V11.2L4 24H0V0h4z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.93 17.09c-.93.59-1.98.88-3.08.88-1.57 0-2.82-.6-3.77-1.8-1-1.26-1.5-2.92-1.5-4.99v-.53c0-2.07.5-3.72 1.5-4.96.95-1.22 2.2-1.83 3.77-1.83 1.09 0 2.14.28 3.08.85v12.38zm1.88-12.82c-.89-.5-1.91-.77-3.08-.77-2.15 0-3.83.74-5.04 2.22-1.22 1.48-1.83 3.52-1.83 6.13v.53c0 2.61.61 4.65 1.83 6.12 1.2 1.48 2.89 2.22 5.04 2.22 1.17 0 2.19-.26 3.08-.77V4.27z"/></svg>
+                                </div>
+                                
+                                <!-- Group 2 (Repeated for seamless loop) -->
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.113-5.111 4.113-3.418 0-6.19-2.772-6.19-6.19 0-3.417 2.772-6.19 6.19-6.19 1.483 0 2.844.526 3.916 1.402l2.966-2.966C18.824 2.052 15.69 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.223 10.87-11.195 0-.649-.078-1.285-.23-2H12.24z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.354c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h3.6l4.4 12.8L16.4 0H20v24h-3.6V11.2L12 24H8.4V11.2L4 24H0V0h4z"/></svg>
+                                </div>
+                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
+                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.93 17.09c-.93.59-1.98.88-3.08.88-1.57 0-2.82-.6-3.77-1.8-1-1.26-1.5-2.92-1.5-4.99v-.53c0-2.07.5-3.72 1.5-4.96.95-1.22 2.2-1.83 3.77-1.83 1.09 0 2.14.28 3.08.85v12.38zm1.88-12.82c-.89-.5-1.91-.77-3.08-.77-2.15 0-3.83.74-5.04 2.22-1.22 1.48-1.83 3.52-1.83 6.13v.53c0 2.61.61 4.65 1.83 6.12 1.2 1.48 2.89 2.22 5.04 2.22 1.17 0 2.19-.26 3.08-.77V4.27z"/></svg>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Latest Academy News</h3>
-                        <p class="text-slate-500">Stay up to date with new class announcements, platform updates, and
-                            technological advancements posted directly from our staff.</p>
                     </div>
                 </div>
             </div>
@@ -204,9 +612,83 @@
         import { apiClient } from "./services/apiClient.js";
         import { authService } from "./services/authService.js";
 
+        import { courseService } from "./services/courseService.js";
+        import { newsService } from "./services/newsService.js";
+        import { serviceService } from "./services/serviceService.js";
+
         import { appStore } from "./stores/appStore.js";
         import { authStore } from "./stores/authStore.js";
         import { authBootstrap } from "./scripts/auth.js";
+
+        window.homeController = function() {
+            return {
+                services: [],
+                news: [],
+                loadingServices: true,
+                loadingNews: true,
+                contactForm: {
+                    name: '',
+                    email: '',
+                    message: ''
+                },
+                sendingContact: false,
+                helpers: helpers,
+                
+                async init() {
+                    this.fetchServices();
+                    this.fetchNews();
+                },
+                
+                async fetchServices() {
+                    this.loadingServices = true;
+                    try {
+                        const data = await serviceService.getServices();
+                        this.services = data || [];
+                    } catch (error) {
+                        console.error("Failed to load services:", error);
+                    } finally {
+                        this.loadingServices = false;
+                    }
+                },
+                
+                async fetchNews() {
+                    this.loadingNews = true;
+                    try {
+                        const data = await newsService.getNews({ limit: 2 });
+                        this.news = data || [];
+                    } catch (error) {
+                        console.error("Failed to load news:", error);
+                    } finally {
+                        this.loadingNews = false;
+                    }
+                },
+                
+                async submitContact() {
+                    if (!this.contactForm.name || !this.contactForm.email || !this.contactForm.message) {
+                        notifications.show("Please fill out all fields.", "error");
+                        return;
+                    }
+                    if (!validators.email(this.contactForm.email)) {
+                        notifications.show("Please enter a valid email address.", "error");
+                        return;
+                    }
+                    
+                    this.sendingContact = true;
+                    try {
+                        // Mock contact submission delay
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        notifications.show("Thank you! Your message has been sent successfully.", "success");
+                        this.contactForm.name = '';
+                        this.contactForm.email = '';
+                        this.contactForm.message = '';
+                    } catch (error) {
+                        notifications.show("Failed to send message. Please try again.", "error");
+                    } finally {
+                        this.sendingContact = false;
+                    }
+                }
+            };
+        };
 
         // Register Alpine stores on initialization
         document.addEventListener('alpine:init', () => {

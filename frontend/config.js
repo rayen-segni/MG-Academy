@@ -20,7 +20,8 @@ export const CONFIG = {
         PROFILE: basePath + "/pages/profile.html",
         ENROLLMENTS: basePath + "/pages/enrollments.html",
         ADMIN_DASHBOARD: basePath + "/admin/dashboard.html",
-        VERIFY_CERTIFICATE: basePath + "/pages/verify.html"
+        VERIFY_CERTIFICATE: basePath + "/pages/verify.html",
+        SERVICES: basePath + "/pages/services.html"
     },
     STORAGE_KEYS: {
         ACCESS_TOKEN: "mg_access_token",

@@ -41,6 +41,12 @@
         <priority>0.50</priority>
     </url>
     <url>
+        <loc>https://mg-trainingcenter.com/pages/services.html</loc>
+        <lastmod>2026-06-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.60</priority>
+    </url>
+    <url>
         <loc>https://mg-trainingcenter.com/pages/verify.html</loc>
         <lastmod>2026-06-22</lastmod>
         <changefreq>monthly</changefreq>

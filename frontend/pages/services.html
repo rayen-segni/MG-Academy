@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the premium developer services, bootcamps, and corporate training programs offered by MG-Academy.">
+    <title>Our Services — MG-Academy</title>
+    
+    <!-- GEO Targets -->
+    <meta name="geo.region" content="US-NY" />
+    <meta name="geo.placename" content="New York" />
+    <meta name="geo.position" content="40.7128;-74.0060" />
+    <meta name="ICBM" content="40.7128, -74.0060" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mg-trainingcenter.com/pages/services.html">
+    <meta property="og:title" content="Our Services — MG-Academy">
+    <meta property="og:description" content="Explore the premium developer services, bootcamps, and corporate training programs offered by MG-Academy.">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://mg-trainingcenter.com/pages/services.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../scripts/tailwindConfig.js"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data>
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+    <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in space-y-12">
+        <div class="text-center">
+            <h1 class="text-4xl font-extrabold text-slate-900">Our Services & Solutions</h1>
+            <p class="text-slate-500 mt-2 text-lg">Empowering individual developers and enterprise teams with expert training.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Service 1 -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
+                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">Interactive Coding Bootcamps</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Join our cohort-based, instructor-led bootcamps focusing on backend software engineering. Learn PostgreSQL schema architecture, FastAPI routing patterns, query optimization, and modern deployment strategies.
+                </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
+                <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">Enterprise Team Upskilling</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Customized training programs tailored to your company's development stack. We train your developers on building highly performant ASGI services, migrations handling with Alembic, and scalable security patterns.
+                </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">1-on-1 Mentorship Sessions</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Book dedicated consultation hours with senior backend engineers. Get hands-on code reviews, architecture diagram validation, and career path guidance centered on modern cloud-native systems.
+                </p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">Accredited Certifications</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Earn verified cryptographic certificates with secure validation codes and QR validation. Validate your knowledge base in backend technologies with shareable credentials for LinkedIn.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
+
+        <!-- Dependency Scripts Loader -->
+    <script type=module>
+        import { CONFIG } from "../config.js";
+        import { storage } from "../utils/storage.js";
+        import { helpers } from "../utils/helpers.js";
+        import { validators } from "../utils/validators.js";
+        import { notifications } from "../utils/notifications.js";
+
+        import { tokenManager } from "../scripts/tokenManager.js";
+        import { routeGuard } from "../scripts/routeGuard.js";
+        import { apiClient } from "../services/apiClient.js";
+        import { authService } from "../services/authService.js";
+
+        import { appStore } from "../stores/appStore.js";
+        import { authStore } from "../stores/authStore.js";
+        import { authBootstrap } from "../scripts/auth.js";
+
+        // Register Alpine stores on initialization
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('app', appStore);
+            Alpine.store('auth', authStore);
+
+            // Bootstrap Auth (checks sessions and guards active route)
+            authBootstrap();
+        });
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

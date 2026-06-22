@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data>
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+    <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+    <main class="flex-grow flex flex-col justify-center items-center py-20 px-4 text-center animate-fade-in">
+        <h1 class="text-9xl font-extrabold text-indigo-600 tracking-widest">404</h1>
+        <div class="bg-indigo-600 text-white px-3 py-1 text-xs rounded-lg uppercase tracking-wider font-semibold rotate-12 absolute -mt-12">
+            Page Not Found
+        </div>
+        <p class="text-slate-500 text-sm mt-6 max-w-sm">The page you are looking for does not exist or has been relocated to another address.</p>
+        <a href="/index.html" class="mt-8 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition">
+            Return to Homepage
+        </a>
+    </main>
+
+    <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates Administration — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="adminCertificatesController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+
+    <div id="admin-sidebar-container" x-init="$store.app.loadLayout('#admin-sidebar-container', '/layouts/adminSidebar.html')"></div>
+
+    <div class="flex-grow flex flex-col min-h-screen">
+        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-7xl w-full mx-auto space-y-6">
+            <!-- Header Operations -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-900">Platform Certificates</h1>
+                    <p class="text-slate-500 mt-1 text-sm">Issue new verification credentials, revoke certificates, or update file links.</p>
+                </div>
+                <div>
+                    <button @click="openIssueModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md text-sm transition">
+                        <i class="fa-solid fa-medal mr-2"></i>Issue Certificate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Data Table -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-600">
+                        <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-4">Verification Code</th>
+                                <th class="px-6 py-4">Student ID</th>
+                                <th class="px-6 py-4">Course ID</th>
+                                <th class="px-6 py-4">Issued Date</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <template x-if="loading">
+                                <tr>
+                                    <td colspan="6" class="px-6 py-12 text-center text-slate-400">
+                                        <div class="h-6 w-full skeleton rounded"></div>
+                                    </td>
+                                </tr>
+                            </template>
+                            
+                            <template x-if="!loading && certificates.length === 0">
+                                <tr>
+                                    <td colspan="6" class="px-6 py-12 text-center">
+                                        <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
+                                    </td>
+                                </tr>
+                            </template>
+
+                            <template x-for="cert in certificates" :key="cert.certificate_code">
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="px-6 py-4">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold text-slate-800 font-mono text-xs" x-text="cert.certificate_code"></span>
+                                            <a :href="cert.certification_url" target="_blank" class="text-xs text-indigo-500 hover:underline mt-0.5">Verification Page</a>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-semibold text-slate-800" x-text="cert.user_id"></td>
+                                    <td class="px-6 py-4 font-semibold text-slate-800" x-text="cert.course_id"></td>
+                                    <td class="px-6 py-4 text-xs font-medium text-slate-400" x-text="helpers.formatDate(cert.issued_at)"></td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border"
+                                              :class="cert.status === 'valid' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'"
+                                              x-text="cert.status"></span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <!-- Revocation/Renewal Toggle -->
+                                        <button @click="toggleStatus(cert)" 
+                                                class="text-indigo-600 hover:text-indigo-800 text-xs font-bold transition"
+                                                x-text="cert.status === 'valid' ? 'Revoke' : 'Reinstate'"></button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div x-show="totalPages > 1" 
+                     id="pagination-container"
+                     x-init="$store.app.loadLayout('#pagination-container', '/components/pagination.html')"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Issue Certificate Modal Overlay -->
+    <div x-show="modalOpen" 
+         x-transition:enter="transition duration-300"
+         style="display: none;"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-8">
+            <h3 class="text-xl font-extrabold text-slate-900 mb-6">Issue Certification</h3>
+            
+            <form @submit.prevent="issueCertificate()" class="space-y-4">
+                <div>
+                    <label for="certUserId" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">User ID</label>
+                    <input id="certUserId" type="number" x-model="userIdInput" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                </div>
+                <div>
+                    <label for="certCourseId" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Course ID</label>
+                    <input id="certCourseId" type="number" x-model="courseIdInput" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                </div>
+                <div>
+                    <label for="certPdf" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">PDF File URL (Optional)</label>
+                    <input id="certPdf" type="url" x-model="pdfUrlInput" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                </div>
+
+                <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
+                    <button type="button" @click="modalOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition">Generate Certificate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { certificateService } from '/services/certificateService.js';
+        import { helpers } from '/utils/helpers.js';
+        import { notifications } from '/utils/notifications.js';
+        
+        window.adminCertificatesController = function() {
+            return {
+                certificates: [],
+                loading: true,
+                modalOpen: false,
+                userIdInput: '',
+                courseIdInput: '',
+                pdfUrlInput: '',
+                currentPage: 1,
+                totalPages: 1,
+                limit: 10,
+                helpers: helpers,
+                
+                async init() {
+                    await this.fetchCertificates();
+                },
+                
+                async fetchCertificates() {
+                    this.loading = true;
+                    try {
+                        const offset = (this.currentPage - 1) * this.limit;
+                        const data = await certificateService.getCertificates({
+                            limit: this.limit,
+                            offset: offset
+                        });
+                        this.certificates = data || [];
+                        this.totalPages = this.certificates.length === this.limit ? this.currentPage + 1 : this.currentPage;
+                    } catch (error) {
+                        notifications.error("Failed to load certificate registries.");
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                
+                openIssueModal() {
+                    this.userIdInput = '';
+                    this.courseIdInput = '';
+                    this.pdfUrlInput = '';
+                    this.modalOpen = true;
+                },
+                
+                async issueCertificate() {
+                    try {
+                        window.Alpine.store('app').setLoading(true);
+                        await certificateService.issueCertificate(
+                            parseInt(this.userIdInput), 
+                            parseInt(this.courseIdInput),
+                            this.pdfUrlInput || null
+                        );
+                        notifications.success("Certificate issued successfully.");
+                        this.modalOpen = false;
+                        await this.fetchCertificates();
+                    } catch (error) {
+                        notifications.error(error.message || "Failed to issue certificate.");
+                    } finally {
+                        window.Alpine.store('app').setLoading(false);
+                    }
+                },
+                
+                async toggleStatus(cert) {
+                    const newStatus = cert.status === 'valid' ? 'revoked' : 'valid';
+                    try {
+                        window.Alpine.store('app').setLoading(true);
+                        await certificateService.updateCertificate(
+                            cert.user_id,
+                            cert.course_id,
+                            newStatus
+                        );
+                        notifications.success(`Certificate status toggled to ${newStatus}.`);
+                        await this.fetchCertificates();
+                    } catch (error) {
+                        notifications.error(error.message || "Failed to update certificate status.");
+                    } finally {
+                        window.Alpine.store('app').setLoading(false);
+                    }
+                },
+                
+                async changePage() {
+                    await this.fetchCertificates();
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

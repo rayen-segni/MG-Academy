@@ -151,7 +151,6 @@ class Course:
     slug: str
     description: str
     price: float
-    duration: int # e.g. Duration in hours
     is_published: bool
     display_order: int
     thumbnail_url: str
@@ -642,4 +641,222 @@ class NewsResponseUser:
   * **`204 No Content`**: Success.
   * **`403 Forbidden`**: "Only admins can delete news items".
   * **`404 Not Found`**: "News item not found".
+
+---
+
+# Frontend
+
+Welcome to the **MG-Academy Frontend API Architecture** documentation. This section covers the frontend design principles, folder structures, loading sequence, authentication handling, state management, and reusable components strategy for MG-Academy.
+
+## 📁 Folder Structure & Tree
+
+The frontend is organized inside the `frontend/` directory with a separation of concerns, modularized helper utilities, API service abstractions, and route guards.
+
+```text
+frontend/
+├── index.html                  # Root landing & marketing page
+├── config.js                   # Application configuration & constant parameters
+│
+├── assets/                     # Media files (images, icons, svgs, logos)
+│
+├── styles/
+│   └── main.css                # Base stylesheet, Tailwind customizations, and animations
+│
+├── scripts/
+│   ├── auth.js                 # Authentication manager (wires login/logout behavior)
+│   ├── tokenManager.js         # JWT Token utilities (storage, expiration, check, extract)
+│   └── routeGuard.js           # Client-side router protection (student & admin checks)
+│
+├── services/
+│   ├── apiClient.js            # Base request wrapper with bearer headers and token refresh retry
+│   ├── authService.js          # Authentication endpoint consumer
+│   ├── courseService.js        # Course catalog & administration endpoint consumer
+│   ├── userService.js          # User registration & management endpoint consumer
+│   ├── enrollmentService.js    # Course enrollment & user listing endpoint consumer
+│   ├── certificateService.js   # Certificate issuance & validation endpoint consumer
+│   └── newsService.js          # News & blog posting endpoint consumer
+│
+├── stores/
+│   ├── authStore.js            # Alpine.js reactive store for authentication state
+│   └── appStore.js             # Alpine.js reactive store for app loading, toasts, & component loading
+│
+├── utils/
+│   ├── helpers.js              # Formatting strings, building URL queries, dynamic HTML loaders
+│   ├── validators.js           # Lightweight input validation functions
+│   ├── notifications.js        # Event dispatcher for system toast messages
+│   └── storage.js              # Wrapper for localStorage and sessionStorage interactions
+│
+├── components/                 # Reusable UI widgets (HTML partials)
+│   ├── loader.html             # Global spinner / component skeleton loaders
+│   ├── modal.html              # Flexible modal popup overlay
+│   ├── pagination.html         # Catalog and admin page pagination controls
+│   ├── emptyState.html         # "No records found" illustration and message placeholder
+│   └── toast.html              # Overlay alert notification toast alert layout
+│
+├── layouts/                    # Common interface structures (HTML partials)
+│   ├── navbar.html             # Public primary header navigation
+│   ├── footer.html             # Generic bottom footer
+│   ├── sidebar.html            # Private student account navigation panel
+│   └── adminSidebar.html       # Management area control board menu
+│
+├── pages/                      # Client views (Public & Student Authenticated Areas)
+│   ├── catalog.html            # Course grid browser
+│   ├── course-details.html     # Course info description, pricing, and enroll button
+│   ├── news.html               # News listing announcement center
+│   ├── news-details.html       # Individual article detail view page
+│   ├── login.html              # Sign-in portal page
+│   ├── register.html           # New user sign-up page
+│   ├── verify.html             # Certificate validator search interface
+│   ├── about.html              # Marketing static company info
+│   ├── contact.html            # User inquiry form
+│   ├── dashboard.html          # Student progress & current courses page
+│   ├── profile.html            # Account detail editing & updating page
+│   ├── enrollments.html        # Enrolled courses list
+│   └── 404.html                # Not found landing page
+│
+└── admin/                      # Internal administration views (Access restricted to Admins)
+    ├── dashboard.html          # Main reports & enrollment count stats
+    ├── users.html              # User management screen (CRUD)
+    ├── courses.html            # Course builder directory & course management (CRUD)
+    ├── enrollments.html        # Manual student enrollment configuration panel (CRUD)
+    ├── certificates.html       # PDF link attachments, issuance, & status editor (CRUD)
+    └── news.html               # News & draft compiler dashboard (CRUD)
+```
+
+---
+
+## ⚡ Loading Order of JavaScript Files
+
+To maintain robust execution order without a compilation or bundling layer, JavaScript scripts should be included inside each HTML document's `<head>` or before `</body>` following a strict dependency sequence:
+
+1. **Config & Environment**: `config.js` must load first.
+2. **Utilities**: `utils/storage.js`, `utils/helpers.js`, `utils/validators.js`, and `utils/notifications.js` are loaded.
+3. **Auth & Tokens**: `scripts/tokenManager.js` and `scripts/routeGuard.js`.
+4. **Service Clients**: `services/apiClient.js` followed by individual services (`services/authService.js`, etc.).
+5. **Alpine Stores**: `stores/appStore.js` and `stores/authStore.js` (these register themselves inside Alpine.js via the `alpine:init` hook).
+6. **Alpine CDN script**: Loading Tailwind and Alpine.js via CDN.
+   - Alpine.js script must have the `defer` attribute.
+   - Example markup order:
+   ```html
+   <!-- 1. CSS & Framework CDNs -->
+   <script src="https://cdn.tailwindcss.com"></script>
+   
+   <!-- 2. Configurations & Utilities -->
+   <script src="/config.js"></script>
+   <script src="/utils/storage.js"></script>
+   <script src="/utils/helpers.js"></script>
+   <script src="/utils/validators.js"></script>
+   <script src="/utils/notifications.js"></script>
+   
+   <!-- 3. Authentication & API Services -->
+   <script src="/scripts/tokenManager.js"></script>
+   <script src="/scripts/routeGuard.js"></script>
+   <script src="/services/apiClient.js"></script>
+   <script src="/services/authService.js"></script>
+   <script src="/services/courseService.js"></script>
+   <script src="/services/userService.js"></script>
+   <script src="/services/enrollmentService.js"></script>
+   <script src="/services/certificateService.js"></script>
+   <script src="/services/newsService.js"></script>
+   
+   <!-- 4. Global Reactivity Stores -->
+   <script src="/stores/appStore.js"></script>
+   <script src="/stores/authStore.js"></script>
+   
+   <!-- 5. Bootstrapper & Routing Guard -->
+   <script src="/scripts/auth.js"></script>
+   
+   <!-- 6. Alpine JS Engine -->
+   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+   ```
+
+---
+
+## 🏷️ Recommended Naming Conventions
+
+* **HTML Pages / Layouts**: kebab-case (e.g. `course-details.html`, `admin-sidebar.html`).
+* **JavaScript files**: camelCase (e.g. `apiClient.js`, `courseService.js`, `appStore.js`).
+* **Alpine Stores**: camelCase registration key (e.g. `Alpine.store('authStore', ...)` or simple `Alpine.store('auth', ...)`).
+* **CSS classes**: Tailwind standard classes or kebab-case overrides (`.card-gradient`).
+* **API endpoints**: RESTful kebab-case trailing slash (handled in FastAPI backend routes).
+
+---
+
+## 🔄 Interaction Model: Pages, Services, and Stores
+
+```mermaid
+graph TD
+    Page[HTML View / Page] -->|Alpine Directives x-click, x-model| Store[Alpine Store authStore / appStore]
+    Page -->|Call Direct Methods| Service[Service Layer authService, courseService...]
+    Service -->|Uses| Client[API Client / fetch wrapper]
+    Client -->|Fetches Data| FastAPI[FastAPI Backend Server]
+    Client -->|Updates token state / checks expirations| Store
+    Store -->|Triggers Reactivity / Updates DOM| Page
+```
+
+1. **Pages (HTML UI)**: Bind user actions directly to dynamic Alpine attributes (`x-data`, `x-on:click`, `x-model`).
+2. **Services Layer**: Intercept user requests on the UI, format body fields, call backend routers via `apiClient.js`, and return parsed JSON data.
+3. **Alpine Global Stores**: Store system-wide state like authenticated user details (`authStore.user`) or UI status indicators (`appStore.isLoading`). When a service updates, it updates store parameters, prompting Alpine to automatically re-render parts of the DOM.
+
+---
+
+## 🔑 Authentication Flow & Token Management
+
+The frontend communicates with the FastAPI backend using JWT token credentials (Access Token & Refresh Token rotation).
+
+1. **Login**: 
+   - Student submits credentials at `login.html`.
+   - `authService.login(email, password)` executes a `POST /v1/login/` sending form fields (`username` and `password`).
+   - On success, `tokenManager.setTokens(response.access_token, response.refresh_token)` stores tokens in browser memory.
+   - User is redirected to `/pages/dashboard.html` or `/admin/dashboard.html` depending on their role.
+2. **Bearer Injection**:
+   - `apiClient.js` intercepts outbound requests and appends `Authorization: Bearer <access_token>` headers.
+3. **Access Token Expiration & Automatic Refresh**:
+   - If the access token expires, an API call returns `401 Unauthorized`.
+   - `apiClient.js` intercepts the `401` error, holds the pending request, and calls `authService.refreshTokens(refresh_token)` using the stored refresh token.
+   - If successful, it receives a new token pair, commits them to storage, and completes the originally held request.
+   - If the refresh token has also expired or fails validation, `tokenManager.clearTokens()` is called, and the user is redirected to `login.html`.
+4. **Logout**:
+   - Call `authService.logout(refresh_token)` which registers revocation on the FastAPI backend, deletes local tokens, and redirects back to the Home page.
+
+---
+
+## 🧩 Reusable Component Integration (Vanilla JS Strategy)
+
+Since this stack operates without template precompilers, components and shared layouts (like navbar, footer, sidebar, modal) are loaded dynamically using one of two strategies:
+
+### Strategy 1: Remote Component Loader (Dynamic Fetch)
+A helper function `loadComponent(selector, path)` is registered in `utils/helpers.js` or `appStore.js` to dynamically fetch static HTML fragments and inject them into containers.
+
+**Example Component Insertion:**
+```html
+<!-- Container element inside page -->
+<div id="navbar-container" x-data x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></div>
+```
+
+**JavaScript Implementation in `appStore.js` / `helpers.js`:**
+```javascript
+async function loadLayout(selector, url) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Failed to load: ${url}`);
+        const html = await response.text();
+        document.querySelector(selector).innerHTML = html;
+    } catch (err) {
+        console.error("Component Loader Error:", err);
+    }
+}
+```
+
+### Strategy 2: Alpine-Driven Dynamic Templates
+Reusable markup (like toast alerts or loader overlays) resides in the page once (typically inside `index.html` or shared wrappers) and reacts dynamically to stores:
+
+```html
+<!-- Global toast component -->
+<div x-data x-show="$store.app.toast.visible" 
+     class="fixed top-4 right-4 p-4 rounded shadow bg-green-500 text-white transition-opacity">
+    <p x-text="$store.app.toast.message"></p>
+</div>
+```
+
 

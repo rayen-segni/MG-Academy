@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="profileController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+
+    <div id="sidebar-container" x-init="$store.app.loadLayout('#sidebar-container', '/layouts/sidebar.html')"></div>
+
+    <div class="flex-grow flex flex-col min-h-screen">
+        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-2xl w-full mx-auto space-y-8">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-900">Profile Settings</h1>
+                <p class="text-slate-500 mt-1 text-sm">Update your personal account coordinates or edit access passwords.</p>
+            </div>
+
+            <!-- Profile form -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+                <form @submit.prevent="updateProfile()" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="firstName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">First Name</label>
+                            <input id="firstName" type="text" x-model="firstName" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Last Name</label>
+                            <input id="lastName" type="text" x-model="lastName" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Email (Read Only)</label>
+                        <input id="email" type="email" :value="$store.auth.user ? $store.auth.user.email : ''" disabled class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-100 shadow-sm cursor-not-allowed text-slate-500">
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Phone Number</label>
+                        <input id="phone" type="tel" x-model="phone" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">New Password (Optional)</label>
+                        <input id="password" type="password" x-model="password" placeholder="••••••••" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" 
+                                :disabled="updating"
+                                class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 transform hover:-translate-y-0.5">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { userService } from '/services/userService.js';
+        import { validators } from '/utils/validators.js';
+        import { notifications } from '/utils/notifications.js';
+        
+        window.profileController = function() {
+            return {
+                firstName: '',
+                lastName: '',
+                phone: '',
+                password: '',
+                updating: false,
+                
+                init() {
+                    // Populate fields when store profile loads
+                    this.$watch('$store.auth.user', (user) => {
+                        if (user) {
+                            this.firstName = user.first_name || '';
+                            this.lastName = user.last_name || '';
+                            this.phone = user.phone || '';
+                        }
+                    });
+                    
+                    if (window.Alpine.store('auth').user) {
+                        const user = window.Alpine.store('auth').user;
+                        this.firstName = user.first_name || '';
+                        this.lastName = user.last_name || '';
+                        this.phone = user.phone || '';
+                    }
+                },
+                
+                async updateProfile() {
+                    const payload = {};
+                    if (validators.isNotEmpty(this.firstName)) payload.first_name = this.firstName;
+                    if (validators.isNotEmpty(this.lastName)) payload.last_name = this.lastName;
+                    if (validators.isNotEmpty(this.phone)) payload.phone = this.phone;
+                    if (validators.isNotEmpty(this.password)) {
+                        if (!validators.isValidPassword(this.password)) {
+                            notifications.error("Password must be at least 6 characters.");
+                            return;
+                        }
+                        payload.password = this.password;
+                    }
+                    
+                    this.updating = true;
+                    try {
+                        const userStore = window.Alpine.store('auth');
+                        const updated = await userService.updateUser(userStore.user.id, payload);
+                        userStore.user = updated;
+                        notifications.success("Profile details updated successfully!");
+                    } catch (error) {
+                        notifications.error(error.message || "Failed to update profile.");
+                    } finally {
+                        this.updating = false;
+                    }
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

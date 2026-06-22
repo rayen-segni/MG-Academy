@@ -1,0 +1,87 @@
+<nav class="bg-white/80 backdrop-blur-md border-b border-slate-200" x-data>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center space-x-8">
+                <!-- Logo -->
+                <a href="/index.html" class="flex-shrink-0 flex items-center space-x-2">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                        MG
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-800">MG-Academy</span>
+                </a>
+                
+                <!-- Public Navigation Links -->
+                <div class="hidden md:flex space-x-1">
+                    <a href="/pages/catalog.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Catalog</a>
+                    <a href="/pages/news.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">News</a>
+                    <a href="/pages/verify.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Verify Cert</a>
+                    <a href="/pages/about.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
+                    <a href="/pages/contact.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Contact</a>
+                </div>
+            </div>
+            
+            <!-- Right area: Authentication controls -->
+            <div class="flex items-center space-x-4">
+                <!-- Guest controls -->
+                <template x-if="!$store.auth.isAuthenticated">
+                    <div class="flex items-center space-x-3">
+                        <a href="/pages/login.html" class="px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 transition">Sign In</a>
+                        <a href="/pages/register.html" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">Sign Up</a>
+                    </div>
+                </template>
+                
+                <!-- Authenticated Dropdown -->
+                <template x-if="$store.auth.isAuthenticated">
+                    <div class="relative" x-data="{ open: false }" @click.away="open = false">
+                        <button @click="open = !open" class="flex items-center space-x-2 focus:outline-none p-1.5 rounded-lg hover:bg-slate-100 transition">
+                            <div class="w-8 h-8 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                                <span x-text="$store.auth.user ? $store.auth.user.first_name[0].toUpperCase() : 'U'"></span>
+                            </div>
+                            <span class="hidden md:inline text-sm font-medium text-slate-700" x-text="$store.auth.user ? ($store.auth.user.first_name + ' ' + $store.auth.user.last_name) : 'User'"></span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                        </button>
+                        
+                        <div x-show="open" 
+                             x-transition:enter="transition ease-out duration-100"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             x-transition:leave="transition ease-in duration-75"
+                             x-transition:leave-start="opacity-100 scale-100"
+                             x-transition:leave-end="opacity-0 scale-95"
+                             style="display: none;"
+                             class="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-50 focus:outline-none">
+                            
+                            <div class="px-4 py-2 border-b border-slate-100">
+                                <p class="text-xs text-slate-400 font-normal">Signed in as</p>
+                                <p class="text-sm font-semibold text-slate-800 truncate" x-text="$store.auth.user ? $store.auth.user.email : ''"></p>
+                            </div>
+
+                            <!-- Admin Area Link -->
+                            <template x-if="$store.auth.user && $store.auth.user.role === 'admin'">
+                                <a href="/admin/dashboard.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                                    <i class="fa-solid fa-toolbox w-5 text-indigo-500 text-center mr-2"></i>Admin Area
+                                </a>
+                            </template>
+                            
+                            <a href="/pages/dashboard.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i>My Dashboard
+                            </a>
+                            <a href="/pages/profile.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-user w-5 text-slate-400 mr-2"></i>My Profile
+                            </a>
+                            <a href="/pages/enrollments.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2"></i>Enrollments
+                            </a>
+                            
+                            <hr class="border-slate-100">
+                            
+                            <button @click="$store.auth.logout()" class="w-full flex items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition text-left focus:outline-none">
+                                <i class="fa-solid fa-right-from-bracket w-5 mr-2"></i>Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</nav>

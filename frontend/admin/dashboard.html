@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="adminDashboardController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+
+    <!-- Admin Side Navigation -->
+    <div id="admin-sidebar-container" x-init="$store.app.loadLayout('#admin-sidebar-container', '/layouts/adminSidebar.html')"></div>
+
+    <div class="flex-grow flex flex-col min-h-screen">
+        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-7xl w-full mx-auto space-y-8">
+            <!-- Header -->
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-900">Administration Console</h1>
+                <p class="text-slate-500 mt-1 text-sm">Oversee registered users, courses catalog, certificates generation, and site news.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Registered Users</p>
+                        <p class="text-2xl font-extrabold text-slate-800" x-text="usersCount"></p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-book"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Active Courses</p>
+                        <p class="text-2xl font-extrabold text-slate-800" x-text="coursesCount"></p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-award"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Issued Certs</p>
+                        <p class="text-2xl font-extrabold text-slate-800" x-text="certsCount"></p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-newspaper"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">News Posts</p>
+                        <p class="text-2xl font-extrabold text-slate-800" x-text="newsCount"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity block -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+                <h2 class="text-lg font-bold text-slate-800 mb-4">Quick Operations Overview</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="/admin/courses.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
+                        <i class="fa-solid fa-plus-circle text-2xl text-indigo-500"></i>
+                        <span class="font-semibold text-slate-700 text-sm">Add New Course</span>
+                    </a>
+                    <a href="/admin/users.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
+                        <i class="fa-solid fa-user-plus text-2xl text-indigo-500"></i>
+                        <span class="font-semibold text-slate-700 text-sm">Manage User Accounts</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
+                        <i class="fa-solid fa-medal text-2xl text-indigo-500"></i>
+                        <span class="font-semibold text-slate-700 text-sm">Issue Certificate</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { courseService } from '/services/courseService.js';
+        import { userService } from '/services/userService.js';
+        import { certificateService } from '/services/certificateService.js';
+        import { newsService } from '/services/newsService.js';
+        
+        window.adminDashboardController = function() {
+            return {
+                usersCount: 0,
+                coursesCount: 0,
+                certsCount: 0,
+                newsCount: 0,
+                
+                async init() {
+                    try {
+                        const [users, courses, certs, news] = await Promise.all([
+                            userService.getUsersList({ limit: 1 }).catch(() => []),
+                            courseService.getCourses({ limit: 1 }).catch(() => []),
+                            certificateService.getCertificates({ limit: 1 }).catch(() => []),
+                            newsService.getNews({ limit: 1 }).catch(() => [])
+                        ]);
+                        this.usersCount = users.length || 0;
+                        this.coursesCount = courses.length || 0;
+                        this.certsCount = certs.length || 0;
+                        this.newsCount = news.length || 0;
+                    } catch (error) {
+                        console.error("Dashboard stats gather error:", error);
+                    }
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

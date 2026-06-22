@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View course details and check course requirements.">
+    <title>Course Details — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="courseDetailsController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+    <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in">
+        <!-- Back Link -->
+        <a href="/pages/catalog.html" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 mb-8 transition">
+            <i class="fa-solid fa-arrow-left mr-2"></i>Back to Catalog
+        </a>
+
+        <!-- Main Course Panel -->
+        <template x-if="course">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-8 p-8 md:p-12">
+                <!-- Left: Thumbnail & Badges -->
+                <div class="space-y-6">
+                    <img :src="course.thumbnail_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'" 
+                         alt="Course Thumbnail" 
+                         class="rounded-2xl w-full h-80 object-cover border border-slate-100 shadow-inner">
+                         
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-150 p-4 rounded-2xl flex items-center space-x-3">
+                            <i class="fa-solid fa-clock text-xl text-indigo-500"></i>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Duration</p>
+                                <p class="text-sm font-bold text-slate-800" x-text="(course.duration || 'Self-paced') + ' Hours'"></p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-150 p-4 rounded-2xl flex items-center space-x-3">
+                            <i class="fa-solid fa-shield-halved text-xl text-indigo-500"></i>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Credential</p>
+                                <p class="text-sm font-bold text-slate-800">Verified QR</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content & Enrollment -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-200">
+                            Available Now
+                        </span>
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4 leading-tight" x-text="course.title"></h1>
+                        <p class="text-slate-500 text-sm mt-6 leading-relaxed" x-text="course.description"></p>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Course Price</p>
+                            <p class="text-3xl font-extrabold text-slate-900" x-text="helpers.formatPrice(course.price)"></p>
+                        </div>
+
+                        <!-- Action buttons dependent on Auth state -->
+                        <div>
+                            <template x-if="!$store.auth.isAuthenticated">
+                                <a href="/pages/login.html" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 inline-block transition text-center">
+                                    Sign In to Enroll
+                                </a>
+                            </template>
+                            <template x-if="$store.auth.isAuthenticated">
+                                <button @click="enroll()" 
+                                        :disabled="enrolling"
+                                        class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                                        x-text="enrolling ? 'Enrolling...' : 'Enroll in Course'">
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template x-if="!course && !loading">
+            <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
+        </template>
+    </main>
+
+    <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { courseService } from '/services/courseService.js';
+        import { enrollmentService } from '/services/enrollmentService.js';
+        import { helpers } from '/utils/helpers.js';
+        import { notifications } from '/utils/notifications.js';
+        
+        window.courseDetailsController = function() {
+            return {
+                course: null,
+                loading: true,
+                enrolling: false,
+                helpers: helpers,
+                
+                async init() {
+                    const slug = helpers.getQueryParam('slug');
+                    if (slug) {
+                        await this.loadCourse(slug);
+                    } else {
+                        this.loading = false;
+                    }
+                },
+                
+                async loadCourse(slug) {
+                    this.loading = true;
+                    try {
+                        this.course = await courseService.getCourseBySlug(slug);
+                    } catch (error) {
+                        notifications.error("Failed to load course details.");
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                
+                async enroll() {
+                    if (!this.course) return;
+                    this.enrolling = true;
+                    try {
+                        await enrollmentService.enrollSelf(this.course.id);
+                        notifications.success("Successfully enrolled! Redirecting to dashboard...");
+                        setTimeout(() => {
+                            window.location.href = '/pages/dashboard.html';
+                        }, 2000);
+                    } catch (error) {
+                        notifications.error(error.message || "Enrollment failed. Already enrolled?");
+                    } finally {
+                        this.enrolling = false;
+                    }
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

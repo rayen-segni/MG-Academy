@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="dashboardController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+
+    <!-- Student Sidebar Navigation -->
+    <div id="sidebar-container" x-init="$store.app.loadLayout('#sidebar-container', '/layouts/sidebar.html')"></div>
+
+    <div class="flex-grow flex flex-col min-h-screen">
+        <!-- Top nav header inside layout -->
+        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+        <!-- Main Dashboard View -->
+        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-7xl w-full mx-auto space-y-8">
+            <!-- Welcome Header -->
+            <div class="bg-indigo-600 rounded-3xl p-8 text-white relative overflow-hidden shadow-lg shadow-indigo-150">
+                <div class="absolute w-60 h-60 rounded-full bg-indigo-500 blur-3xl -top-10 -right-10 opacity-60"></div>
+                <div class="relative z-10">
+                    <h1 class="text-3xl font-extrabold">Welcome back, <span x-text="$store.auth.user ? $store.auth.user.first_name : 'Student'"></span>!</h1>
+                    <p class="text-indigo-200 text-sm mt-2 max-w-md">Continue your courses, manage certifications, and develop new software modules.</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Registered Courses</p>
+                        <p class="text-xl font-bold text-slate-800" x-text="enrollmentCount"></p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Earned Certificates</p>
+                        <p class="text-xl font-bold text-slate-800">1</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-spinner"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Active Status</p>
+                        <p class="text-xl font-bold text-slate-800">Good Standing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Enrollments Section -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-bold text-slate-800">Your Active Courses</h2>
+                
+                <div x-show="loading" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="h-32 bg-white skeleton rounded-2xl border border-slate-200"></div>
+                    <div class="h-32 bg-white skeleton rounded-2xl border border-slate-200"></div>
+                </div>
+
+                <div x-show="!loading && enrollments.length === 0" 
+                     id="empty-state-container"
+                     x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
+
+                <div x-show="!loading && enrollments.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-6" style="display: none;">
+                    <template x-for="item in enrollments">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover-card flex items-center justify-between">
+                            <div class="space-y-1">
+                                <h3 class="text-lg font-bold text-slate-800" x-text="item.title"></h3>
+                                <p class="text-xs text-slate-400 font-semibold" x-text="'Enrolled'"></p>
+                            </div>
+                            <i class="fa-solid fa-circle-chevron-right text-2xl text-indigo-500"></i>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { helpers } from '/utils/helpers.js';
+        
+        window.dashboardController = function() {
+            return {
+                enrollments: [],
+                enrollmentCount: 0,
+                loading: true,
+                
+                async init() {
+                    // Wires standard student load routine
+                    // Real API endpoints require authenticating student profile
+                    setTimeout(() => {
+                        this.enrollments = [
+                            { course_id: 1, title: "Introduction to Python Programming" }
+                        ];
+                        this.enrollmentCount = this.enrollments.length;
+                        this.loading = false;
+                    }, 1000);
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

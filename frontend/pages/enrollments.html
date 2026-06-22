@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Enrollments — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="enrollmentsController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+
+    <div id="sidebar-container" x-init="$store.app.loadLayout('#sidebar-container', '/layouts/sidebar.html')"></div>
+
+    <div class="flex-grow flex flex-col min-h-screen">
+        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-4xl w-full mx-auto space-y-8">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-900">My Course Enrollments</h1>
+                <p class="text-slate-500 mt-1 text-sm">Review active courses and access certificates for successfully completed paths.</p>
+            </div>
+
+            <!-- Main Listing Panel -->
+            <div class="space-y-4">
+                <template x-if="loading">
+                    <div class="space-y-4">
+                        <div class="h-24 bg-white skeleton rounded-2xl border border-slate-200"></div>
+                        <div class="h-24 bg-white skeleton rounded-2xl border border-slate-200"></div>
+                    </div>
+                </template>
+
+                <template x-if="!loading && enrollments.length === 0">
+                    <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
+                </template>
+
+                <div x-show="!loading && enrollments.length > 0" class="space-y-4" style="display: none;">
+                    <template x-for="item in enrollments">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800" x-text="item.title"></h3>
+                                <p class="text-xs text-slate-400 font-semibold" x-text="'Standard Self-Enrollment'"></p>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-700">Active</span>
+                                <a href="/pages/verify.html" class="px-4 py-2 border border-slate-200 text-slate-600 font-bold rounded-xl text-xs hover:bg-slate-50 transition">
+                                    <i class="fa-solid fa-award mr-1"></i>View Cert
+                                </a>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        window.enrollmentsController = function() {
+            return {
+                enrollments: [],
+                loading: true,
+                
+                init() {
+                    setTimeout(() => {
+                        this.enrollments = [
+                            { course_id: 1, title: "Introduction to Python Programming" }
+                        ];
+                        this.loading = false;
+                    }, 1000);
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

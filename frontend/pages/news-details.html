@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read academy announcements and updates.">
+    <title>News Details — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="newsDetailsController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+    <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in">
+        <!-- Back Link -->
+        <a href="/pages/news.html" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 mb-8 transition">
+            <i class="fa-solid fa-arrow-left mr-2"></i>Back to News
+        </a>
+
+        <!-- Main Article Panel -->
+        <template x-if="article">
+            <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden p-6 md:p-10 space-y-6">
+                <div>
+                    <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider" x-text="helpers.formatDate(article.published_at)"></span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 leading-tight" x-text="article.title"></h1>
+                </div>
+
+                <img :src="article.cover_image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600'" 
+                     alt="Article Cover" 
+                     class="rounded-2xl w-full h-96 object-cover border border-slate-100 shadow-inner">
+
+                <div class="prose max-w-none text-slate-600 leading-relaxed text-sm pt-4" x-html="article.content"></div>
+            </article>
+        </template>
+
+        <template x-if="!article && !loading">
+            <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
+        </template>
+    </main>
+
+    <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { newsService } from '/services/newsService.js';
+        import { helpers } from '/utils/helpers.js';
+        import { notifications } from '/utils/notifications.js';
+        
+        window.newsDetailsController = function() {
+            return {
+                article: null,
+                loading: true,
+                helpers: helpers,
+                
+                async init() {
+                    const slug = helpers.getQueryParam('slug');
+                    if (slug) {
+                        await this.loadArticle(slug);
+                    } else {
+                        this.loading = false;
+                    }
+                },
+                
+                async loadArticle(slug) {
+                    this.loading = true;
+                    try {
+                        this.article = await newsService.getNewsDetails(slug);
+                    } catch (error) {
+                        notifications.error("Failed to load article content.");
+                    } finally {
+                        this.loading = false;
+                    }
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

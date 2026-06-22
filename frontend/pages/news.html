@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academy news and developer updates from MG-Academy.">
+    <title>News & Announcements — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="newsController()">
+
+    <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
+    <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
+    <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-900">Academy Announcements</h1>
+                <p class="text-slate-500 mt-1 text-sm">Stay up to date with new class announcements, platform updates, and technological advancements.</p>
+            </div>
+            
+            <div class="relative max-w-sm w-full">
+                <input type="text" 
+                       x-model="searchQuery" 
+                       @input.debounce.300ms="fetchNews()"
+                       placeholder="Search news..." 
+                       class="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+            </div>
+        </div>
+
+        <!-- Skeleton Loading Grid -->
+        <div x-show="loading" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <template x-for="i in 3">
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="h-48 skeleton"></div>
+                    <div class="p-6 space-y-4">
+                        <div class="h-6 w-3/4 skeleton rounded"></div>
+                        <div class="h-4 w-full skeleton rounded"></div>
+                        <div class="h-4 w-5/6 skeleton rounded"></div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <div class="h-6 w-1/4 skeleton rounded"></div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Empty State Container -->
+        <div x-show="!loading && news.length === 0" 
+             id="empty-state-container"
+             x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
+
+        <!-- News Grid -->
+        <div x-show="!loading && news.length > 0" class="grid grid-cols-1 md:grid-cols-3 gap-8" style="display: none;">
+            <template x-for="item in news" :key="item.id">
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover-card flex flex-col h-full shadow-sm">
+                    <img :src="item.cover_image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600'" 
+                         alt="News Cover" 
+                         class="h-48 w-full object-cover">
+                    
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-xs text-slate-400 font-semibold" x-text="helpers.formatDate(item.published_at)"></span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-2 line-clamp-2" x-text="item.title"></h3>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 mt-6 flex-grow items-end">
+                            <a :href="'/pages/news-details.html?slug=' + item.slug" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition inline-flex items-center">
+                                Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Pagination Section -->
+        <div x-show="totalPages > 1" 
+             id="pagination-container"
+             x-init="$store.app.loadLayout('#pagination-container', '/components/pagination.html')"></div>
+    </main>
+
+    <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
+
+    <!-- Dependency Scripts Loader -->
+    <script type="module">
+        import { newsService } from '/services/newsService.js';
+        import { helpers } from '/utils/helpers.js';
+        
+        window.newsController = function() {
+            return {
+                news: [],
+                loading: true,
+                searchQuery: '',
+                currentPage: 1,
+                totalPages: 1,
+                limit: 6,
+                helpers: helpers,
+                
+                async init() {
+                    await this.fetchNews();
+                },
+                
+                async fetchNews() {
+                    this.loading = true;
+                    try {
+                        const offset = (this.currentPage - 1) * this.limit;
+                        const data = await newsService.getNews({
+                            limit: this.limit,
+                            offset: offset,
+                            search: this.searchQuery
+                        });
+                        this.news = data || [];
+                        this.totalPages = this.news.length === this.limit ? this.currentPage + 1 : this.currentPage;
+                    } catch (error) {
+                        console.error("Failed to load news catalog:", error);
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                
+                async changePage() {
+                    await this.fetchNews();
+                }
+            };
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

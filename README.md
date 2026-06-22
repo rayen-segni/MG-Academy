@@ -69,6 +69,7 @@ To run the backend server locally, follow these steps:
    SECRET_KEY=your_super_secret_jwt_key
    ALGORITHM=HS256
    ACCESS_TOKEN_EXPIRE_MINUTES=60
+   REFRESH_TOKEN_EXPIRE_MINUTES=10080
    CERT_BASE_URL=http://localhost:8000
    CERT_QR_FOLDER=codes
    ```
@@ -88,16 +89,18 @@ To run the backend server locally, follow these steps:
 
 ## 🔐 Authentication & Authorization Flow
 
-MG-Academy uses **JWT (JSON Web Token)** for securing endpoints. 
+MG-Academy uses **JWT (JSON Web Token)** for securing endpoints. It implements an access token and refresh token rotation flow.
 
 ### Flow Overview
-1. The frontend authenticates via `POST /v1/login/` sending user credentials in **Form Data** (standard OAuth2 standard).
-2. The server responds with an `access_token` and `token_type: "bearer"`.
-3. The frontend must store this token locally.
-4. For subsequent requests to authenticated routes, the frontend must attach the token in the headers:
+1. The frontend authenticates via `POST /v1/login/` sending user credentials in **Form Data** (standard OAuth2 flow).
+2. The server responds with an `access_token`, a `refresh_token`, and `token_type: "bearer"`.
+3. The frontend must store both tokens securely.
+4. For subsequent requests to authenticated routes, the frontend must attach the access token in the headers:
    ```http
    Authorization: Bearer <your_access_token>
    ```
+5. When the access token expires (configured via `ACCESS_TOKEN_EXPIRE_MINUTES`), the frontend must request a new token pair using the `POST /v1/login/refresh` endpoint, sending the current `refresh_token` in the body.
+6. To end the session and invalidate both tokens, the frontend calls `POST /v1/login/logout`, passing the `refresh_token` in the request body and the `access_token` in the `Authorization` header.
 
 ### User Roles
 Each user has a role mapped by a `role_id` associated with a database record:
@@ -290,7 +293,7 @@ class NewsResponseUser:
 ### 🔒 Authentication Router (`/v1/login`)
 
 #### ➔ `POST /v1/login/`
-* **Description**: User login. Exchange email and password for a JWT bearer token.
+* **Description**: User login. Exchange email and password for a JWT bearer token and a refresh token.
 * **Role required**: Public (Guest)
 * **Request Type**: `application/x-www-form-urlencoded` (Form Data)
 * **Request Fields**:
@@ -301,11 +304,42 @@ class NewsResponseUser:
     ```json
     {
       "access_token": "eyJhbGciOi...",
+      "refresh_token": "eyJhbGciOi...",
       "token_type": "bearer"
     }
     ```
   * **`403 Forbidden`**: "Invalid Credentials". Email or password is incorrect.
   * **`400 Bad Request`**: "User is not active". The user account has been deactivated.
+
+#### ➔ `POST /v1/login/refresh`
+* **Description**: Refresh access token. Exchange a valid refresh token for a new set of access/refresh tokens (utilizing refresh token rotation).
+* **Role required**: Public (Guest)
+* **Request Type**: `application/json`
+* **Request Body**: `TokenRefreshRequest` schema.
+  ```json
+  {
+    "refresh_token": "eyJhbGciOi..."
+  }
+  ```
+* **Responses**:
+  * **`200 OK`**: Successfully refreshed. Returns a new `Token` schema.
+  * **`401 Unauthorized`**: "Could not validate credentials". The refresh token is invalid, expired, or has already been used/revoked.
+  * **`400 Bad Request`**: "User is not active".
+
+#### ➔ `POST /v1/login/logout`
+* **Description**: Logout user. Immediately blacklists both the active access token and the provided refresh token.
+* **Role required**: Authenticated User (requires active access token in headers).
+* **Request Type**: `application/json`
+* **Headers**: `Authorization: Bearer <access_token>`
+* **Request Body**: `LogoutRequest` schema.
+  ```json
+  {
+    "refresh_token": "eyJhbGciOi..."
+  }
+  ```
+* **Responses**:
+  * **`204 No Content`**: Successfully logged out and tokens revoked.
+  * **`401 Unauthorized`**: "Could not validate credentials".
 
 ---
 

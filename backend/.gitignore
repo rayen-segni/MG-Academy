@@ -2,7 +2,6 @@
 .env
 **/__pycache__/
 *.pyc
-integration.sh
 codes
 
 

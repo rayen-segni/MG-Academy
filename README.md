@@ -665,7 +665,8 @@ frontend/
 ├── scripts/
 │   ├── auth.js                 # Authentication manager (wires login/logout behavior)
 │   ├── tokenManager.js         # JWT Token utilities (storage, expiration, check, extract)
-│   └── routeGuard.js           # Client-side router protection (student & admin checks)
+│   ├── routeGuard.js           # Client-side router protection (student & admin checks)
+│   └── tailwindConfig.js       # Centralized Tailwind theme overrides (logo color palettes)
 │
 ├── services/
 │   ├── apiClient.js            # Base request wrapper with bearer headers and token refresh retry
@@ -738,8 +739,9 @@ To maintain robust execution order without a compilation or bundling layer, Java
    - Alpine.js script must have the `defer` attribute.
    - Example markup order:
    ```html
-   <!-- 1. CSS & Framework CDNs -->
-   <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 1. CSS & Framework CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/scripts/tailwindConfig.js"></script>
    
    <!-- 2. Configurations & Utilities -->
    <script src="/config.js"></script>

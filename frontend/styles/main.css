@@ -1,14 +1,14 @@
 /* Design Tokens & Theme Variables */
 :root {
-    --primary-color: #4f46e5;       /* Indigo 600 */
-    --primary-hover: #4338ca;       /* Indigo 700 */
-    --secondary-color: #06b6d4;     /* Cyan 500 */
-    --accent-color: #8b5cf6;        /* Violet 500 */
-    --neutral-dark: #0f172a;        /* Slate 900 */
-    --neutral-light: #f8fafc;       /* Slate 50 */
+    --primary-color: #008093;       /* Primary Ocean Teal */
+    --primary-hover: #006778;       /* Darker Ocean Teal */
+    --secondary-color: #be123c;     /* Crimson Red accent */
+    --accent-color: #142c48;        /* Midnight Navy */
+    --neutral-dark: #142c48;        /* Midnight Navy */
+    --neutral-light: #f4f6f8;       /* Silver/Light Slate */
     --glass-bg: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(255, 255, 255, 0.4);
-    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 128, 147, 0.08);
 }
 
 /* Base Styles & Typography */

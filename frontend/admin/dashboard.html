@@ -8,8 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="../styles/main.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../scripts/tailwindConfig.js"></script>
 </head>
 <body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="adminDashboardController()">
 
@@ -65,15 +66,15 @@
             <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-800 mb-4">Quick Operations Overview</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <a href="/admin/courses.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
+                    <a href="../admin/courses.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
                         <i class="fa-solid fa-plus-circle text-2xl text-indigo-500"></i>
                         <span class="font-semibold text-slate-700 text-sm">Add New Course</span>
                     </a>
-                    <a href="/admin/users.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
+                    <a href="../admin/users.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
                         <i class="fa-solid fa-user-plus text-2xl text-indigo-500"></i>
                         <span class="font-semibold text-slate-700 text-sm">Manage User Accounts</span>
                     </a>
-                    <a href="/admin/certificates.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
+                    <a href="../admin/certificates.html" class="p-6 bg-slate-50 hover:bg-slate-100 rounded-2xl border border-slate-150 transition flex items-center space-x-3">
                         <i class="fa-solid fa-medal text-2xl text-indigo-500"></i>
                         <span class="font-semibold text-slate-700 text-sm">Issue Certificate</span>
                     </a>
@@ -84,10 +85,10 @@
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
-        import { courseService } from '/services/courseService.js';
-        import { userService } from '/services/userService.js';
-        import { certificateService } from '/services/certificateService.js';
-        import { newsService } from '/services/newsService.js';
+        import { courseService } from "../services/courseService.js";
+        import { userService } from "../services/userService.js";
+        import { certificateService } from "../services/certificateService.js";
+        import { newsService } from "../services/newsService.js";
         
         window.adminDashboardController = function() {
             return {

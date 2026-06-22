@@ -9,8 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="../styles/main.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../scripts/tailwindConfig.js"></script>
 </head>
 <body class="flex flex-col min-h-screen bg-slate-100 text-slate-900" x-data="loginController()">
 
@@ -25,7 +26,7 @@
 
         <div class="max-w-md w-full space-y-8 glass-panel p-8 md:p-10 rounded-3xl border border-white shadow-2xl relative z-10">
             <div class="text-center">
-                <div class="mx-auto w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg mb-4">MG</div>
+                <img src="../assets/logo.png" alt="MG Academy Logo" class="mx-auto h-12 w-auto mb-4">
                 <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Welcome Back</h2>
                 <p class="mt-2 text-sm text-slate-500">Sign in to your learning dashboard</p>
             </div>
@@ -72,7 +73,7 @@
             <div class="text-center mt-6">
                 <p class="text-sm text-slate-500">
                     Don't have an account? 
-                    <a href="/pages/register.html" class="font-bold text-indigo-600 hover:text-indigo-800 transition">Create Account</a>
+                    <a href="../pages/register.html" class="font-bold text-indigo-600 hover:text-indigo-800 transition">Create Account</a>
                 </p>
             </div>
         </div>
@@ -82,8 +83,8 @@
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
-        import { validators } from '/utils/validators.js';
-        import { notifications } from '/utils/notifications.js';
+        import { validators } from "../utils/validators.js";
+        import { notifications } from "../utils/notifications.js";
         
         window.loginController = function() {
             return {

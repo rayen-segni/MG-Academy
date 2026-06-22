@@ -1,15 +1,26 @@
+const getBasePath = () => {
+    const path = window.location.pathname;
+    const match = path.match(/^.*\/(frontend)\/?/);
+    if (match) {
+        return match[0].endsWith('/') ? match[0].slice(0, -1) : match[0];
+    }
+    return '';
+};
+
+const basePath = getBasePath();
+
 export const CONFIG = {
     API_BASE_URL: "http://127.0.0.1:8000/v1",
     APP_NAME: "MG-Academy",
     PATHS: {
-        HOME: "/index.html",
-        LOGIN: "/pages/login.html",
-        REGISTER: "/pages/register.html",
-        DASHBOARD: "/pages/dashboard.html",
-        PROFILE: "/pages/profile.html",
-        ENROLLMENTS: "/pages/enrollments.html",
-        ADMIN_DASHBOARD: "/admin/dashboard.html",
-        VERIFY_CERTIFICATE: "/pages/verify.html"
+        HOME: basePath + "/index.html",
+        LOGIN: basePath + "/pages/login.html",
+        REGISTER: basePath + "/pages/register.html",
+        DASHBOARD: basePath + "/pages/dashboard.html",
+        PROFILE: basePath + "/pages/profile.html",
+        ENROLLMENTS: basePath + "/pages/enrollments.html",
+        ADMIN_DASHBOARD: basePath + "/admin/dashboard.html",
+        VERIFY_CERTIFICATE: basePath + "/pages/verify.html"
     },
     STORAGE_KEYS: {
         ACCESS_TOKEN: "mg_access_token",

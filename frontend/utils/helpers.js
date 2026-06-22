@@ -14,14 +14,45 @@ export const helpers = {
         return urlParams.get(name);
     },
     
+    getBasePath() {
+        const path = window.location.pathname;
+        const match = path.match(/^.*\/(frontend)\/?/);
+        if (match) {
+            return match[0].endsWith('/') ? match[0].slice(0, -1) : match[0];
+        }
+        return '';
+    },
+
     async loadComponent(containerSelector, componentUrl) {
         try {
-            const response = await fetch(componentUrl);
+            const basePath = this.getBasePath();
+            let targetUrl = componentUrl;
+            if (componentUrl.startsWith('/')) {
+                targetUrl = basePath + componentUrl;
+            }
+            
+            const response = await fetch(targetUrl);
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
             const html = await response.text();
             const container = document.querySelector(containerSelector);
             if (container) {
                 container.innerHTML = html;
+                
+                // Rewrite absolute links if running under a subdirectory base path
+                if (basePath) {
+                    container.querySelectorAll('[href^="/"]').forEach(el => {
+                        const href = el.getAttribute('href');
+                        if (!href.startsWith(basePath)) {
+                            el.setAttribute('href', basePath + href);
+                        }
+                    });
+                    container.querySelectorAll('[src^="/"]').forEach(el => {
+                        const src = el.getAttribute('src');
+                        if (!src.startsWith(basePath)) {
+                            el.setAttribute('src', basePath + src);
+                        }
+                    });
+                }
                 
                 // Dispatch event to announce layout insertion, which helps wire nested Alpine states
                 container.dispatchEvent(new CustomEvent('component-loaded', { 

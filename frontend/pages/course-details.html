@@ -25,8 +25,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="../styles/main.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../scripts/tailwindConfig.js"></script>
 </head>
 <body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="courseDetailsController()">
 
@@ -36,7 +37,7 @@
 
     <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in">
         <!-- Back Link -->
-        <a href="/pages/catalog.html" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 mb-8 transition">
+        <a href="../pages/catalog.html" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 mb-8 transition">
             <i class="fa-solid fa-arrow-left mr-2"></i>Back to Catalog
         </a>
 
@@ -86,7 +87,7 @@
                         <!-- Action buttons dependent on Auth state -->
                         <div>
                             <template x-if="!$store.auth.isAuthenticated">
-                                <a href="/pages/login.html" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 inline-block transition text-center">
+                                <a href="../pages/login.html" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 inline-block transition text-center">
                                     Sign In to Enroll
                                 </a>
                             </template>
@@ -112,10 +113,10 @@
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
-        import { courseService } from '/services/courseService.js';
-        import { enrollmentService } from '/services/enrollmentService.js';
-        import { helpers } from '/utils/helpers.js';
-        import { notifications } from '/utils/notifications.js';
+        import { courseService } from "../services/courseService.js";
+        import { enrollmentService } from "../services/enrollmentService.js";
+        import { helpers } from "../utils/helpers.js";
+        import { notifications } from "../utils/notifications.js";
         
         window.courseDetailsController = function() {
             return {

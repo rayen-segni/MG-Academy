@@ -25,8 +25,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="../styles/main.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../scripts/tailwindConfig.js"></script>
 </head>
 <body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="catalogController()">
 
@@ -108,8 +109,8 @@
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
-        import { courseService } from '/services/courseService.js';
-        import { helpers } from '/utils/helpers.js';
+        import { courseService } from "../services/courseService.js";
+        import { helpers } from "../utils/helpers.js";
         
         window.catalogController = function() {
             return {

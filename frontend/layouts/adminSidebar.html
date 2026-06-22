@@ -1,33 +1,31 @@
 <aside class="w-64 bg-slate-900 text-slate-400 min-h-screen p-6 hidden md:block" x-data>
     <div class="flex items-center space-x-2 mb-8">
-        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">
-            MG
-        </div>
+        <img :src="helpers.getBasePath() + '/assets/logo.png'" alt="MG Academy Logo" class="h-8 w-auto">
         <span class="font-bold text-lg text-white">Admin Hub</span>
     </div>
     
     <nav class="space-y-1">
-        <a href="/admin/dashboard.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <a :href="helpers.getBasePath() + '/admin/dashboard.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
             <i class="fa-solid fa-chart-line w-6"></i>Dashboard
         </a>
-        <a href="/admin/users.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <a :href="helpers.getBasePath() + '/admin/users.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
             <i class="fa-solid fa-users w-6"></i>Users CRUD
         </a>
-        <a href="/admin/courses.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <a :href="helpers.getBasePath() + '/admin/courses.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
             <i class="fa-solid fa-book w-6"></i>Courses CRUD
         </a>
-        <a href="/admin/enrollments.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <a :href="helpers.getBasePath() + '/admin/enrollments.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
             <i class="fa-solid fa-user-graduate w-6"></i>Enrollments
         </a>
-        <a href="/admin/certificates.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <a :href="helpers.getBasePath() + '/admin/certificates.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
             <i class="fa-solid fa-award w-6"></i>Certificates
         </a>
-        <a href="/admin/news.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <a :href="helpers.getBasePath() + '/admin/news.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
             <i class="fa-solid fa-newspaper w-6"></i>News CRUD
         </a>
         
         <div class="pt-6 border-t border-slate-800 mt-6 space-y-1">
-            <a href="/index.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <a :href="helpers.getBasePath() + '/index.html'" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-globe w-6"></i>Go Public
             </a>
             <button @click="$store.auth.logout()" class="w-full flex items-center px-4 py-3 rounded-xl text-sm font-medium text-red-400 hover:bg-red-950/30 hover:text-red-300 transition text-left">

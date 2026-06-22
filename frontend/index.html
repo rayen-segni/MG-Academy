@@ -60,26 +60,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom Style System -->
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="styles/main.css">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="scripts/tailwindConfig.js"></script>
 </head>
 
 <body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data>
@@ -118,11 +103,11 @@
                 </p>
 
                 <div class="mt-10 flex flex-wrap justify-center gap-4">
-                    <a href="/pages/catalog.html"
+                    <a href="pages/catalog.html"
                         class="px-8 py-4 rounded-xl font-medium text-white shadow-lg bg-indigo-600 hover:bg-indigo-700 transition duration-150 transform hover:-translate-y-0.5">
                         <i class="fa-solid fa-graduation-cap mr-2"></i>Explore Catalog
                     </a>
-                    <a href="/pages/verify.html"
+                    <a href="pages/verify.html"
                         class="px-8 py-4 rounded-xl font-medium text-indigo-400 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition duration-150 transform hover:-translate-y-0.5">
                         <i class="fa-solid fa-certificate mr-2"></i>Verify Certificate
                     </a>
@@ -208,20 +193,20 @@
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
-        import { CONFIG } from '/config.js';
-        import { storage } from '/utils/storage.js';
-        import { helpers } from '/utils/helpers.js';
-        import { validators } from '/utils/validators.js';
-        import { notifications } from '/utils/notifications.js';
+        import { CONFIG } from "./config.js";
+        import { storage } from "./utils/storage.js";
+        import { helpers } from "./utils/helpers.js";
+        import { validators } from "./utils/validators.js";
+        import { notifications } from "./utils/notifications.js";
 
-        import { tokenManager } from '/scripts/tokenManager.js';
-        import { routeGuard } from '/scripts/routeGuard.js';
-        import { apiClient } from '/services/apiClient.js';
-        import { authService } from '/services/authService.js';
+        import { tokenManager } from "./scripts/tokenManager.js";
+        import { routeGuard } from "./scripts/routeGuard.js";
+        import { apiClient } from "./services/apiClient.js";
+        import { authService } from "./services/authService.js";
 
-        import { appStore } from '/stores/appStore.js';
-        import { authStore } from '/stores/authStore.js';
-        import { authBootstrap } from '/scripts/auth.js';
+        import { appStore } from "./stores/appStore.js";
+        import { authStore } from "./stores/authStore.js";
+        import { authBootstrap } from "./scripts/auth.js";
 
         // Register Alpine stores on initialization
         document.addEventListener('alpine:init', () => {

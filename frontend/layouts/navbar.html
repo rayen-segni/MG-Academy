@@ -3,20 +3,18 @@
         <div class="flex justify-between h-16">
             <div class="flex items-center space-x-8">
                 <!-- Logo -->
-                <a href="/index.html" class="flex-shrink-0 flex items-center space-x-2">
-                    <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
-                        MG
-                    </div>
+                <a :href="helpers.getBasePath() + '/index.html'" class="flex-shrink-0 flex items-center space-x-2">
+                    <img :src="helpers.getBasePath() + '/assets/logo.png'" alt="MG Academy Logo" class="h-9 w-auto">
                     <span class="font-bold text-xl tracking-tight text-slate-800">MG-Academy</span>
                 </a>
                 
                 <!-- Public Navigation Links -->
                 <div class="hidden md:flex space-x-1">
-                    <a href="/pages/catalog.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Catalog</a>
-                    <a href="/pages/news.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">News</a>
-                    <a href="/pages/verify.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Verify Cert</a>
-                    <a href="/pages/about.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
-                    <a href="/pages/contact.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Contact</a>
+                    <a :href="helpers.getBasePath() + '/pages/catalog.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Catalog</a>
+                    <a :href="helpers.getBasePath() + '/pages/news.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">News</a>
+                    <a :href="helpers.getBasePath() + '/pages/verify.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Verify Cert</a>
+                    <a :href="helpers.getBasePath() + '/pages/about.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
+                    <a :href="helpers.getBasePath() + '/pages/contact.html'" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Contact</a>
                 </div>
             </div>
             
@@ -25,8 +23,8 @@
                 <!-- Guest controls -->
                 <template x-if="!$store.auth.isAuthenticated">
                     <div class="flex items-center space-x-3">
-                        <a href="/pages/login.html" class="px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 transition">Sign In</a>
-                        <a href="/pages/register.html" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">Sign Up</a>
+                        <a :href="helpers.getBasePath() + '/pages/login.html'" class="px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 transition">Sign In</a>
+                        <a :href="helpers.getBasePath() + '/pages/register.html'" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">Sign Up</a>
                     </div>
                 </template>
                 
@@ -58,18 +56,18 @@
 
                             <!-- Admin Area Link -->
                             <template x-if="$store.auth.user && $store.auth.user.role === 'admin'">
-                                <a href="/admin/dashboard.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                                <a :href="helpers.getBasePath() + '/admin/dashboard.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                     <i class="fa-solid fa-toolbox w-5 text-indigo-500 text-center mr-2"></i>Admin Area
                                 </a>
                             </template>
                             
-                            <a href="/pages/dashboard.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + '/pages/dashboard.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i>My Dashboard
                             </a>
-                            <a href="/pages/profile.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + '/pages/profile.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-user w-5 text-slate-400 mr-2"></i>My Profile
                             </a>
-                            <a href="/pages/enrollments.html" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + '/pages/enrollments.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2"></i>Enrollments
                             </a>
                             

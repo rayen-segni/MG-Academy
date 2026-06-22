@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /pages/catalog.html
+Allow: /pages/course-details.html
+Allow: /pages/news.html
+Allow: /pages/news-details.html
+Allow: /pages/about.html
+Allow: /pages/contact.html
+Allow: /pages/verify.html
+
+# Block indexing of authenticated student resources and layout files
+Disallow: /pages/dashboard.html
+Disallow: /pages/profile.html
+Disallow: /pages/enrollments.html
+Disallow: /admin/
+Disallow: /components/
+Disallow: /layouts/
+Disallow: /scripts/
+Disallow: /services/
+Disallow: /stores/
+Disallow: /utils/
+Disallow: /config.js
+
+Sitemap: https://mg-trainingcenter.com/sitemap.xml

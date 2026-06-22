@@ -857,6 +857,32 @@ Reusable markup (like toast alerts or loader overlays) resides in the page once 
      class="fixed top-4 right-4 p-4 rounded shadow bg-green-500 text-white transition-opacity">
     <p x-text="$store.app.toast.message"></p>
 </div>
+
+---
+
+## 📈 Search Engine Optimization (SEO) & Geotargeting (GEO)
+
+To maximize discoverability and provide country-specific optimization, we implement the following stack elements:
+
+### 1. Indexing & Sitemaps
+* **robots.txt**: Grants permission to indexers for public directories (homepage, catalog, news, verify) while blacklisting private routes (`/admin/` and dashboard paths).
+* **sitemap.xml**: Maps priority routes to ensure search bots index our catalogs and news updates promptly.
+
+### 2. Geographic Metas (GEO Target)
+Public pages feature coordinates and regional indicators targeting localized regions, e.g.:
+```html
+<meta name="geo.region" content="US-NY" />
+<meta name="geo.placename" content="New York" />
+<meta name="geo.position" content="40.7128;-74.0060" />
+<meta name="ICBM" content="40.7128, -74.0060" />
 ```
 
+### 3. Dynamic JSON-LD Structured Data
+Structured schema markup is dynamically generated and injected into the page `<head>` during runtime resolution using the `helpers.injectSchema(data)` utility. This allows search engines to read course specs and news details as Rich Search Snippets:
+* **Organization Schema**: Static markup inside `index.html`.
+* **Course Schema**: Dynamically injected on `course-details.html`.
+* **NewsArticle Schema**: Dynamically injected on `news-details.html`.
+
+### 4. Translation & i18n Engine
+Localization is handled on the client-side via `utils/i18n.js`. It reads language cookies/storage, sets the html `lang` attributes dynamically, and re-renders localized pages when the language setting changes.
 

@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="View course details and check course requirements.">
+    <meta name="description" content="Detailed overview of professional development course at MG-Academy. Explore prices, course schedules, and verified certification requirements.">
     <title>Course Details — MG-Academy</title>
+    
+    <!-- GEO Targeting Coordinates -->
+    <meta name="geo.region" content="US-NY" />
+    <meta name="geo.placename" content="New York" />
+    <meta name="geo.position" content="40.7128;-74.0060" />
+    <meta name="ICBM" content="40.7128, -74.0060" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mg-trainingcenter.com/pages/course-details.html">
+    <meta property="og:title" content="Course Details — MG-Academy">
+    <meta property="og:description" content="Detailed overview of professional development course at MG-Academy. Explore prices, course schedules, and verified certification requirements.">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://mg-trainingcenter.com/pages/course-details.html">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -121,6 +137,32 @@
                     this.loading = true;
                     try {
                         this.course = await courseService.getCourseBySlug(slug);
+                        
+                        // SEO Dynamic Updates
+                        helpers.updateMetaTags({
+                            title: `${this.course.title} — MG-Academy`,
+                            description: this.course.description,
+                            canonical: `https://mg-trainingcenter.com/pages/course-details.html?slug=${this.course.slug}`,
+                            image: this.course.thumbnail_url
+                        });
+                        
+                        helpers.injectSchema({
+                            "@context": "https://schema.org",
+                            "@type": "Course",
+                            "name": this.course.title,
+                            "description": this.course.description,
+                            "provider": {
+                                "@type": "Organization",
+                                "name": "MG-Academy",
+                                "sameAs": "https://mg-academy.com"
+                            },
+                            "offers": {
+                                "@type": "Offer",
+                                "category": "Paid",
+                                "price": this.course.price,
+                                "priceCurrency": "USD"
+                            }
+                        });
                     } catch (error) {
                         notifications.error("Failed to load course details.");
                     } finally {

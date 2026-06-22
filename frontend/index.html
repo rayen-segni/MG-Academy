@@ -1,22 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Welcome to MG-Academy, a professional learning platform with courses, certifications, and academy news updates.">
+    <meta name="description"
+        content="Welcome to MG-Academy, a professional learning platform with courses, certifications, and academy news updates.">
     <title>MG-Academy — Online Learning Platform</title>
+
+    <!-- GEO Targeting Metas -->
+    <meta name="geo.region" content="US-NY" />
+    <meta name="geo.placename" content="New York" />
+    <meta name="geo.position" content="40.7128;-74.0060" />
+    <meta name="ICBM" content="40.7128, -74.0060" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mg-trainingcenter.com/">
+    <meta property="og:title" content="MG-Academy — Online Learning Platform">
+    <meta property="og:description"
+        content="Unlock unlimited backend software engineering courses and verified credentials.">
+    <meta property="og:image" content="https://mg-trainingcenter.com/assets/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mg-trainingcenter.com/">
+    <meta property="twitter:title" content="MG-Academy — Online Learning Platform">
+    <meta property="twitter:description"
+        content="Unlock unlimited backend software engineering courses and verified credentials.">
+    <meta property="twitter:image" content="https://mg-trainingcenter.com/assets/logo.png">
+
+    <!-- Canonical URL Link -->
+    <link rel="canonical" href="https://mg-trainingcenter.com/">
+
+    <!-- Organization Schema JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MG-Academy",
+      "url": "https://mg-trainingcenter.com/",
+      "logo": "https://mg-trainingcenter.com/assets/logo.png",
+      "sameAs": [
+        "https://github.com/mg-academy",
+        "https://linkedin.com/company/mg-academy"
+      ]
+    }
+    </script>
+
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Custom Style System -->
     <link rel="stylesheet" href="/styles/main.css">
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -36,6 +81,7 @@
         }
     </script>
 </head>
+
 <body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data>
 
     <!-- Global App Loader -->
@@ -45,38 +91,46 @@
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
 
     <!-- Dynamic Header Layout -->
-    <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
+    <header id="navbar-container" class="sticky top-0 z-40 w-full"
+        x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
 
     <!-- Hero / Main content section -->
     <main class="flex-grow flex flex-col justify-center animate-fade-in">
         <section class="relative py-20 overflow-hidden bg-slate-900 text-white">
             <!-- Background grids/decorations -->
-            <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-            
+            <div
+                class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]">
+            </div>
+
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
-                <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-600/30 text-indigo-300 border border-brand-600/50 mb-6">
+                <span
+                    class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-600/30 text-indigo-300 border border-brand-600/50 mb-6">
                     Unlock Unlimited Knowledge
                 </span>
-                
+
                 <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight">
                     Empower Your Career with <span class="text-indigo-400">MG-Academy</span>
                 </h1>
-                
+
                 <p class="mt-6 text-xl text-slate-300 max-w-2xl">
-                    High-quality courses designed by industrial experts. Learn at your own pace, get recognized certificates, and stay updated with technology.
+                    High-quality courses designed by industrial experts. Learn at your own pace, get recognized
+                    certificates, and stay updated with technology.
                 </p>
-                
+
                 <div class="mt-10 flex flex-wrap justify-center gap-4">
-                    <a href="/pages/catalog.html" class="px-8 py-4 rounded-xl font-medium text-white shadow-lg bg-indigo-600 hover:bg-indigo-700 transition duration-150 transform hover:-translate-y-0.5">
+                    <a href="/pages/catalog.html"
+                        class="px-8 py-4 rounded-xl font-medium text-white shadow-lg bg-indigo-600 hover:bg-indigo-700 transition duration-150 transform hover:-translate-y-0.5">
                         <i class="fa-solid fa-graduation-cap mr-2"></i>Explore Catalog
                     </a>
-                    <a href="/pages/verify.html" class="px-8 py-4 rounded-xl font-medium text-indigo-400 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition duration-150 transform hover:-translate-y-0.5">
+                    <a href="/pages/verify.html"
+                        class="px-8 py-4 rounded-xl font-medium text-indigo-400 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition duration-150 transform hover:-translate-y-0.5">
                         <i class="fa-solid fa-certificate mr-2"></i>Verify Certificate
                     </a>
                 </div>
 
                 <!-- Fast Info Grid -->
-                <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-5xl border-t border-slate-800 pt-12 text-left">
+                <div
+                    class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-5xl border-t border-slate-800 pt-12 text-left">
                     <div>
                         <p class="text-4xl font-bold text-indigo-400">20+</p>
                         <p class="text-slate-400 text-sm mt-1">Professional Courses</p>
@@ -105,36 +159,43 @@
                         Start Learning In Minutes
                     </h2>
                     <p class="mt-4 text-lg text-slate-500">
-                        Follow our guided paths designed to take you from a complete beginner to a production-ready engineer.
+                        Follow our guided paths designed to take you from a complete beginner to a production-ready
+                        engineer.
                     </p>
                 </div>
-                
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Feature Card 1 -->
                     <div class="p-8 rounded-2xl bg-white border border-slate-200 hover-card">
-                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
+                        <div
+                            class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
                             <i class="fa-solid fa-code"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">Modern Development</h3>
-                        <p class="text-slate-500">Master backend frameworks, databases, and deployment pipelines using modern software engineering patterns.</p>
+                        <p class="text-slate-500">Master backend frameworks, databases, and deployment pipelines using
+                            modern software engineering patterns.</p>
                     </div>
 
                     <!-- Feature Card 2 -->
                     <div class="p-8 rounded-2xl bg-white border border-slate-200 hover-card">
-                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
+                        <div
+                            class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">Verified Certifications</h3>
-                        <p class="text-slate-500">Generate secure certificates with unique validation codes and QR verification links immediately upon course completion.</p>
+                        <p class="text-slate-500">Generate secure certificates with unique validation codes and QR
+                            verification links immediately upon course completion.</p>
                     </div>
 
                     <!-- Feature Card 3 -->
                     <div class="p-8 rounded-2xl bg-white border border-slate-200 hover-card">
-                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
+                        <div
+                            class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-6">
                             <i class="fa-solid fa-bullhorn"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">Latest Academy News</h3>
-                        <p class="text-slate-500">Stay up to date with new class announcements, platform updates, and technological advancements posted directly from our staff.</p>
+                        <p class="text-slate-500">Stay up to date with new class announcements, platform updates, and
+                            technological advancements posted directly from our staff.</p>
                     </div>
                 </div>
             </div>
@@ -142,7 +203,8 @@
     </main>
 
     <!-- Dynamic Footer Layout -->
-    <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
+    <footer id="footer-container" class="mt-auto w-full"
+        x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
@@ -151,12 +213,12 @@
         import { helpers } from '/utils/helpers.js';
         import { validators } from '/utils/validators.js';
         import { notifications } from '/utils/notifications.js';
-        
+
         import { tokenManager } from '/scripts/tokenManager.js';
         import { routeGuard } from '/scripts/routeGuard.js';
         import { apiClient } from '/services/apiClient.js';
         import { authService } from '/services/authService.js';
-        
+
         import { appStore } from '/stores/appStore.js';
         import { authStore } from '/stores/authStore.js';
         import { authBootstrap } from '/scripts/auth.js';
@@ -165,7 +227,7 @@
         document.addEventListener('alpine:init', () => {
             Alpine.store('app', appStore);
             Alpine.store('auth', authStore);
-            
+
             // Bootstrap Auth (checks sessions and guards active route)
             authBootstrap();
         });
@@ -174,4 +236,5 @@
     <!-- Alpine JS Engine -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
+
 </html>

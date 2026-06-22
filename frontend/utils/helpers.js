@@ -32,7 +32,58 @@ export const helpers = {
         } catch (error) {
             console.error(`Error loading component from ${componentUrl}:`, error);
         }
+    },
+
+    injectSchema(schemaData) {
+        try {
+            const existingSchemas = document.querySelectorAll('script[type="application/ld+json"].dynamic-schema');
+            existingSchemas.forEach(el => el.remove());
+            
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.className = 'dynamic-schema';
+            script.text = JSON.stringify(schemaData);
+            document.head.appendChild(script);
+        } catch (e) {
+            console.error("Schema injection error:", e);
+        }
+    },
+    
+    updateMetaTags(metaConfig = {}) {
+        if (metaConfig.title) {
+            document.title = metaConfig.title;
+        }
+        
+        const setMeta = (name, content, isProperty = false) => {
+            if (!content) return;
+            const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
+            let el = document.querySelector(selector);
+            if (!el) {
+                el = document.createElement('meta');
+                if (isProperty) el.setAttribute('property', name);
+                else el.setAttribute('name', name);
+                document.head.appendChild(el);
+            }
+            el.setAttribute('content', content);
+        };
+        
+        setMeta('description', metaConfig.description);
+        setMeta('og:title', metaConfig.title || metaConfig.ogTitle, true);
+        setMeta('og:description', metaConfig.description || metaConfig.ogDescription, true);
+        setMeta('og:image', metaConfig.image || metaConfig.ogImage, true);
+        setMeta('og:url', metaConfig.url || window.location.href, true);
+        
+        if (metaConfig.canonical) {
+            let link = document.querySelector('link[rel="canonical"]');
+            if (!link) {
+                link = document.createElement('link');
+                link.setAttribute('rel', 'canonical');
+                document.head.appendChild(link);
+            }
+            link.setAttribute('href', metaConfig.canonical);
+        }
     }
 };
 
 window.helpers = helpers;
+

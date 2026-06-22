@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Read academy announcements and updates.">
+    <meta name="description" content="Read full announcements and student notifications on MG-Academy. Platform updates and technological releases.">
     <title>News Details — MG-Academy</title>
+    
+    <!-- GEO Target variables -->
+    <meta name="geo.region" content="US-NY" />
+    <meta name="geo.placename" content="New York" />
+    <meta name="geo.position" content="40.7128;-74.0060" />
+    <meta name="ICBM" content="40.7128, -74.0060" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mg-trainingcenter.com/pages/news-details.html">
+    <meta property="og:title" content="News Details — MG-Academy">
+    <meta property="og:description" content="Read full announcements and student notifications on MG-Academy. Platform updates and technological releases.">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://mg-trainingcenter.com/pages/news-details.html">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +88,29 @@
                     this.loading = true;
                     try {
                         this.article = await newsService.getNewsDetails(slug);
+                        
+                        // SEO Dynamic Updates
+                        helpers.updateMetaTags({
+                            title: `${this.article.title} — MG-Academy`,
+                            description: this.article.title,
+                            canonical: `https://mg-trainingcenter.com/pages/news-details.html?slug=${this.article.slug}`,
+                            image: this.article.cover_image
+                        });
+                        
+                        helpers.injectSchema({
+                            "@context": "https://schema.org",
+                            "@type": "NewsArticle",
+                            "headline": this.article.title,
+                            "image": [
+                                this.article.cover_image || "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600"
+                            ],
+                            "datePublished": this.article.published_at,
+                            "author": [{
+                                "@type": "Organization",
+                                "name": "MG-Academy Staff",
+                                "url": "https://mg-trainingcenter.com/"
+                            }]
+                        });
                     } catch (error) {
                         notifications.error("Failed to load article content.");
                     } finally {

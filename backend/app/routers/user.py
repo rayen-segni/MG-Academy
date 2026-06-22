@@ -85,7 +85,7 @@ def create_user(user: schemas.UserCreate,
             cur.execute(query, (user.first_name, user.last_name, user.email, user.phone, user.password))
             new_user = cur.fetchone()
             db.commit() # Commit changes if the insert succeeds
-            return new_user
+            return {"id" : new_user[0]}
             
         # 2. Catch the exact unique constraint violation error
         except UniqueViolation:

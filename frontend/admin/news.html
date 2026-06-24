@@ -110,16 +110,29 @@
                     <input id="newsTitle" type="text" x-model="formData.title" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                 </div>
                 <div>
-                    <label for="newsSlug" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">URL Slug</label>
-                    <input id="newsSlug" type="text" x-model="formData.slug" required :disabled="editMode" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition disabled:bg-slate-100 disabled:cursor-not-allowed">
-                </div>
-                <div>
                     <label for="newsContent" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Content (HTML markup support)</label>
                     <textarea id="newsContent" rows="6" x-model="formData.content" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition"></textarea>
                 </div>
                 <div>
-                    <label for="newsCover" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Cover Image URL</label>
-                    <input id="newsCover" type="url" x-model="formData.cover_image" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Cover Image</label>
+                    <div class="mt-1 flex items-center space-x-3">
+                        <div class="flex-grow">
+                            <input id="newsCover" type="text" x-model="formData.cover_image" required placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition" @input="coverFile = null; coverFileName = ''">
+                        </div>
+                        <div class="flex-shrink-0">
+                            <input type="file" id="newsCoverFile" accept="image/*" class="hidden" @change="(e) => {
+                                const file = e.target.files[0];
+                                if (!file) return;
+                                coverFile = file;
+                                coverFileName = file.name;
+                                formData.cover_image = file.name;
+                            }">
+                            <button type="button" @click="document.getElementById('newsCoverFile').click()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center space-x-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
+                                <span>Choose File</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
@@ -156,6 +169,8 @@
                 totalPages: 1,
                 limit: 10,
                 helpers: helpers,
+                coverFile: null,
+                coverFileName: '',
                 formData: {
                     title: '',
                     slug: '',
@@ -188,6 +203,8 @@
                 
                 openCreateModal() {
                     this.editMode = false;
+                    this.coverFile = null;
+                    this.coverFileName = '';
                     this.formData = {
                         title: '',
                         slug: '',
@@ -201,6 +218,8 @@
                 
                 openEditModal(item) {
                     this.editMode = true;
+                    this.coverFile = null;
+                    this.coverFileName = '';
                     this.formData = { ...item };
                     this.formOpen = true;
                 },
@@ -209,9 +228,24 @@
                     try {
                         window.Alpine.store('app').setLoading(true);
                         
+                        if (this.coverFile) {
+                            try {
+                                let uploadSlug = this.formData.slug;
+                                if (!uploadSlug && this.formData.title) {
+                                    const normalized = this.formData.title.toLowerCase().replace(/[\s\_]+/g, '-').replace(/[^a-z0-9\-]+/g, '').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+                                    const day = new Date().getDate();
+                                    uploadSlug = `${normalized}-${day}`;
+                                }
+                                const url = await helpers.uploadFile(this.coverFile, uploadSlug);
+                                this.formData.cover_image = url;
+                            } catch (err) {
+                                notifications.error("Cover image upload failed.");
+                                return;
+                            }
+                        }
+                        
                         const payload = {
                             title: this.formData.title,
-                            slug: this.formData.slug,
                             content: this.formData.content,
                             cover_image: this.formData.cover_image,
                             display_order: parseInt(this.formData.display_order),

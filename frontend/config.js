@@ -20,6 +20,7 @@ export const CONFIG = {
         PROFILE: basePath + "/pages/profile.html",
         ENROLLMENTS: basePath + "/pages/enrollments.html",
         ADMIN_DASHBOARD: basePath + "/admin/dashboard.html",
+        ADMIN_ENROLLMENTS: basePath + "/admin/enrollments.html",
         VERIFY_CERTIFICATE: basePath + "/pages/verify.html",
         SERVICES: basePath + "/pages/services.html"
     },

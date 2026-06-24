@@ -105,4 +105,12 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Connection = Depen
     if is_token_revoked(token, db):
         raise credentials_exception
 
-    return verify_access_token(token, credentials_exception)
+    token_data = verify_access_token(token, credentials_exception)
+
+    with db.cursor() as cur:
+        cur.execute("SELECT is_active FROM users WHERE id = %s;", (token_data.user_id,))
+        user = cur.fetchone()
+        if user is None or not user.is_active:
+            raise credentials_exception
+
+    return token_data

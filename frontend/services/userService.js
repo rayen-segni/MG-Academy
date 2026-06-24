@@ -5,6 +5,10 @@ export const userService = {
         return await apiClient.post('/user/', userData);
     },
     
+    async createUserAdmin(userData) {
+        return await apiClient.post('/user/admin', userData);
+    },
+    
     async getUserProfile(id) {
         return await apiClient.get(`/user/${id}`);
     },

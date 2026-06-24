@@ -30,13 +30,19 @@
                     <h1 class="text-3xl font-extrabold text-slate-900">User Accounts</h1>
                     <p class="text-slate-500 mt-1 text-sm">Review, modify user authorization roles, or terminate student registrations.</p>
                 </div>
-                <div class="relative max-w-xs w-full">
-                    <input type="text" 
-                           x-model="searchQuery" 
-                           @input.debounce.300ms="fetchUsers()"
-                           placeholder="Search users..." 
-                           class="w-full px-4 py-2 pl-9 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                <div class="flex items-center gap-3 max-w-md w-full sm:justify-end">
+                    <div class="relative flex-grow sm:max-w-xs">
+                        <input type="text" 
+                               x-model="searchQuery" 
+                               @input.debounce.300ms="fetchUsers()"
+                               placeholder="Search users..." 
+                               class="w-full px-4 py-2 pl-9 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                    </div>
+                    <button @click="openCreateModal()" 
+                            class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-plus text-xs"></i> Add User
+                    </button>
                 </div>
             </div>
 
@@ -82,22 +88,18 @@
                                     </td>
                                     <td class="px-6 py-4 text-xs font-medium" x-text="user.phone"></td>
                                     <td class="px-6 py-4">
-                                        <select :value="user.role === 'admin' ? 1 : 2" 
-                                                @change="changeRole(user.id, $event.target.value)"
-                                                class="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                            <option value="2">Student</option>
-                                            <option value="1">Admin</option>
-                                        </select>
+                                        <span class="px-2.5 py-1 text-xs font-bold rounded-full border"
+                                              :class="user.role === 'admin' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-slate-50 text-slate-700 border-slate-200'"
+                                              x-text="user.role === 'admin' ? 'Admin' : 'Student'"></span>
                                     </td>
                                     <td class="px-6 py-4">
                                         <span class="px-2 py-0.5 text-xs font-bold rounded-full"
                                               :class="user.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'"
                                               x-text="user.is_active ? 'Active' : 'Suspended'"></span>
                                     </td>
-                                    <td class="px-6 py-4 text-right">
-                                        <button @click="confirmDelete(user.id)" class="text-rose-500 hover:text-rose-700 text-sm font-bold transition">
-                                            Delete
-                                        </button>
+                                    <td class="px-6 py-4 text-right space-x-2">
+                                        <button @click="openEditModal(user)" class="text-indigo-600 hover:text-indigo-800 text-xs font-bold transition">Edit</button>
+                                        <button @click="confirmDelete(user.id)" class="text-rose-500 hover:text-rose-700 text-xs font-bold transition">Delete</button>
                                     </td>
                                 </tr>
                             </template>
@@ -111,20 +113,86 @@
             </div>
         </main>
     </div>
+    
+    <!-- Edit User Modal Overlay -->
+    <div x-show="formOpen" 
+         x-transition:enter="transition duration-300"
+         style="display: none;"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-xl font-extrabold text-slate-900 mb-6" x-text="editMode ? 'Edit User Profile' : 'Add New User'"></h3>
+            
+            <form @submit.prevent="submitForm()" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="userFirstName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">First Name</label>
+                        <input id="userFirstName" type="text" x-model="formData.first_name" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    </div>
+                    <div>
+                        <label for="userLastName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Last Name</label>
+                        <input id="userLastName" type="text" x-model="formData.last_name" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    </div>
+                </div>
+                <div>
+                    <label for="userEmail" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Email Address</label>
+                    <input id="userEmail" type="email" x-model="formData.email" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                </div>
+                <div>
+                    <label for="userPhone" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Phone Number</label>
+                    <input id="userPhone" type="text" x-model="formData.phone" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                </div>
+                <div x-show="!editMode">
+                    <label for="userPassword" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Password</label>
+                    <input id="userPassword" type="password" x-model="formData.password" :required="!editMode" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="userRoleSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Role</label>
+                        <select id="userRoleSelect" x-model="formData.role_id" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                            <option value="2">Student (User)</option>
+                            <option value="1">Administrator</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center pt-6 space-x-2">
+                        <input id="userActive" type="checkbox" x-model="formData.is_active" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                        <label for="userActive" class="text-sm font-semibold text-slate-700">Account Active</label>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
+                    <button type="button" @click="formOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition" x-text="editMode ? 'Save Changes' : 'Create User'"></button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Dependency Scripts Loader -->
     <script type="module">
         import { userService } from "../services/userService.js";
         import { notifications } from "../utils/notifications.js";
+        import { CONFIG } from "../config.js";
         
         window.usersController = function() {
             return {
                 users: [],
                 loading: true,
+                formOpen: false,
+                editMode: false,
                 searchQuery: '',
                 currentPage: 1,
                 totalPages: 1,
                 limit: 10,
+                formData: {
+                    id: '',
+                    first_name: '',
+                    last_name: '',
+                    email: '',
+                    phone: '',
+                    is_active: true,
+                    role_id: 2,
+                    password: ''
+                },
                 
                 async init() {
                     await this.fetchUsers();
@@ -148,14 +216,67 @@
                     }
                 },
                 
-                async changeRole(userId, roleId) {
+                openEditModal(user) {
+                    this.editMode = true;
+                    this.formData = {
+                        id: user.id,
+                        first_name: user.first_name,
+                        last_name: user.last_name,
+                        email: user.email,
+                        phone: user.phone || '',
+                        is_active: user.is_active,
+                        role_id: user.role === 'admin' ? 1 : 2,
+                        password: ''
+                    };
+                    this.formOpen = true;
+                },
+                
+                openCreateModal() {
+                    this.editMode = false;
+                    this.formData = {
+                        id: '',
+                        first_name: '',
+                        last_name: '',
+                        email: '',
+                        phone: '',
+                        is_active: true,
+                        role_id: 2,
+                        password: ''
+                    };
+                    this.formOpen = true;
+                },
+                
+                async submitForm() {
                     try {
                         window.Alpine.store('app').setLoading(true);
-                        await userService.updateUser(userId, { role_id: parseInt(roleId) });
-                        notifications.success("User role updated successfully.");
+                        if (this.editMode) {
+                            const payload = {
+                                first_name: this.formData.first_name,
+                                last_name: this.formData.last_name,
+                                email: this.formData.email,
+                                phone: this.formData.phone,
+                                is_active: this.formData.is_active,
+                                role_id: parseInt(this.formData.role_id)
+                            };
+                            await userService.updateUser(this.formData.id, payload);
+                            notifications.success("User profile updated successfully.");
+                        } else {
+                            const payload = {
+                                first_name: this.formData.first_name,
+                                last_name: this.formData.last_name,
+                                email: this.formData.email,
+                                phone: this.formData.phone,
+                                is_active: this.formData.is_active,
+                                role_id: parseInt(this.formData.role_id),
+                                password: this.formData.password
+                            };
+                            await userService.createUserAdmin(payload);
+                            notifications.success("User account created successfully.");
+                        }
+                        this.formOpen = false;
                         await this.fetchUsers();
                     } catch (error) {
-                        notifications.error(error.message || "Failed to update user role.");
+                        notifications.error(error.message || `Failed to ${this.editMode ? 'update' : 'create'} user profile.`);
                     } finally {
                         window.Alpine.store('app').setLoading(false);
                     }
@@ -169,9 +290,19 @@
                             onConfirm: async () => {
                                 try {
                                     window.Alpine.store('app').setLoading(true);
+                                    
+                                    const currentUser = window.Alpine.store('auth').user;
+                                    const deletingSelf = currentUser && currentUser.id === userId;
+                                    
                                     await userService.deleteUser(userId);
                                     notifications.success("Account deleted successfully.");
-                                    await this.fetchUsers();
+                                    
+                                    if (deletingSelf) {
+                                        window.Alpine.store('auth').clearSessionState();
+                                        window.location.href = CONFIG.PATHS.HOME;
+                                    } else {
+                                        await this.fetchUsers();
+                                    }
                                 } catch (error) {
                                     notifications.error(error.message || "Failed to delete account.");
                                 } finally {

@@ -61,7 +61,7 @@
 
     <!-- Custom Style System -->
     <link rel="stylesheet" href="styles/main.css">
-    <link rel="icon" href="assets/logo.png">
+    <link rel="icon" href="assets/logo.pngW">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -514,79 +514,77 @@
             </div>
         </section>
 
-        <!-- Section 6: Who Confidence Us (Vertical Scrolling Marquee) -->
-        <section class="py-20 bg-slate-50 overflow-hidden">
+        <!-- Section 6: Who Confidence Us (Full Width Horizontal Scrolling Marquee) -->
+        <section class="py-20 bg-slate-50 overflow-hidden border-b border-slate-100">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Left Column: Content -->
-                    <div class="lg:col-span-6 space-y-6 text-left">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
-                            Enterprise Trust
-                        </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                            Who Confidences Us
-                        </h2>
-                        <p class="text-slate-600 text-base leading-relaxed">
-                            Graduates and professional teams from leading engineering organizations worldwide leverage our training center. We collaborate with companies to build resilient backend workflows and scalable microservices.
-                        </p>
-                        
-                        <!-- Mini trust stats -->
-                        <div class="flex space-x-8 pt-4">
-                            <div>
-                                <p class="text-3xl font-extrabold text-indigo-600">50+</p>
-                                <p class="text-slate-500 text-xs mt-1">Global Tech Partners</p>
-                            </div>
-                            <div>
-                                <p class="text-3xl font-extrabold text-indigo-600">1.2k+</p>
-                                <p class="text-slate-500 text-xs mt-1">Enterprise Graduates</p>
-                            </div>
+                <!-- Row 1: Header Content -->
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
+                        Enterprise Trust
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                        Who Confidences Us
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Graduates and professional teams from leading engineering organizations worldwide leverage our training center. We collaborate with companies to build resilient backend workflows and scalable microservices.
+                    </p>
+                    
+                    <!-- Mini trust stats -->
+                    <div class="flex justify-center space-x-12 pt-2">
+                        <div>
+                            <p class="text-3xl font-extrabold text-indigo-600">50+</p>
+                            <p class="text-slate-500 text-xs mt-1">Global Tech Partners</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-indigo-600">1.2k+</p>
+                            <p class="text-slate-500 text-xs mt-1">Enterprise Graduates</p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Right Column: Vertical Marquee of SVG Logos -->
-                    <div class="lg:col-span-6 h-[300px] relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-6 flex justify-center items-center">
-                        <!-- Top Fade Overlay -->
-                        <div class="absolute top-0 left-0 w-full h-12 bg-gradient-to-b from-white to-transparent z-10 pointer-events-none"></div>
-                        <!-- Bottom Fade Overlay -->
-                        <div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none"></div>
+                <!-- Row 2: Full Width Horizontal Marquee -->
+                <div class="relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-8 flex items-center mt-8">
+                    <!-- Left Fade Overlay -->
+                    <div class="absolute top-0 left-0 h-full w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+                    <!-- Right Fade Overlay -->
+                    <div class="absolute top-0 right-0 h-full w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-                        <!-- Scrolling Marquee Wrap -->
-                        <div class="w-full flex justify-around items-center">
-                            <!-- Column of Logos -->
-                            <div class="flex flex-col space-y-8 animate-marquee-vertical py-4">
-                                <!-- Group 1 -->
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.113-5.111 4.113-3.418 0-6.19-2.772-6.19-6.19 0-3.417 2.772-6.19 6.19-6.19 1.483 0 2.844.526 3.916 1.402l2.966-2.966C18.824 2.052 15.69 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.223 10.87-11.195 0-.649-.078-1.285-.23-2H12.24z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.354c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h3.6l4.4 12.8L16.4 0H20v24h-3.6V11.2L12 24H8.4V11.2L4 24H0V0h4z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.93 17.09c-.93.59-1.98.88-3.08.88-1.57 0-2.82-.6-3.77-1.8-1-1.26-1.5-2.92-1.5-4.99v-.53c0-2.07.5-3.72 1.5-4.96.95-1.22 2.2-1.83 3.77-1.83 1.09 0 2.14.28 3.08.85v12.38zm1.88-12.82c-.89-.5-1.91-.77-3.08-.77-2.15 0-3.83.74-5.04 2.22-1.22 1.48-1.83 3.52-1.83 6.13v.53c0 2.61.61 4.65 1.83 6.12 1.2 1.48 2.89 2.22 5.04 2.22 1.17 0 2.19-.26 3.08-.77V4.27z"/></svg>
-                                </div>
-                                
-                                <!-- Group 2 (Repeated for seamless loop) -->
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.113-5.111 4.113-3.418 0-6.19-2.772-6.19-6.19 0-3.417 2.772-6.19 6.19-6.19 1.483 0 2.844.526 3.916 1.402l2.966-2.966C18.824 2.052 15.69 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.223 10.87-11.195 0-.649-.078-1.285-.23-2H12.24z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.354c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h3.6l4.4 12.8L16.4 0H20v24h-3.6V11.2L12 24H8.4V11.2L4 24H0V0h4z"/></svg>
-                                </div>
-                                <div class="flex justify-center items-center h-16 w-40 text-slate-400 hover:text-indigo-600 transition">
-                                    <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.93 17.09c-.93.59-1.98.88-3.08.88-1.57 0-2.82-.6-3.77-1.8-1-1.26-1.5-2.92-1.5-4.99v-.53c0-2.07.5-3.72 1.5-4.96.95-1.22 2.2-1.83 3.77-1.83 1.09 0 2.14.28 3.08.85v12.38zm1.88-12.82c-.89-.5-1.91-.77-3.08-.77-2.15 0-3.83.74-5.04 2.22-1.22 1.48-1.83 3.52-1.83 6.13v.53c0 2.61.61 4.65 1.83 6.12 1.2 1.48 2.89 2.22 5.04 2.22 1.17 0 2.19-.26 3.08-.77V4.27z"/></svg>
-                                </div>
+                    <!-- Scrolling Marquee Wrap -->
+                    <div class="w-full overflow-hidden relative flex items-center">
+                        <!-- Row of Logos -->
+                        <div class="flex space-x-16 animate-marquee-horizontal py-2 items-center">
+                            <!-- Group 1 -->
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.113-5.111 4.113-3.418 0-6.19-2.772-6.19-6.19 0-3.417 2.772-6.19 6.19-6.19 1.483 0 2.844.526 3.916 1.402l2.966-2.966C18.824 2.052 15.69 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.223 10.87-11.195 0-.649-.078-1.285-.23-2H12.24z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.354c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h3.6l4.4 12.8L16.4 0H20v24h-3.6V11.2L12 24H8.4V11.2L4 24H0V0h4z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.93 17.09c-.93.59-1.98.88-3.08.88-1.57 0-2.82-.6-3.77-1.8-1-1.26-1.5-2.92-1.5-4.99v-.53c0-2.07.5-3.72 1.5-4.96.95-1.22 2.2-1.83 3.77-1.83 1.09 0 2.14.28 3.08.85v12.38zm1.88-12.82c-.89-.5-1.91-.77-3.08-.77-2.15 0-3.83.74-5.04 2.22-1.22 1.48-1.83 3.52-1.83 6.13v.53c0 2.61.61 4.65 1.83 6.12 1.2 1.48 2.89 2.22 5.04 2.22 1.17 0 2.19-.26 3.08-.77V4.27z"/></svg>
+                            </div>
+                            
+                            <!-- Group 2 (Repeated for seamless loop) -->
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.113-5.111 4.113-3.418 0-6.19-2.772-6.19-6.19 0-3.417 2.772-6.19 6.19-6.19 1.483 0 2.844.526 3.916 1.402l2.966-2.966C18.824 2.052 15.69 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.223 10.87-11.195 0-.649-.078-1.285-.23-2H12.24z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.354c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h3.6l4.4 12.8L16.4 0H20v24h-3.6V11.2L12 24H8.4V11.2L4 24H0V0h4z"/></svg>
+                            </div>
+                            <div class="flex-shrink-0 flex justify-center items-center w-36 text-slate-400 hover:text-indigo-600 transition">
+                                <svg class="h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.93 17.09c-.93.59-1.98.88-3.08.88-1.57 0-2.82-.6-3.77-1.8-1-1.26-1.5-2.92-1.5-4.99v-.53c0-2.07.5-3.72 1.5-4.96.95-1.22 2.2-1.83 3.77-1.83 1.09 0 2.14.28 3.08.85v12.38zm1.88-12.82c-.89-.5-1.91-.77-3.08-.77-2.15 0-3.83.74-5.04 2.22-1.22 1.48-1.83 3.52-1.83 6.13v.53c0 2.61.61 4.65 1.83 6.12 1.2 1.48 2.89 2.22 5.04 2.22 1.17 0 2.19-.26 3.08-.77V4.27z"/></svg>
                             </div>
                         </div>
                     </div>

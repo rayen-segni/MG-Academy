@@ -22,9 +22,8 @@
                              if (this.items.length > 0) return;
                              this.loading = true;
                              try {
-                                 const basePath = helpers.getBasePath();
-                                 const module = await import(basePath + '/services/courseService.js');
-                                 const data = await module.courseService.getCourses({ limit: 4 });
+                                 const service = await helpers.getCourseService();
+                                 const data = await service.getCourses({ limit: 4 });
                                  this.items = data || [];
                              } catch(err) {
                                  console.error('Dropdown courses fetch failed', err);
@@ -51,7 +50,7 @@
                          x-transition:leave-start="opacity-100 translate-y-0"
                          x-transition:leave-end="opacity-0 translate-y-1"
                          style="display: none;"
-                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 z-50">
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 z-50">
                          
                          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Featured Courses</div>
                          
@@ -66,8 +65,8 @@
                                  <template x-for="course in items" :key="course.id">
                                      <a :href="helpers.getBasePath() + '/pages/course-details.html?slug=' + course.slug" 
                                         class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
-                                         <div class="text-sm font-bold text-slate-800 truncate" x-text="course.title"></div>
-                                         <div class="text-xs text-slate-500 truncate" x-text="course.description"></div>
+                                          <div class="text-sm font-bold text-slate-800 truncate" x-text="course.title"></div>
+                                          <div class="text-xs text-slate-500 truncate" x-text="course.description"></div>
                                      </a>
                                  </template>
                                  <hr class="border-slate-100 my-2">
@@ -84,8 +83,76 @@
                     </div>
                 </div>
 
-                <!-- Services -->
-                <a :href="helpers.getBasePath() + '/pages/services.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Services</a>
+                <!-- Services Dropdown -->
+                <div class="relative" 
+                     x-data="{ 
+                         open: false, 
+                         items: [], 
+                         loading: false,
+                         async fetchServices() {
+                             if (this.items.length > 0) return;
+                             this.loading = true;
+                             try {
+                                 const service = await helpers.getServiceService();
+                                 const data = await service.getServices();
+                                 this.items = data || [];
+                             } catch(err) {
+                                 console.error('Dropdown services fetch failed', err);
+                             } finally {
+                                 this.loading = false;
+                             }
+                         }
+                     }" 
+                     @mouseenter="open = true; fetchServices();" 
+                     @mouseleave="open = false">
+                    
+                    <a :href="helpers.getBasePath() + '/pages/services.html'" 
+                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+                        <span>Services</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </a>
+
+                    <!-- Dropdown Panel -->
+                    <div x-show="open" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 translate-y-1"
+                         style="display: none;"
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 z-50">
+                         
+                         <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Featured Services</div>
+                         
+                         <template x-if="loading">
+                             <div class="flex items-center justify-center py-4">
+                                 <i class="fa-solid fa-spinner animate-spin text-indigo-500"></i>
+                             </div>
+                         </template>
+                         
+                         <template x-if="!loading && items.length > 0">
+                             <div class="space-y-1">
+                                 <template x-for="service in items" :key="service.id">
+                                     <a :href="helpers.getBasePath() + '/pages/services.html'" 
+                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
+                                         <div class="text-sm font-bold text-slate-800 truncate" x-text="service.title"></div>
+                                         <div class="text-xs text-slate-500 truncate" x-text="service.description"></div>
+                                     </a>
+                                 </template>
+                                 <hr class="border-slate-100 my-2">
+                                 <a :href="helpers.getBasePath() + '/pages/services.html'" 
+                                    class="block text-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition py-1">
+                                     View All Services <i class="fa-solid fa-arrow-right ml-1"></i>
+                                 </a>
+                             </div>
+                         </template>
+                         
+                         <template x-if="!loading && items.length === 0">
+                             <div class="text-center text-xs text-slate-400 py-4">No services available</div>
+                         </template>
+                    </div>
+                </div>
 
                 <!-- News Dropdown -->
                 <div class="relative" 
@@ -97,9 +164,8 @@
                              if (this.items.length > 0) return;
                              this.loading = true;
                              try {
-                                 const basePath = helpers.getBasePath();
-                                 const module = await import(basePath + '/services/newsService.js');
-                                 const data = await module.newsService.getNews({ limit: 4 });
+                                 const service = await helpers.getNewsService();
+                                 const data = await service.getNews({ limit: 4 });
                                  this.items = data || [];
                              } catch(err) {
                                  console.error('Dropdown news fetch failed', err);
@@ -126,7 +192,7 @@
                          x-transition:leave-start="opacity-100 translate-y-0"
                          x-transition:leave-end="opacity-0 translate-y-1"
                          style="display: none;"
-                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 z-50">
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 z-50">
                          
                          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Latest Announcements</div>
                          
@@ -195,7 +261,7 @@
                              x-transition:leave-start="opacity-100 scale-100"
                              x-transition:leave-end="opacity-0 scale-95"
                              style="display: none;"
-                             class="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-50 focus:outline-none">
+                             class="absolute right-0 mt-2 w-48 rounded-xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl py-1 z-50 focus:outline-none">
                             
                             <div class="px-4 py-2 border-b border-slate-100">
                                 <p class="text-xs text-slate-400 font-normal">Signed in as</p>
@@ -209,13 +275,13 @@
                                 </a>
                             </template>
                             
-                            <a :href="helpers.getBasePath() + '/pages/dashboard.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i>My Dashboard
                             </a>
                             <a :href="helpers.getBasePath() + '/pages/profile.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-user w-5 text-slate-400 mr-2"></i>My Profile
                             </a>
-                            <a :href="helpers.getBasePath() + '/pages/enrollments.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/enrollments.html' : '/pages/enrollments.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2"></i>Enrollments
                             </a>
                             

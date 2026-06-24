@@ -113,6 +113,47 @@ export const helpers = {
             }
             link.setAttribute('href', metaConfig.canonical);
         }
+    },
+
+    async getCourseService() {
+        if (window.courseService) return window.courseService;
+        const basePath = this.getBasePath();
+        const module = await import(basePath + '/services/courseService.js');
+        return module.courseService;
+    },
+    async getServiceService() {
+        if (window.serviceService) return window.serviceService;
+        const basePath = this.getBasePath();
+        const module = await import(basePath + '/services/serviceService.js');
+        return module.serviceService;
+    },
+    async getNewsService() {
+        if (window.newsService) return window.newsService;
+        const basePath = this.getBasePath();
+        const module = await import(basePath + '/services/newsService.js');
+        return module.newsService;
+    },
+
+    async uploadFile(file, slug = null) {
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        let url = 'http://127.0.0.1:8000/v1/upload';
+        if (slug) {
+            url += `?slug=${encodeURIComponent(slug)}`;
+        }
+        
+        const response = await fetch(url, {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (!response.ok) {
+            throw new Error('Failed to upload file');
+        }
+        
+        const data = await response.json();
+        return data.url;
     }
 };
 

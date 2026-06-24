@@ -32,6 +32,16 @@ export const routeGuard = {
                 window.location.href = CONFIG.PATHS.LOGIN + `?redirect=${encodeURIComponent(window.location.search ? path + window.location.search : path)}`;
                 return false;
             }
+            if (role === 'admin') {
+                if (path.includes('/pages/dashboard.html')) {
+                    window.location.href = CONFIG.PATHS.ADMIN_DASHBOARD;
+                    return false;
+                }
+                if (path.includes('/pages/enrollments.html')) {
+                    window.location.href = CONFIG.PATHS.ADMIN_ENROLLMENTS;
+                    return false;
+                }
+            }
         } else if (isAuthPortalRoute) {
             // Avoid authenticating twice, redirect back to dashboards
             if (token && !tokenManager.isTokenExpired(token)) {

@@ -112,16 +112,34 @@
             
             <form @submit.prevent="issueCertificate()" class="space-y-4">
                 <div>
-                    <label for="certUserId" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">User ID</label>
-                    <input id="certUserId" type="number" x-model="userIdInput" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    <label for="enrollmentSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Enrolled Student & Course</label>
+                    <select id="enrollmentSelect" x-model="selectedEnrollmentIndex" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                        <option value="">-- Select Enrollment --</option>
+                        <template x-for="(enroll, index) in enrollments" :key="index">
+                            <option :value="index" x-text="`${enroll.user_first_name} ${enroll.user_last_name} (${enroll.user_email}) - ${enroll.course_title}`"></option>
+                        </template>
+                    </select>
                 </div>
                 <div>
-                    <label for="certCourseId" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Course ID</label>
-                    <input id="certCourseId" type="number" x-model="courseIdInput" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
-                </div>
-                <div>
-                    <label for="certPdf" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">PDF File URL (Optional)</label>
-                    <input id="certPdf" type="url" x-model="pdfUrlInput" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">PDF File (Optional)</label>
+                    <div class="mt-1 flex items-center space-x-3">
+                        <div class="flex-grow">
+                            <input id="certPdf" type="text" x-model="pdfUrlInput" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition" @input="pdfFile = null; pdfFileName = ''">
+                        </div>
+                        <div class="flex-shrink-0">
+                            <input type="file" id="certPdfFile" accept="application/pdf" class="hidden" @change="(e) => {
+                                const file = e.target.files[0];
+                                if (!file) return;
+                                pdfFile = file;
+                                pdfFileName = file.name;
+                                pdfUrlInput = file.name;
+                            }">
+                            <button type="button" @click="document.getElementById('certPdfFile').click()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center space-x-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
+                                <span>Choose File</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
@@ -135,21 +153,24 @@
     <!-- Dependency Scripts Loader -->
     <script type="module">
         import { certificateService } from "../services/certificateService.js";
+        import { enrollmentService } from "../services/enrollmentService.js";
         import { helpers } from "../utils/helpers.js";
         import { notifications } from "../utils/notifications.js";
         
         window.adminCertificatesController = function() {
             return {
                 certificates: [],
+                enrollments: [],
+                selectedEnrollmentIndex: '',
                 loading: true,
                 modalOpen: false,
-                userIdInput: '',
-                courseIdInput: '',
                 pdfUrlInput: '',
                 currentPage: 1,
                 totalPages: 1,
                 limit: 10,
                 helpers: helpers,
+                pdfFile: null,
+                pdfFileName: '',
                 
                 async init() {
                     await this.fetchCertificates();
@@ -172,19 +193,45 @@
                     }
                 },
                 
-                openIssueModal() {
-                    this.userIdInput = '';
-                    this.courseIdInput = '';
+                async openIssueModal() {
+                    this.selectedEnrollmentIndex = '';
                     this.pdfUrlInput = '';
-                    this.modalOpen = true;
+                    this.pdfFile = null;
+                    this.pdfFileName = '';
+                    this.enrollments = [];
+                    window.Alpine.store('app').setLoading(true);
+                    try {
+                        const data = await enrollmentService.getEnrollments({ limit: 1000 });
+                        this.enrollments = data || [];
+                        this.modalOpen = true;
+                    } catch (error) {
+                        notifications.error("Failed to load enrollments for selection.");
+                    } finally {
+                        window.Alpine.store('app').setLoading(false);
+                    }
                 },
                 
                 async issueCertificate() {
+                    if (this.selectedEnrollmentIndex === '') {
+                        notifications.error("Please select an enrollment.");
+                        return;
+                    }
+                    const selected = this.enrollments[this.selectedEnrollmentIndex];
                     try {
                         window.Alpine.store('app').setLoading(true);
+                        
+                        if (this.pdfFile) {
+                            try {
+                                const url = await helpers.uploadFile(this.pdfFile);
+                                this.pdfUrlInput = url;
+                            } catch (err) {
+                                notifications.error("PDF upload failed.");
+                                return;
+                            }
+                        }
                         await certificateService.issueCertificate(
-                            parseInt(this.userIdInput), 
-                            parseInt(this.courseIdInput),
+                            selected.user_id, 
+                            selected.course_id,
                             this.pdfUrlInput || null
                         );
                         notifications.success("Certificate issued successfully.");

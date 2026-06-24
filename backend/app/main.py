@@ -1,8 +1,24 @@
-from fastapi import FastAPI
-from .routers import user, auth, course, enrollment, certificate, news
+from fastapi import FastAPI, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+import os
+import shutil
+from .routers import user, auth, course, enrollment, certificate, news, service
 
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Mount static uploads directory
+os.makedirs("uploads", exist_ok=True)
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 app.include_router(auth.router)
 app.include_router(user.router)
@@ -10,6 +26,7 @@ app.include_router(course.router)
 app.include_router(enrollment.router)
 app.include_router(certificate.router)
 app.include_router(news.router)
+app.include_router(service.router)
 
 
 @app.get("/v1")
@@ -17,8 +34,24 @@ def root():
     return {"message": "Welcome to the API v1!"}
 
 
-
-
-
-
-
+@app.post("/v1/upload")
+def upload_file(file: UploadFile = File(...), slug: str | None = None):
+    os.makedirs("uploads", exist_ok=True)
+    
+    # Generate unique filename using UUID to avoid collisions
+    import uuid
+    file_ext = os.path.splitext(file.filename)[1]
+    
+    if slug:
+        import re
+        clean_slug = re.sub(r'[^a-z0-9\-]+', '', re.sub(r'[\s\_]+', '-', slug.lower()))
+        clean_slug = re.sub(r'-+', '-', clean_slug).strip('-')
+        unique_filename = f"{clean_slug}-{uuid.uuid4().hex}{file_ext}"
+    else:
+        unique_filename = f"{uuid.uuid4().hex}{file_ext}"
+    
+    file_path = os.path.join("uploads", unique_filename)
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+        
+    return {"url": f"http://127.0.0.1:8000/uploads/{unique_filename}"}

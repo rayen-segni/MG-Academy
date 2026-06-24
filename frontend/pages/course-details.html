@@ -52,10 +52,10 @@
                          
                     <div class="grid grid-cols-2 gap-4">
                         <div class="bg-slate-50 border border-slate-150 p-4 rounded-2xl flex items-center space-x-3">
-                            <i class="fa-solid fa-clock text-xl text-indigo-500"></i>
+                            <i class="fa-solid fa-infinite text-xl text-indigo-500"></i>
                             <div>
-                                <p class="text-xs text-slate-400 font-medium">Duration</p>
-                                <p class="text-sm font-bold text-slate-800" x-text="(course.duration || 'Self-paced') + ' Hours'"></p>
+                                <p class="text-xs text-slate-400 font-medium">Access</p>
+                                <p class="text-sm font-bold text-slate-800">Lifetime</p>
                             </div>
                         </div>
                         <div class="bg-slate-50 border border-slate-150 p-4 rounded-2xl flex items-center space-x-3">
@@ -91,12 +91,17 @@
                                     Sign In to Enroll
                                 </a>
                             </template>
-                            <template x-if="$store.auth.isAuthenticated">
+                            <template x-if="$store.auth.isAuthenticated && $store.auth.user?.role !== 'admin'">
                                 <button @click="enroll()" 
                                         :disabled="enrolling"
                                         class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition"
                                         x-text="enrolling ? 'Enrolling...' : 'Enroll in Course'">
                                 </button>
+                            </template>
+                            <template x-if="$store.auth.isAuthenticated && $store.auth.user?.role === 'admin'">
+                                <span class="px-6 py-3 text-sm font-semibold text-slate-400 bg-slate-100 rounded-xl border border-slate-200 inline-block">
+                                    <i class="fa-solid fa-shield-halved mr-1.5"></i> Admins cannot enroll
+                                </span>
                             </template>
                         </div>
                     </div>

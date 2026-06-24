@@ -112,26 +112,33 @@
                     <input id="courseTitle" type="text" x-model="formData.title" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                 </div>
                 <div>
-                    <label for="courseSlug" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Unique URL Slug</label>
-                    <input id="courseSlug" type="text" x-model="formData.slug" required :disabled="editMode" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition disabled:bg-slate-100 disabled:cursor-not-allowed">
-                </div>
-                <div>
                     <label for="courseDesc" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Description</label>
                     <textarea id="courseDesc" rows="3" x-model="formData.description" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition"></textarea>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="coursePrice" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Price (USD)</label>
-                        <input id="coursePrice" type="number" step="0.01" x-model="formData.price" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
-                    </div>
-                    <div>
-                        <label for="courseDuration" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Duration (Hrs)</label>
-                        <input id="courseDuration" type="number" x-model="formData.duration" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
-                    </div>
+                <div>
+                    <label for="coursePrice" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Price (USD)</label>
+                    <input id="coursePrice" type="number" step="0.01" x-model="formData.price" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                 </div>
                 <div>
-                    <label for="courseThumb" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Thumbnail Image URL</label>
-                    <input id="courseThumb" type="url" x-model="formData.thumbnail_url" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Thumbnail Image</label>
+                    <div class="mt-1 flex items-center space-x-3">
+                        <div class="flex-grow">
+                            <input id="courseThumb" type="text" x-model="formData.thumbnail_url" required placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition" @input="thumbnailFile = null; thumbnailFileName = ''">
+                        </div>
+                        <div class="flex-shrink-0">
+                            <input type="file" id="courseThumbFile" accept="image/*" class="hidden" @change="(e) => {
+                                const file = e.target.files[0];
+                                if (!file) return;
+                                thumbnailFile = file;
+                                thumbnailFileName = file.name;
+                                formData.thumbnail_url = file.name;
+                            }">
+                            <button type="button" @click="document.getElementById('courseThumbFile').click()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center space-x-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
+                                <span>Choose File</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
@@ -165,12 +172,13 @@
                 formOpen: false,
                 editMode: false,
                 helpers: helpers,
+                thumbnailFile: null,
+                thumbnailFileName: '',
                 formData: {
                     title: '',
                     slug: '',
                     description: '',
                     price: 0,
-                    duration: 0,
                     thumbnail_url: '',
                     display_order: 0,
                     is_published: false
@@ -193,13 +201,14 @@
                 
                 openCreateModal() {
                     this.editMode = false;
+                    this.thumbnailFile = null;
+                    this.thumbnailFileName = '';
                     this.formData = {
                         id: 0, // Placeholder
                         title: '',
                         slug: '',
                         description: '',
                         price: 0,
-                        duration: 0,
                         thumbnail_url: '',
                         display_order: 0,
                         is_published: false
@@ -209,6 +218,8 @@
                 
                 openEditModal(course) {
                     this.editMode = true;
+                    this.thumbnailFile = null;
+                    this.thumbnailFileName = '';
                     this.formData = { ...course };
                     this.formOpen = true;
                 },
@@ -217,13 +228,27 @@
                     try {
                         window.Alpine.store('app').setLoading(true);
                         
+                        if (this.thumbnailFile) {
+                            try {
+                                let uploadSlug = this.formData.slug;
+                                if (!uploadSlug && this.formData.title) {
+                                    const normalized = this.formData.title.toLowerCase().replace(/[\s\_]+/g, '-').replace(/[^a-z0-9\-]+/g, '').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+                                    const priceStr = `${this.formData.price}`.replace('.', '-');
+                                    uploadSlug = `${normalized}-${priceStr}`;
+                                }
+                                const url = await helpers.uploadFile(this.thumbnailFile, uploadSlug);
+                                this.formData.thumbnail_url = url;
+                            } catch (err) {
+                                notifications.error("Thumbnail upload failed.");
+                                return;
+                            }
+                        }
+
                         const coursePayload = {
                             id: this.formData.id || 0,
                             title: this.formData.title,
-                            slug: this.formData.slug,
                             description: this.formData.description,
                             price: parseFloat(this.formData.price),
-                            duration: parseInt(this.formData.duration),
                             thumbnail_url: this.formData.thumbnail_url,
                             display_order: parseInt(this.formData.display_order),
                             is_published: this.formData.is_published

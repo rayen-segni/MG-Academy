@@ -17,7 +17,7 @@
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
 
-    <div id="sidebar-container" x-init="$store.app.loadLayout('#sidebar-container', '/layouts/sidebar.html')"></div>
+    <div id="sidebar-container" x-init="$store.app.loadLayout('#sidebar-container', ($store.auth.user && $store.auth.user.role === 'admin') ? '/layouts/adminSidebar.html' : '/layouts/sidebar.html')"></div>
 
     <div class="flex-grow flex flex-col min-h-screen">
         <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>

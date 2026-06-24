@@ -27,7 +27,15 @@ def enroll_from_admin(
 
     with db.cursor(row_factory=dict_row) as cur:
         # 1. Fetch both targets at once to minimize database roundtrips
-        cur.execute("SELECT id, is_active FROM users WHERE id = %s;", (data.user_id,))
+        cur.execute(
+            """
+            SELECT u.id, u.is_active, r.name AS role 
+            FROM users u
+            INNER JOIN roles r ON u.role_id = r.id
+            WHERE u.id = %s;
+            """,
+            (data.user_id,),
+        )
         user = cur.fetchone()
         
         cur.execute("SELECT id, title, is_published FROM courses WHERE id = %s;", (data.course_id,))
@@ -42,6 +50,8 @@ def enroll_from_admin(
         # 3. Validate business rules 
         if not user["is_active"]:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="User is inactive.")
+        if user["role"] == "admin":
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Admins cannot be enrolled in courses.")
         if not course["is_published"]:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Course is not published.")
 
@@ -75,6 +85,13 @@ def enroll_from_user(
     current_user: schemas.TokenData = Depends(oauth2.get_current_user),
 ):
     with db.cursor(row_factory=dict_row) as cur:
+        # Block admin users from enrolling in courses
+        if current_user.role == "admin":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Admins cannot enroll in courses."
+            )
+
         # 1. Fetch the course and the user's details at the same time
         cur.execute("SELECT title, is_published FROM courses WHERE id = %s;", (data.course_id,))
         course = cur.fetchone()
@@ -138,9 +155,15 @@ def get_enrollments_for_admin(
                 ce.course_id AS course_id,
                 c.title AS course_title,
                 ce.user_id AS user_id,
+                u.first_name AS user_first_name,
+                u.last_name AS user_last_name,
+                u.email AS user_email,
                 ce.enrolled_at AS enrolled_at
             FROM course_enrollments ce
             INNER JOIN courses c ON c.id = ce.course_id
+            INNER JOIN users u ON u.id = ce.user_id
+            INNER JOIN roles r ON u.role_id = r.id
+            WHERE r.name != 'admin'
             ORDER BY ce.enrolled_at DESC, ce.user_id ASC
             LIMIT %s OFFSET %s;
             """,

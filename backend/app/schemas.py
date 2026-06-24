@@ -18,10 +18,16 @@ class UserCreate(User):
     password: str
 
 
+class UserCreateAdmin(User):
+    password: str
+    role_id: Literal[1, 2] = 2
+
+
 class UserUpdate(User):
     first_name: Optional[str] = None
     last_name: Optional[str] = None
     email: Optional[EmailStr] = None
+    phone: Optional[str] = None
     is_active: Optional[bool] = None
     password: Optional[str] = None
     role_id: Optional[Literal[1, 2]] = None
@@ -54,31 +60,32 @@ class LogoutRequest(BaseModel):
 
 
 # Course schemas
-class Course(BaseModel):
-    id : int
+class CourseBase(BaseModel):
     title: str
-    slug: str
+    slug: Optional[str] = ""
     description: str
     price: float
-    duration: int
     is_published: bool
     display_order: int
     thumbnail_url: str
+
+class Course(CourseBase):
+    id: int
 
     model_config = {
         "from_attributes": True
     }
 
 
-class CourseCreate(Course):
+class CourseCreate(CourseBase):
     pass
 
 
-class CourseUpdate(Course):
+class CourseUpdate(BaseModel):
     title: Optional[str] = None
+    slug: Optional[str] = None
     description: Optional[str] = None
     price: Optional[float] = None
-    duration: Optional[int] = None
     is_published: Optional[bool] = None
     display_order: Optional[int] = None
     thumbnail_url: Optional[str] = None
@@ -114,6 +121,9 @@ class EnrollmentResponse(BaseModel):
 class EnrollmentAdminListItem(Enrollment):
     course_title: str
     user_id: int
+    user_first_name: str
+    user_last_name: str
+    user_email: str
     enrolled_at: datetime
 
 
@@ -152,7 +162,7 @@ class CertificateUpdate(CertificateBase):
 
 class News(BaseModel):
     title: str
-    slug: str
+    slug: Optional[str] = ""
     content: str
     cover_image: str
     course_id: Optional[int] = None

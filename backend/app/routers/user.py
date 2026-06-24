@@ -97,6 +97,35 @@ def create_user(user: schemas.UserCreate,
             )
 
 
+@router.post("/admin", status_code=status.HTTP_201_CREATED)
+def create_user_admin(user: schemas.UserCreateAdmin,
+                      db: Connection = Depends(database.get_db),
+                      current_user: schemas.TokenData = Depends(oauth2.get_current_user)):
+    
+    if current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                            detail="Only admins can create users directly")
+    
+    hashed_password = hash_password(user.password)
+    user.password = hashed_password
+
+    with db.cursor() as cur:
+        try:
+            query = """INSERT INTO users (first_name, last_name, email, phone, password, role_id)
+                    VALUES (%s, %s, %s, %s, %s, %s) RETURNING id;"""
+            cur.execute(query, (user.first_name, user.last_name, user.email, user.phone, user.password, user.role_id))
+            new_user = cur.fetchone()
+            db.commit()
+            return {"id" : new_user[0]}
+            
+        except UniqueViolation:
+            db.rollback() 
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email already exists."
+            )
+
+
 @router.patch("/{id}", response_model=schemas.UserResponse)
 def update_user(id: int,
                 user_data: schemas.UserUpdate,
@@ -127,14 +156,12 @@ def update_user(id: int,
                 detail="Only Admin can perform role update"
             )
     
-    # Hash password if user proove it
+    # Hash password if user provided it
     if update_dict.get("password") is not None:
-        update_dict["password"] = hash_password(update_dict["password"])
-    # make sure that the modifier is the owner
-    else:
         if current_user.user_id != id:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="You can't perform password update on other users")
+                                detail="You can't perform password update on other users")
+        update_dict["password"] = hash_password(update_dict["password"])
 
     if not update_dict:
         raise HTTPException(status_code=400, detail="No fields provided for update")
@@ -166,7 +193,8 @@ def update_user(id: int,
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_user(id: int,
                 db: Connection = Depends(database.get_db),
-                current_user: schemas.TokenData = Depends(oauth2.get_current_user)
+                current_user: schemas.TokenData = Depends(oauth2.get_current_user),
+                token: str = Depends(oauth2.oauth2_scheme)
                 ):
     
     if id != current_user.user_id:
@@ -178,7 +206,7 @@ def delete_user(id: int,
     if current_user.user_id == id and current_user.role == "admin":
         with db.cursor() as curr:
             curr.execute("SELECT id FROM users WHERE role_id = %s", (1,))
-            if curr.fetchone() is None:
+            if len(curr.fetchall()) <= 1:
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
                                     detail="There's no admins left in the database")
             
@@ -192,6 +220,10 @@ def delete_user(id: int,
         if deleted_rows == 0:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
                                 detail=f"User with id {id} does not exist")
+        
+    # Perform token revocation if deleting self
+    if id == current_user.user_id:
+        oauth2.revoke_token(token, db)
         
     return None
 

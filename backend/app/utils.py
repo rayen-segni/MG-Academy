@@ -84,3 +84,18 @@ def generate_img_path(course_id: int, user_id: int) -> str:
 
 def save_qr_image(img: BaseImage, path: str):
     img.save(path)
+
+
+def delete_file_from_uploads(url: str | None):
+    """Deletes a file from the uploads directory if the url points to a local upload."""
+    if not url:
+        return
+    if "/uploads/" in url:
+        filename = url.split("/uploads/")[-1]
+        file_path = os.path.join("uploads", filename)
+        if os.path.exists(file_path):
+            try:
+                os.remove(file_path)
+            except Exception as e:
+                print(f"Failed to delete file {file_path}: {e}")
+

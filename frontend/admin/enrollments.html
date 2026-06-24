@@ -99,12 +99,22 @@
             
             <form @submit.prevent="enrollStudent()" class="space-y-4">
                 <div>
-                    <label for="enrollUserId" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">User ID</label>
-                    <input id="enrollUserId" type="number" x-model="userIdInput" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    <label for="userSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Student User</label>
+                    <select id="userSelect" x-model="selectedUserId" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                        <option value="">-- Select Active Student --</option>
+                        <template x-for="user in activeUsers" :key="user.id">
+                            <option :value="user.id" x-text="`${user.first_name} ${user.last_name} (${user.email})`"></option>
+                        </template>
+                    </select>
                 </div>
                 <div>
-                    <label for="enrollCourseId" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Course ID</label>
-                    <input id="enrollCourseId" type="number" x-model="courseIdInput" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                    <label for="courseSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Course</label>
+                    <select id="courseSelect" x-model="selectedCourseId" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                        <option value="">-- Select Course --</option>
+                        <template x-for="course in publishedCourses" :key="course.id">
+                            <option :value="course.id" x-text="course.title"></option>
+                        </template>
+                    </select>
                 </div>
 
                 <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
@@ -118,16 +128,20 @@
     <!-- Dependency Scripts Loader -->
     <script type="module">
         import { enrollmentService } from "../services/enrollmentService.js";
+        import { userService } from "../services/userService.js";
+        import { courseService } from "../services/courseService.js";
         import { helpers } from "../utils/helpers.js";
         import { notifications } from "../utils/notifications.js";
         
         window.adminEnrollmentsController = function() {
             return {
                 enrollments: [],
+                activeUsers: [],
+                publishedCourses: [],
+                selectedUserId: '',
+                selectedCourseId: '',
                 loading: true,
                 modalOpen: false,
-                userIdInput: '',
-                courseIdInput: '',
                 currentPage: 1,
                 totalPages: 1,
                 limit: 10,
@@ -154,16 +168,35 @@
                     }
                 },
                 
-                openEnrollModal() {
-                    this.userIdInput = '';
-                    this.courseIdInput = '';
-                    this.modalOpen = true;
+                async openEnrollModal() {
+                    this.selectedUserId = '';
+                    this.selectedCourseId = '';
+                    this.activeUsers = [];
+                    this.publishedCourses = [];
+                    window.Alpine.store('app').setLoading(true);
+                    try {
+                        const [usersData, coursesData] = await Promise.all([
+                            userService.getUsersList({ limit: 1000 }),
+                            courseService.getCourses({ limit: 1000 })
+                        ]);
+                        this.activeUsers = (usersData || []).filter(u => u.is_active && u.role !== 'admin');
+                        this.publishedCourses = (coursesData || []).filter(c => c.is_published);
+                        this.modalOpen = true;
+                    } catch (error) {
+                        notifications.error("Failed to load users or courses list.");
+                    } finally {
+                        window.Alpine.store('app').setLoading(false);
+                    }
                 },
                 
                 async enrollStudent() {
+                    if (!this.selectedUserId || !this.selectedCourseId) {
+                        notifications.error("Please select both a student and a course.");
+                        return;
+                    }
                     try {
                         window.Alpine.store('app').setLoading(true);
-                        await enrollmentService.enrollStudent(parseInt(this.userIdInput), parseInt(this.courseIdInput));
+                        await enrollmentService.enrollStudent(parseInt(this.selectedUserId), parseInt(this.selectedCourseId));
                         notifications.success("Student successfully enrolled in course.");
                         this.modalOpen = false;
                         await this.fetchEnrollments();

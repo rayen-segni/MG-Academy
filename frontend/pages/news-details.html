@@ -14,12 +14,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://mg-trainingcenter.com/pages/news-details.html">
     <meta property="og:title" content="News Details — MG-Academy">
     <meta property="og:description" content="Read full announcements and student notifications on MG-Academy. Platform updates and technological releases.">
     
     <!-- Canonical -->
-    <link rel="canonical" href="https://mg-trainingcenter.com/pages/news-details.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +47,7 @@
                     <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 leading-tight" x-text="article.title"></h1>
                 </div>
 
-                <img :src="article.cover_image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600'" 
+                <img :src="helpers.getMediaUrl(article.cover_image) || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600'" 
                      alt="Article Cover" 
                      class="rounded-2xl w-full h-96 object-cover border border-slate-100 shadow-inner">
 

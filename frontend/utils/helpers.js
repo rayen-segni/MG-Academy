@@ -5,6 +5,24 @@ export const helpers = {
         return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
     },
     
+    getMediaUrl(path) {
+        if (!path) return '';
+        try {
+            const urlObj = new URL(path);
+            // If it's an absolute URL but points to uploads, replace the origin
+            if (urlObj.pathname.startsWith('/uploads')) {
+                return CONFIG.MEDIA_BASE_URL + urlObj.pathname;
+            }
+            return path; // External URLs (like unsplash placeholders) remain intact
+        } catch (e) {
+            // It's a relative path
+            if (path.startsWith('/uploads')) {
+                return CONFIG.MEDIA_BASE_URL + path;
+            }
+            return path;
+        }
+    },
+    
     formatDate(dateString) {
         if (!dateString) return 'N/A';
         const date = new Date(dateString);
@@ -156,7 +174,16 @@ export const helpers = {
         }
         
         const data = await response.json();
-        return data.url;
+        
+        let resultUrl = data.url;
+        try {
+            const urlObj = new URL(resultUrl);
+            resultUrl = urlObj.pathname;
+        } catch (e) {
+            // It's already relative
+        }
+        
+        return resultUrl;
     }
 };
 

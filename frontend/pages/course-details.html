@@ -14,12 +14,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://mg-trainingcenter.com/pages/course-details.html">
     <meta property="og:title" content="Course Details — MG-Academy">
     <meta property="og:description" content="Detailed overview of professional development course at MG-Academy. Explore prices, course schedules, and verified certification requirements.">
     
     <!-- Canonical -->
-    <link rel="canonical" href="https://mg-trainingcenter.com/pages/course-details.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +44,7 @@
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-8 p-8 md:p-12">
                 <!-- Left: Thumbnail & Badges -->
                 <div class="space-y-6">
-                    <img :src="course.thumbnail_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'" 
+                    <img :src="helpers.getMediaUrl(course.thumbnail_url) || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'" 
                          alt="Course Thumbnail" 
                          class="rounded-2xl w-full h-80 object-cover border border-slate-100 shadow-inner">
                          

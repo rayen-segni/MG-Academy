@@ -14,12 +14,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mg-trainingcenter.com/pages/news.html">
     <meta property="og:title" content="News & Announcements — MG-Academy">
     <meta property="og:description" content="Read developer announcements and news updates from MG-Academy. Follow programming releases, databases tutorials, and course listings.">
     
     <!-- Canonical -->
-    <link rel="canonical" href="https://mg-trainingcenter.com/pages/news.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +76,7 @@
         <div x-show="!loading && news.length > 0" class="grid grid-cols-1 md:grid-cols-3 gap-8" style="display: none;">
             <template x-for="item in news" :key="item.id">
                 <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover-card flex flex-col h-full shadow-sm">
-                    <img :src="item.cover_image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600'" 
+                    <img :src="helpers.getMediaUrl(item.cover_image) || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600'" 
                          alt="News Cover" 
                          class="h-48 w-full object-cover">
                     

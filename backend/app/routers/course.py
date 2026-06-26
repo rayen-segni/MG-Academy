@@ -110,8 +110,8 @@ def create_course(
     with db.cursor() as cur:
         try:
             query = """
-                INSERT INTO courses (title, slug, description, price, is_published, display_order, thumbnail_url)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO courses (title, slug, description, price, is_published, display_order, thumbnail_url, duration)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, 0)
                 RETURNING id, title, slug, description, price, is_published, display_order, thumbnail_url;
             """
             cur.execute(

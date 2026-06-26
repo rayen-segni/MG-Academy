@@ -29,10 +29,11 @@ window.courseDetailsController = function() {
                 
                 // SEO Dynamic Updates
                 helpers.updateMetaTags({
-                    title: `${this.course.title} — MG-Academy`,
+                    title: `${this.course.title} - MG Academy`,
                     description: this.course.description,
-                    canonical: `https://mg-trainingcenter.com/pages/course-details.html?slug=${this.course.slug}`,
-                    image: this.course.thumbnail_url
+                    canonical: `${CONFIG.APP_BASE_URL}/pages/course-details.html?slug=${this.course.slug}`,
+                    image: helpers.getMediaUrl(this.course.thumbnail_url),
+                    url: `${CONFIG.APP_BASE_URL}/pages/course-details.html?slug=${this.course.slug}`
                 });
                 
                 helpers.injectSchema({
@@ -42,12 +43,14 @@ window.courseDetailsController = function() {
                     "description": this.course.description,
                     "provider": {
                         "@type": "Organization",
-                        "name": "MG-Academy",
-                        "sameAs": "https://mg-academy.com"
+                        "name": "MG Academy",
+                        "sameAs": CONFIG.APP_BASE_URL
                     },
+                    "image": [
+                        helpers.getMediaUrl(this.course.thumbnail_url)
+                    ],
                     "offers": {
                         "@type": "Offer",
-                        "category": "Paid",
                         "price": this.course.price,
                         "priceCurrency": "USD"
                     }

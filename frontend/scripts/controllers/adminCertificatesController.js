@@ -183,10 +183,9 @@ window.adminCertificatesController = function() {
             const email = cert.user_email || 'user';
             const slug = cert.course_slug || 'course';
             const filename = `${email}-${slug}.png`;
-            const apiRoot = CONFIG.API_BASE_URL.replace('/v1', '');
             const url = cert.certification_url.startsWith('http') 
                 ? cert.certification_url 
-                : `${apiRoot}/${cert.certification_url}`;
+                : `${CONFIG.MEDIA_BASE_URL}/${cert.certification_url}`;
 
             try {
                 const response = await fetch(url);

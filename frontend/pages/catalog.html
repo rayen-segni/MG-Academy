@@ -14,12 +14,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mg-trainingcenter.com/pages/catalog.html">
     <meta property="og:title" content="Courses Catalog — MG-Academy">
     <meta property="og:description" content="Browse our catalog of professional courses at MG-Academy. Explore Indigo HSL-tailored designs, Python engineering modules, and secure credentials.">
     
     <!-- Canonical -->
-    <link rel="canonical" href="https://mg-trainingcenter.com/pages/catalog.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +78,7 @@
         <div x-show="!loading && courses.length > 0" class="grid grid-cols-1 md:grid-cols-3 gap-8" style="display: none;">
             <template x-for="course in courses" :key="course.id">
                 <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover-card flex flex-col h-full shadow-sm">
-                    <img :src="course.thumbnail_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'" 
+                    <img :src="helpers.getMediaUrl(course.thumbnail_url) || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'" 
                          alt="Course Thumbnail" 
                          class="h-48 w-full object-cover">
                     

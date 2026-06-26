@@ -24,26 +24,29 @@ window.newsDetailsController = function() {
                 
                 // SEO Dynamic Updates
                 helpers.updateMetaTags({
-                    title: `${this.article.title} — MG-Academy`,
-                    description: this.article.title,
-                    canonical: `https://mg-trainingcenter.com/pages/news-details.html?slug=${this.article.slug}`,
-                    image: this.article.cover_image
+                    title: `${this.article.title} - MG Academy News`,
+                    description: this.article.content.substring(0, 160) + '...',
+                    image: helpers.getMediaUrl(this.article.cover_image),
+                    canonical: `${CONFIG.APP_BASE_URL}/pages/news-details.html?slug=${this.article.slug}`,
+                    url: `${CONFIG.APP_BASE_URL}/pages/news-details.html?slug=${this.article.slug}`
                 });
                 
-                helpers.injectSchema({
+                const schemaData = {
                     "@context": "https://schema.org",
                     "@type": "NewsArticle",
                     "headline": this.article.title,
                     "image": [
-                        this.article.cover_image || "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600"
+                        helpers.getMediaUrl(this.article.cover_image)
                     ],
-                    "datePublished": this.article.published_at,
+                    "datePublished": this.article.published_at || this.article.created_at,
+                    "dateModified": this.article.updated_at,
                     "author": [{
                         "@type": "Organization",
-                        "name": "MG-Academy Staff",
-                        "url": "https://mg-trainingcenter.com/"
+                        "name": "MG Academy",
+                        "url": `${CONFIG.APP_BASE_URL}/`
                     }]
-                });
+                };
+                helpers.injectSchema(schemaData);
             } catch (error) {
                 notifications.error("Failed to load article content.");
             } finally {

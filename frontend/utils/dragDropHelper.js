@@ -96,6 +96,12 @@ export function initDragDropSupport(config) {
             this.touchTimer = setTimeout(() => {
                 this.isTouchDragging = true;
                 this.draggedIndex = index;
+
+                // Save original styles and set body overflow/touchAction to hidden/none to disable native scrolling
+                this.originalBodyOverflow = document.body.style.overflow;
+                this.originalBodyTouchAction = document.body.style.touchAction;
+                document.body.style.overflow = 'hidden';
+                document.body.style.touchAction = 'none';
                 
                 // Visual feedback to user
                 e.currentTarget.classList.add('opacity-40');
@@ -266,6 +272,12 @@ export function initDragDropSupport(config) {
             if (this._touchMoveHandler) {
                 window.removeEventListener('touchmove', this._touchMoveHandler);
                 this._touchMoveHandler = null;
+            }
+            
+            // Restore body styles if they were modified
+            if (this.isTouchDragging) {
+                document.body.style.overflow = this.originalBodyOverflow || '';
+                document.body.style.touchAction = this.originalBodyTouchAction || '';
             }
             
             // Clean up floating preview clone

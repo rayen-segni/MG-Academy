@@ -10,7 +10,7 @@ const getBasePath = () => {
 const basePath = getBasePath();
 
 export const CONFIG = {
-    API_BASE_URL: "http://127.0.0.1:8000/v1",
+    API_BASE_URL: "https://mg-academy.onrender.com/v1",
     APP_NAME: "MG-Academy",
     PATHS: {
         HOME: basePath + "/index.html",

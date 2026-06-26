@@ -1,3 +1,5 @@
+import { CONFIG } from '../config.js';
+
 export const helpers = {
     formatPrice(value) {
         return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
@@ -138,7 +140,7 @@ export const helpers = {
         const formData = new FormData();
         formData.append('file', file);
         
-        let url = 'http://127.0.0.1:8000/v1/upload';
+        let url = `${CONFIG.API_BASE_URL}/upload`;
         const params = new URLSearchParams();
         params.append('folder', folder);
         if (slug) params.append('slug', encodeURIComponent(slug));

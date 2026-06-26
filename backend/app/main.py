@@ -6,6 +6,7 @@ import shutil
 import uuid
 import re
 from .routers import user, auth, course, enrollment, certificate, news, service
+from .setting import settings
 
 
 app = FastAPI()
@@ -67,5 +68,5 @@ def upload_file(
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    return {"url": f"http://127.0.0.1:8000/uploads/{folder}/{unique_filename}"}
+    return {"url": f"{settings.CERT_BASE_URL}/uploads/{folder}/{unique_filename}"}
 

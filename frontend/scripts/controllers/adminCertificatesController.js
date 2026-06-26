@@ -2,6 +2,7 @@ import { certificateService } from "../../services/certificateService.js";
 import { enrollmentService } from "../../services/enrollmentService.js";
 import { helpers } from "../../utils/helpers.js";
 import { notifications } from "../../utils/notifications.js";
+import { CONFIG } from "../../config.js";
 
 window.adminCertificatesController = function() {
     return {
@@ -182,9 +183,10 @@ window.adminCertificatesController = function() {
             const email = cert.user_email || 'user';
             const slug = cert.course_slug || 'course';
             const filename = `${email}-${slug}.png`;
+            const apiRoot = CONFIG.API_BASE_URL.replace('/v1', '');
             const url = cert.certification_url.startsWith('http') 
                 ? cert.certification_url 
-                : `http://127.0.0.1:8000/${cert.certification_url}`;
+                : `${apiRoot}/${cert.certification_url}`;
 
             try {
                 const response = await fetch(url);

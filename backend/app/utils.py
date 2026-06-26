@@ -53,7 +53,9 @@ def check_id_exists(table_name: str, id_val: int, db):
 
 
 
-BASE_URL = "http://127.0.0.1:8000"
+from app.setting import settings
+
+BASE_URL = settings.CERT_BASE_URL
 
 
 def generate_certificate_code() -> str:

@@ -48,14 +48,17 @@
                     <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
                     <div>
                         <p class="text-xs text-slate-400 font-medium">Earned Certificates</p>
-                        <p class="text-xl font-bold text-slate-800">1</p>
+                        <p class="text-xl font-bold text-slate-800" x-text="certsCount"></p>
                     </div>
                 </div>
                 <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
-                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-spinner"></i></div>
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl transition-colors duration-200"
+                         :class="activeStatus === 'Active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'">
+                        <i :class="activeStatus === 'Active' ? 'fa-solid fa-user-check' : 'fa-solid fa-user-slash'"></i>
+                    </div>
                     <div>
                         <p class="text-xs text-slate-400 font-medium">Active Status</p>
-                        <p class="text-xl font-bold text-slate-800">Good Standing</p>
+                        <p class="text-xl font-bold text-slate-800" x-text="activeStatus"></p>
                     </div>
                 </div>
             </div>
@@ -75,13 +78,13 @@
 
                 <div x-show="!loading && enrollments.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-6" style="display: none;">
                     <template x-for="item in enrollments">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover-card flex items-center justify-between">
+                        <a :href="helpers.getBasePath() + '/pages/course-details.html?slug=' + item.slug" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover-card flex items-center justify-between block transition hover:border-indigo-200">
                             <div class="space-y-1">
                                 <h3 class="text-lg font-bold text-slate-800" x-text="item.title"></h3>
                                 <p class="text-xs text-slate-400 font-semibold" x-text="'Enrolled'"></p>
                             </div>
                             <i class="fa-solid fa-circle-chevron-right text-2xl text-indigo-500"></i>
-                        </div>
+                        </a>
                     </template>
                 </div>
             </div>
@@ -89,55 +92,8 @@
     </div>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { helpers } from "../utils/helpers.js";
-        
-        window.dashboardController = function() {
-            return {
-                enrollments: [],
-                enrollmentCount: 0,
-                loading: true,
-                
-                async init() {
-                    // Wires standard student load routine
-                    // Real API endpoints require authenticating student profile
-                    setTimeout(() => {
-                        this.enrollments = [
-                            { course_id: 1, title: "Introduction to Python Programming" }
-                        ];
-                        this.enrollmentCount = this.enrollments.length;
-                        this.loading = false;
-                    }, 1000);
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/dashboardController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

@@ -7,6 +7,10 @@ export const enrollmentService = {
         });
     },
     
+    async getMyEnrollments() {
+        return await apiClient.get('/enrollment/');
+    },
+    
     async enrollStudent(userId, courseId) {
         return await apiClient.post('/enrollment/admin', { 
             user_id: userId, 

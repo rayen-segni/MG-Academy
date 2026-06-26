@@ -232,8 +232,48 @@
                 <a :href="helpers.getBasePath() + '/pages/about.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Who Us</a>
             </div>
             
-            <!-- Right area: Authentication controls -->
-            <div class="flex items-center space-x-4">
+            <!-- Right area: Theme toggle + Authentication controls -->
+            <div class="flex items-center space-x-3">
+                <!-- Theme Switcher -->
+                <div class="relative" x-data="{ themeOpen: false }" @click.away="themeOpen = false">
+                    <button @click="themeOpen = !themeOpen" 
+                            class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition focus:outline-none"
+                            aria-label="Toggle theme">
+                        <i x-show="$store.theme.preference === 'light'" class="fa-solid fa-sun text-amber-500"></i>
+                        <i x-show="$store.theme.preference === 'dark'" class="fa-solid fa-moon text-indigo-400"></i>
+                        <i x-show="$store.theme.preference === 'system'" class="fa-solid fa-circle-half-stroke text-slate-500"></i>
+                    </button>
+                    
+                    <div x-show="themeOpen" 
+                         x-transition:enter="transition ease-out duration-100"
+                         x-transition:enter-start="opacity-0 scale-95"
+                         x-transition:enter-end="opacity-100 scale-100"
+                         x-transition:leave="transition ease-in duration-75"
+                         x-transition:leave-start="opacity-100 scale-100"
+                         x-transition:leave-end="opacity-0 scale-95"
+                         style="display: none;"
+                         class="absolute right-0 mt-2 w-40 rounded-xl bg-white/90 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50">
+                        
+                        <div class="px-3 py-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Appearance</div>
+                        
+                        <button @click="$store.theme.setTheme('light'); themeOpen = false"
+                                class="w-full flex items-center px-3 py-2 text-sm transition text-left"
+                                :class="$store.theme.preference === 'light' ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
+                            <i class="fa-solid fa-sun w-5 mr-2.5 text-amber-500"></i>Light
+                        </button>
+                        <button @click="$store.theme.setTheme('dark'); themeOpen = false"
+                                class="w-full flex items-center px-3 py-2 text-sm transition text-left"
+                                :class="$store.theme.preference === 'dark' ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
+                            <i class="fa-solid fa-moon w-5 mr-2.5 text-indigo-400"></i>Dark
+                        </button>
+                        <button @click="$store.theme.setTheme('system'); themeOpen = false"
+                                class="w-full flex items-center px-3 py-2 text-sm transition text-left"
+                                :class="$store.theme.preference === 'system' ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
+                            <i class="fa-solid fa-circle-half-stroke w-5 mr-2.5 text-slate-500"></i>System
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Guest controls -->
                 <template x-if="!$store.auth.isAuthenticated">
                     <div class="flex items-center space-x-3">
@@ -268,13 +308,7 @@
                                 <p class="text-sm font-semibold text-slate-800 truncate" x-text="$store.auth.user ? $store.auth.user.email : ''"></p>
                             </div>
 
-                            <!-- Admin Area Link -->
-                            <template x-if="$store.auth.user && $store.auth.user.role === 'admin'">
-                                <a :href="helpers.getBasePath() + '/admin/dashboard.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-toolbox w-5 text-indigo-500 text-center mr-2"></i>Admin Area
-                                </a>
-                            </template>
-                            
+
                             <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
                                 <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i>My Dashboard
                             </a>

@@ -19,6 +19,10 @@ export const certificateService = {
         return await apiClient.get(path);
     },
     
+    async getMyCertificates() {
+        return await apiClient.get('/certificates');
+    },
+    
     async verifyCertificate(code) {
         return await apiClient.get(`/certificates/verify/${code}`);
     },
@@ -32,6 +36,10 @@ export const certificateService = {
         if (pdfUrl !== null) payload.pdf_url = pdfUrl;
         
         return await apiClient.patch('/certificates/admin', payload);
+    },
+    
+    async deleteCertificate(userId, courseId) {
+        return await apiClient.delete(`/certificates/admin/${userId}/${courseId}`);
     }
 };
 

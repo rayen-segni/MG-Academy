@@ -127,6 +127,14 @@ class EnrollmentAdminListItem(Enrollment):
     enrolled_at: datetime
 
 
+class EnrollmentUserListItem(BaseModel):
+    course_id: int
+    title: str
+    slug: str
+    thumbnail_url: Optional[str] = None
+    enrolled_at: datetime
+
+
 # Certificate schemas
 class CertificateBase(BaseModel):
     user_id: int
@@ -143,6 +151,11 @@ class CertificateResponse(CertificateBase):
     status: Literal['valid', 'revoked']
     pdf_url: Optional[str] = None
     certification_url: str
+    user_first_name: Optional[str] = None
+    user_last_name: Optional[str] = None
+    user_email: Optional[str] = None
+    course_title: Optional[str] = None
+    course_slug: Optional[str] = None
 
 
 class VerifyResponse(BaseModel):

@@ -84,64 +84,8 @@
     </div>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { courseService } from "../services/courseService.js";
-        import { userService } from "../services/userService.js";
-        import { certificateService } from "../services/certificateService.js";
-        import { newsService } from "../services/newsService.js";
-        
-        window.adminDashboardController = function() {
-            return {
-                usersCount: 0,
-                coursesCount: 0,
-                certsCount: 0,
-                newsCount: 0,
-                
-                async init() {
-                    try {
-                        const [users, courses, certs, news] = await Promise.all([
-                            userService.getUsersList({ limit: 1 }).catch(() => []),
-                            courseService.getCourses({ limit: 1 }).catch(() => []),
-                            certificateService.getCertificates({ limit: 1 }).catch(() => []),
-                            newsService.getNews({ limit: 1 }).catch(() => [])
-                        ]);
-                        this.usersCount = users.length || 0;
-                        this.coursesCount = courses.length || 0;
-                        this.certsCount = certs.length || 0;
-                        this.newsCount = news.length || 0;
-                    } catch (error) {
-                        console.error("Dashboard stats gather error:", error);
-                    }
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/adminDashboardController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

@@ -90,7 +90,7 @@
                         
                         <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-6">
                             <span class="text-lg font-extrabold text-slate-900" x-text="helpers.formatPrice(course.price)"></span>
-                            <a :href="'/pages/course-details.html?slug=' + course.slug" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold transition">
+                            <a :href="helpers.getBasePath() + '/pages/course-details.html?slug=' + course.slug" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold transition">
                                 View Details
                             </a>
                         </div>
@@ -108,75 +108,8 @@
     <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { courseService } from "../services/courseService.js";
-        import { helpers } from "../utils/helpers.js";
-        
-        window.catalogController = function() {
-            return {
-                courses: [],
-                loading: true,
-                searchQuery: '',
-                currentPage: 1,
-                totalPages: 1,
-                limit: 6,
-                helpers: helpers,
-                
-                async init() {
-                    await this.fetchCourses();
-                },
-                
-                async fetchCourses() {
-                    this.loading = true;
-                    try {
-                        const offset = (this.currentPage - 1) * this.limit;
-                        const data = await courseService.getCourses({
-                            limit: this.limit,
-                            offset: offset,
-                            search: this.searchQuery
-                        });
-                        this.courses = data || [];
-                        // Simple local pagination calculation since backend does not return total count
-                        this.totalPages = this.courses.length === this.limit ? this.currentPage + 1 : this.currentPage;
-                    } catch (error) {
-                        console.error("Failed to load catalog courses:", error);
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                async changePage() {
-                    await this.fetchCourses();
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/catalogController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

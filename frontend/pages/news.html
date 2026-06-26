@@ -87,7 +87,7 @@
                         <h3 class="text-xl font-bold text-slate-900 mt-2 line-clamp-2" x-text="item.title"></h3>
                         
                         <div class="flex items-center justify-between pt-4 border-t border-slate-100 mt-6 flex-grow items-end">
-                            <a :href="'/pages/news-details.html?slug=' + item.slug" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition inline-flex items-center">
+                            <a :href="helpers.getBasePath() + '/pages/news-details.html?slug=' + item.slug" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition inline-flex items-center">
                                 Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                             </a>
                         </div>
@@ -105,74 +105,8 @@
     <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { newsService } from "../services/newsService.js";
-        import { helpers } from "../utils/helpers.js";
-        
-        window.newsController = function() {
-            return {
-                news: [],
-                loading: true,
-                searchQuery: '',
-                currentPage: 1,
-                totalPages: 1,
-                limit: 6,
-                helpers: helpers,
-                
-                async init() {
-                    await this.fetchNews();
-                },
-                
-                async fetchNews() {
-                    this.loading = true;
-                    try {
-                        const offset = (this.currentPage - 1) * this.limit;
-                        const data = await newsService.getNews({
-                            limit: this.limit,
-                            offset: offset,
-                            search: this.searchQuery
-                        });
-                        this.news = data || [];
-                        this.totalPages = this.news.length === this.limit ? this.currentPage + 1 : this.currentPage;
-                    } catch (error) {
-                        console.error("Failed to load news catalog:", error);
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                async changePage() {
-                    await this.fetchNews();
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/newsController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

@@ -4,7 +4,6 @@ import qrcode
 from qrcode.image.base import BaseImage
 import os
 from datetime import datetime
-from app.setting import settings
 
 
 def hash_password(plain_password: str) -> str:
@@ -72,11 +71,10 @@ def generate_qr_image(url: str) -> BaseImage:
     return qrcode.make(url)
 
 def generate_img_path(course_id: int, user_id: int) -> str:
-    """4. Saves the QR image to the specified path and returns the file path."""
-    folder = settings.CERT_QR_FOLDER
+    """4. Returns the local file path for a QR code image (stored in uploads/qrcodes/)."""
+    folder = os.path.join("uploads", "qrcodes")
     os.makedirs(folder, exist_ok=True)
-    
-    # Keeping your original hourly-timestamped filename structure
+
     filename = f"{course_id}-{user_id}-{datetime.utcnow().strftime('%Y-%m-%d-%H')}.png"
     file_path = os.path.join(folder, filename)
 
@@ -87,12 +85,13 @@ def save_qr_image(img: BaseImage, path: str):
 
 
 def delete_file_from_uploads(url: str | None):
-    """Deletes a file from the uploads directory if the url points to a local upload."""
+    """Deletes a file from uploads/ (including subfolders) if the url points to a local upload."""
     if not url:
         return
     if "/uploads/" in url:
-        filename = url.split("/uploads/")[-1]
-        file_path = os.path.join("uploads", filename)
+        # Extract everything after /uploads/ to support both flat and subfolder paths
+        relative = url.split("/uploads/")[-1]
+        file_path = os.path.join("uploads", relative)
         if os.path.exists(file_path):
             try:
                 os.remove(file_path)

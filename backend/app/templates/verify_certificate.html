@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification — MG-Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'scale-up': 'scaleUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'pulse-subtle': 'pulseSubtle 2s infinite ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleUp: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.85', transform: 'scale(1.02)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 md:p-8 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top header navigation -->
+    <header class="w-full max-w-2xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 py-4 mb-2 text-center sm:text-left">
+        <a href="https://mg-trainingcenter.com/" class="flex items-center space-x-2 group">
+            <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300">
+                <i class="fa-solid fa-graduation-cap text-white text-base"></i>
+            </div>
+            <span class="font-outfit font-outfit font-extrabold text-lg tracking-tight text-slate-800 group-hover:text-indigo-600 transition-colors duration-300">MG<span class="text-indigo-600">Academy</span></span>
+        </a>
+        <span class="text-[11px] sm:text-xs font-semibold text-slate-400 bg-slate-100 border border-slate-200/60 px-3 py-1 rounded-full flex items-center">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping mr-2"></span>
+            Live Verification
+        </span>
+    </header>
+
+    <main class="w-full max-w-2xl mx-auto flex-grow flex items-center justify-center my-4">
+        <div class="w-full glass-card rounded-2xl sm:rounded-[32px] shadow-xl p-5 sm:p-8 md:p-12 animate-scale-up relative overflow-hidden">
+            <!-- Decorative background glow -->
+            {% if status == 'valid' %}
+            <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-emerald-400/10 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-indigo-500/10 blur-3xl"></div>
+            {% else %}
+            <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-rose-500/15 blur-3xl"></div>
+            {% endif %}
+
+            <!-- Certificate Status Icon -->
+            <div class="flex flex-col items-center text-center pb-6 sm:pb-8 border-b border-slate-200/80">
+                {% if status == 'valid' %}
+                <div class="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-emerald-50 border-4 border-white flex items-center justify-center shadow-xl shadow-emerald-500/10 mb-4 sm:mb-6 text-emerald-500 animate-pulse-subtle">
+                    <i class="fa-solid fa-circle-check text-4xl sm:text-5xl"></i>
+                </div>
+                <div class="inline-flex items-center px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-100/80 text-emerald-800 border border-emerald-200/50 mb-2.5 tracking-wide uppercase">
+                    <i class="fa-solid fa-shield-halved mr-1.5"></i>Approved Certificate
+                </div>
+                <h2 class="font-outfit font-extrabold text-xl sm:text-2xl md:text-3xl text-slate-800">Verification Successful</h2>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1.5 max-w-md px-2">This digital certificate has been verified as authentic and active in our databases.</p>
+                {% else %}
+                <div class="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-rose-50 border-4 border-white flex items-center justify-center shadow-xl shadow-rose-500/10 mb-4 sm:mb-6 text-rose-500">
+                    <i class="fa-solid fa-circle-xmark text-4xl sm:text-5xl"></i>
+                </div>
+                <div class="inline-flex items-center px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-rose-100/80 text-rose-800 border border-rose-200/50 mb-2.5 tracking-wide uppercase">
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Revoked / Suspended
+                </div>
+                <h2 class="font-outfit font-extrabold text-xl sm:text-2xl md:text-3xl text-slate-800">Verification Failed</h2>
+                <p class="text-rose-600/85 text-xs sm:text-sm mt-1.5 max-w-md px-2 font-medium">This certificate has been revoked or is no longer approved.</p>
+                {% endif %}
+            </div>
+
+            <!-- Details Section -->
+            <div class="py-6 sm:py-8 space-y-4 sm:space-y-6">
+                <!-- Course Details -->
+                <div class="bg-white/55 border border-slate-200/60 p-4 sm:p-5 rounded-xl sm:rounded-2xl">
+                    <span class="text-[10px] sm:text-xs font-bold text-indigo-600/85 uppercase tracking-wider block mb-1">Certified Course</span>
+                    <h3 class="font-outfit font-extrabold text-base sm:text-lg text-slate-800 leading-snug">{{ course_title }}</h3>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed italic">"{{ course_description }}"</p>
+                </div>
+
+                <!-- Recipient Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div class="bg-white/55 border border-slate-200/60 p-3.5 sm:p-4 rounded-xl">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Recipient Name</span>
+                        <span class="font-outfit font-bold text-slate-800 text-sm sm:text-base">{{ first_name }} {{ last_name }}</span>
+                    </div>
+                    <div class="bg-white/55 border border-slate-200/60 p-3.5 sm:p-4 rounded-xl">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Recipient Email</span>
+                        <span class="font-outfit font-bold text-slate-800 text-xs sm:text-sm break-all block" title="{{ email }}">{{ email }}</span>
+                    </div>
+                </div>
+
+                <!-- Certificate Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div class="bg-white/55 border border-slate-200/60 p-3.5 sm:p-4 rounded-xl">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Issue Date</span>
+                        <span class="font-outfit font-bold text-slate-800 text-xs sm:text-sm">{{ issued_at }}</span>
+                    </div>
+                    <div class="bg-white/55 border border-slate-200/60 p-3.5 sm:p-4 rounded-xl">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Certificate UUID</span>
+                        <span class="font-mono font-bold text-slate-600 text-xs break-all block select-all" title="{{ certificate_code }}">{{ certificate_code }}</span>
+                    </div>
+                </div>
+
+                {% if status == 'valid' %}
+                    {% if pdf_url %}
+                    <!-- Download PDF Option -->
+                    <div class="pt-2 sm:pt-4 text-center">
+                        <a href="{{ pdf_url }}" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 sm:px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md hover:shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-xs sm:text-sm">
+                            <i class="fa-solid fa-file-pdf mr-2"></i>Download Original Certificate PDF
+                        </a>
+                    </div>
+                    {% else %}
+                    <!-- No PDF Message -->
+                    <div class="pt-2 sm:pt-4 text-center">
+                        <div class="inline-flex items-center justify-center space-x-2 text-xs sm:text-sm font-medium text-slate-500 bg-slate-100/80 border border-slate-200/50 rounded-xl py-3 px-4 w-full">
+                            <i class="fa-solid fa-circle-info text-indigo-500 flex-shrink-0"></i>
+                            <span>The official certificate document (PDF) has not been uploaded yet.</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-2xl mx-auto text-center py-4 sm:py-6 border-t border-slate-200/60">
+        <p class="text-[10px] sm:text-xs text-slate-400 font-medium">&copy; 2026 MG-Academy. All rights reserved.</p>
+        <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 mt-2">
+            <a href="https://mg-trainingcenter.com/privacy" class="text-[10px] sm:text-xs text-slate-400 hover:text-indigo-600 transition-colors duration-200">Privacy Policy</a>
+            <span class="text-slate-300 text-[10px] sm:text-xs">&bull;</span>
+            <a href="https://mg-trainingcenter.com/terms" class="text-[10px] sm:text-xs text-slate-400 hover:text-indigo-600 transition-colors duration-200">Terms of Service</a>
+            <span class="text-slate-300 text-[10px] sm:text-xs">&bull;</span>
+            <a href="mailto:support@mg-trainingcenter.com" class="text-[10px] sm:text-xs text-slate-400 hover:text-indigo-600 transition-colors duration-200">Support</a>
+        </div>
+    </footer>
+
+</body>
+</html>

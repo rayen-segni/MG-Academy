@@ -37,15 +37,28 @@
                 </div>
             </div>
 
+            <!-- Search & Actions Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 rounded-3xl border border-slate-200 shadow-sm">
+                <div class="relative flex-grow max-w-md">
+                    <input type="text" 
+                           x-model="searchQuery" 
+                           placeholder="Search by student name, course title, email or ID..." 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-slate-50 transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold text-slate-500" x-text="`Showing ${filteredEnrollments.length} of ${enrollments.length} enrollments`"></span>
+                </div>
+            </div>
+
             <!-- Main Data Table -->
             <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-sm text-slate-600">
                         <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
                             <tr>
-                                <th class="px-6 py-4">User ID</th>
-                                <th class="px-6 py-4">Course ID</th>
-                                <th class="px-6 py-4">Course Title</th>
+                                <th class="px-6 py-4">Student</th>
+                                <th class="px-6 py-4">Course</th>
                                 <th class="px-6 py-4">Enrolled At</th>
                                 <th class="px-6 py-4 text-right">Actions</th>
                             </tr>
@@ -53,24 +66,23 @@
                         <tbody class="divide-y divide-slate-100">
                             <template x-if="loading">
                                 <tr>
-                                    <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                                    <td colspan="4" class="px-6 py-12 text-center text-slate-400">
                                         <div class="h-6 w-full skeleton rounded"></div>
                                     </td>
                                 </tr>
                             </template>
                             
-                            <template x-if="!loading && enrollments.length === 0">
+                            <template x-if="!loading && filteredEnrollments.length === 0">
                                 <tr>
-                                    <td colspan="5" class="px-6 py-12 text-center">
+                                    <td colspan="4" class="px-6 py-12 text-center">
                                         <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
                                     </td>
                                 </tr>
                             </template>
 
-                            <template x-for="item in enrollments" :key="item.user_id + '-' + item.course_id">
+                            <template x-for="item in filteredEnrollments" :key="item.user_id + '-' + item.course_id">
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="px-6 py-4 font-semibold text-slate-900" x-text="item.user_id"></td>
-                                    <td class="px-6 py-4 font-semibold text-slate-900" x-text="item.course_id"></td>
+                                    <td class="px-6 py-4 font-semibold text-slate-900" x-text="item.user_first_name + ' ' + item.user_last_name"></td>
                                     <td class="px-6 py-4 font-bold text-slate-800" x-text="item.course_title"></td>
                                     <td class="px-6 py-4 text-xs font-medium text-slate-400" x-text="helpers.formatDate(item.enrolled_at)"></td>
                                     <td class="px-6 py-4 text-right">
@@ -126,140 +138,8 @@
     </div>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { enrollmentService } from "../services/enrollmentService.js";
-        import { userService } from "../services/userService.js";
-        import { courseService } from "../services/courseService.js";
-        import { helpers } from "../utils/helpers.js";
-        import { notifications } from "../utils/notifications.js";
-        
-        window.adminEnrollmentsController = function() {
-            return {
-                enrollments: [],
-                activeUsers: [],
-                publishedCourses: [],
-                selectedUserId: '',
-                selectedCourseId: '',
-                loading: true,
-                modalOpen: false,
-                currentPage: 1,
-                totalPages: 1,
-                limit: 10,
-                helpers: helpers,
-                
-                async init() {
-                    await this.fetchEnrollments();
-                },
-                
-                async fetchEnrollments() {
-                    this.loading = true;
-                    try {
-                        const offset = (this.currentPage - 1) * this.limit;
-                        const data = await enrollmentService.getEnrollments({
-                            limit: this.limit,
-                            offset: offset
-                        });
-                        this.enrollments = data || [];
-                        this.totalPages = this.enrollments.length === this.limit ? this.currentPage + 1 : this.currentPage;
-                    } catch (error) {
-                        notifications.error("Failed to load platform enrollments database.");
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                async openEnrollModal() {
-                    this.selectedUserId = '';
-                    this.selectedCourseId = '';
-                    this.activeUsers = [];
-                    this.publishedCourses = [];
-                    window.Alpine.store('app').setLoading(true);
-                    try {
-                        const [usersData, coursesData] = await Promise.all([
-                            userService.getUsersList({ limit: 1000 }),
-                            courseService.getCourses({ limit: 1000 })
-                        ]);
-                        this.activeUsers = (usersData || []).filter(u => u.is_active && u.role !== 'admin');
-                        this.publishedCourses = (coursesData || []).filter(c => c.is_published);
-                        this.modalOpen = true;
-                    } catch (error) {
-                        notifications.error("Failed to load users or courses list.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                async enrollStudent() {
-                    if (!this.selectedUserId || !this.selectedCourseId) {
-                        notifications.error("Please select both a student and a course.");
-                        return;
-                    }
-                    try {
-                        window.Alpine.store('app').setLoading(true);
-                        await enrollmentService.enrollStudent(parseInt(this.selectedUserId), parseInt(this.selectedCourseId));
-                        notifications.success("Student successfully enrolled in course.");
-                        this.modalOpen = false;
-                        await this.fetchEnrollments();
-                    } catch (error) {
-                        notifications.error(error.message || "Failed to execute manual enrollment.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                confirmUnenroll(userId, courseId) {
-                    window.dispatchEvent(new CustomEvent('open-modal', {
-                        detail: {
-                            title: 'Cancel Enrollment',
-                            message: `Are you sure you want to unenroll student ID ${userId} from course ID ${courseId}?`,
-                            onConfirm: async () => {
-                                try {
-                                    window.Alpine.store('app').setLoading(true);
-                                    await enrollmentService.unenrollStudent(userId, courseId);
-                                    notifications.success("Student unenrolled successfully.");
-                                    await this.fetchEnrollments();
-                                } catch (error) {
-                                    notifications.error(error.message || "Failed to drop enrollment.");
-                                } finally {
-                                    window.Alpine.store('app').setLoading(false);
-                                }
-                            }
-                        }
-                    }));
-                },
-                
-                async changePage() {
-                    await this.fetchEnrollments();
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/adminEnrollmentsController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

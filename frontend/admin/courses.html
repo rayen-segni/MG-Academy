@@ -43,6 +43,7 @@
                     <table class="w-full text-left text-sm text-slate-600">
                         <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
                             <tr>
+                                <th class="px-4 py-4 w-10"></th>
                                 <th class="px-6 py-4">Title</th>
                                 <th class="px-6 py-4">Slug</th>
                                 <th class="px-6 py-4">Price</th>
@@ -54,7 +55,7 @@
                         <tbody class="divide-y divide-slate-100">
                             <template x-if="loading">
                                 <tr>
-                                    <td colspan="6" class="px-6 py-12 text-center text-slate-400">
+                                    <td colspan="7" class="px-6 py-12 text-center text-slate-400">
                                         <div class="h-6 w-full skeleton rounded"></div>
                                     </td>
                                 </tr>
@@ -62,14 +63,23 @@
                             
                             <template x-if="!loading && courses.length === 0">
                                 <tr>
-                                    <td colspan="6" class="px-6 py-12 text-center">
+                                    <td colspan="7" class="px-6 py-12 text-center">
                                         <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
                                     </td>
                                 </tr>
                             </template>
 
-                            <template x-for="course in courses" :key="course.id">
-                                <tr class="hover:bg-slate-50 transition">
+                            <template x-for="(course, index) in courses" :key="course.id">
+                                <tr class="hover:bg-slate-50 transition cursor-grab active:cursor-grabbing select-none"
+                                    draggable="true"
+                                    @dragstart="dragStart($event, index)"
+                                    @dragover.prevent="dragOver($event, index)"
+                                    @dragleave="dragLeave($event)"
+                                    @drop="drop($event, index)"
+                                    @dragend="dragEnd($event)">
+                                    <td class="px-4 py-4 text-center text-slate-355">
+                                        <i class="fa-solid fa-grip-vertical"></i>
+                                    </td>
                                     <td class="px-6 py-4">
                                         <div class="flex items-center space-x-3">
                                             <img :src="course.thumbnail_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100'" 
@@ -140,12 +150,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="courseOrder" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Display Order</label>
-                        <input id="courseOrder" type="number" x-model="formData.display_order" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="positionType" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Display Position</label>
+                            <select id="positionType" x-model="positionType" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                                <option value="bottom">At the bottom</option>
+                                <option value="above">Above another course</option>
+                            </select>
+                        </div>
+                        <div x-show="positionType === 'above'" style="display: none;">
+                            <label for="aboveCourseSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Select Course</label>
+                            <select id="aboveCourseSelect" x-model="aboveCourseId" :required="positionType === 'above'" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                                <option value="">-- Choose Course --</option>
+                                <template x-for="item in courses.filter(c => !editMode || c.id !== formData.id)" :key="item.id">
+                                    <option :value="item.id" x-text="item.title"></option>
+                                </template>
+                            </select>
+                        </div>
                     </div>
-                    <div class="flex items-center pt-6 space-x-2">
+                    
+                    <div class="flex items-center space-x-2 pt-2">
                         <input id="coursePublished" type="checkbox" x-model="formData.is_published" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
                         <label for="coursePublished" class="text-sm font-semibold text-slate-700">Publish Immediately</label>
                     </div>
@@ -160,166 +185,8 @@
     </div>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { courseService } from "../services/courseService.js";
-        import { helpers } from "../utils/helpers.js";
-        import { notifications } from "../utils/notifications.js";
-        
-        window.adminCoursesController = function() {
-            return {
-                courses: [],
-                loading: true,
-                formOpen: false,
-                editMode: false,
-                helpers: helpers,
-                thumbnailFile: null,
-                thumbnailFileName: '',
-                formData: {
-                    title: '',
-                    slug: '',
-                    description: '',
-                    price: 0,
-                    thumbnail_url: '',
-                    display_order: 0,
-                    is_published: false
-                },
-                
-                async init() {
-                    await this.fetchCourses();
-                },
-                
-                async fetchCourses() {
-                    this.loading = true;
-                    try {
-                        this.courses = await courseService.getCourses({ limit: 100 });
-                    } catch (error) {
-                        notifications.error("Failed to load courses database.");
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                openCreateModal() {
-                    this.editMode = false;
-                    this.thumbnailFile = null;
-                    this.thumbnailFileName = '';
-                    this.formData = {
-                        id: 0, // Placeholder
-                        title: '',
-                        slug: '',
-                        description: '',
-                        price: 0,
-                        thumbnail_url: '',
-                        display_order: 0,
-                        is_published: false
-                    };
-                    this.formOpen = true;
-                },
-                
-                openEditModal(course) {
-                    this.editMode = true;
-                    this.thumbnailFile = null;
-                    this.thumbnailFileName = '';
-                    this.formData = { ...course };
-                    this.formOpen = true;
-                },
-                
-                async submitForm() {
-                    try {
-                        window.Alpine.store('app').setLoading(true);
-                        
-                        if (this.thumbnailFile) {
-                            try {
-                                let uploadSlug = this.formData.slug;
-                                if (!uploadSlug && this.formData.title) {
-                                    const normalized = this.formData.title.toLowerCase().replace(/[\s\_]+/g, '-').replace(/[^a-z0-9\-]+/g, '').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
-                                    const priceStr = `${this.formData.price}`.replace('.', '-');
-                                    uploadSlug = `${normalized}-${priceStr}`;
-                                }
-                                const url = await helpers.uploadFile(this.thumbnailFile, uploadSlug);
-                                this.formData.thumbnail_url = url;
-                            } catch (err) {
-                                notifications.error("Thumbnail upload failed.");
-                                return;
-                            }
-                        }
-
-                        const coursePayload = {
-                            id: this.formData.id || 0,
-                            title: this.formData.title,
-                            description: this.formData.description,
-                            price: parseFloat(this.formData.price),
-                            thumbnail_url: this.formData.thumbnail_url,
-                            display_order: parseInt(this.formData.display_order),
-                            is_published: this.formData.is_published
-                        };
-
-                        if (this.editMode) {
-                            await courseService.updateCourse(this.formData.slug, coursePayload);
-                            notifications.success("Course configuration updated.");
-                        } else {
-                            await courseService.createCourse(coursePayload);
-                            notifications.success("New course successfully registered.");
-                        }
-                        
-                        this.formOpen = false;
-                        await this.fetchCourses();
-                    } catch (error) {
-                        notifications.error(error.message || "Failed to save course.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                confirmDelete(slug) {
-                    window.dispatchEvent(new CustomEvent('open-modal', {
-                        detail: {
-                            title: 'Delete Course',
-                            message: `Are you sure you want to permanently delete course slug: "${slug}"? Registered enrollments will fail to fetch.`,
-                            onConfirm: async () => {
-                                try {
-                                    window.Alpine.store('app').setLoading(true);
-                                    await courseService.deleteCourse(slug);
-                                    notifications.success("Course deleted successfully.");
-                                    await this.fetchCourses();
-                                } catch (error) {
-                                    notifications.error(error.message || "Failed to delete course.");
-                                } finally {
-                                    window.Alpine.store('app').setLoading(false);
-                                }
-                            }
-                        }
-                    }));
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/adminCoursesController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

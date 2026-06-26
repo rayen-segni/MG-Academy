@@ -202,4 +202,27 @@ def delete_enrollment(
 
     return None
 
-#Add Enroolment endpoint to show history for users
+
+@router.get("/", response_model=list[schemas.EnrollmentUserListItem])
+def get_user_enrollments(
+    db: Connection = Depends(database.get_db),
+    current_user: schemas.TokenData = Depends(oauth2.get_current_user),
+):
+    with db.cursor(row_factory=dict_row) as cur:
+        cur.execute(
+            """
+            SELECT 
+                ce.course_id AS course_id,
+                c.title AS title,
+                c.slug AS slug,
+                c.thumbnail_url AS thumbnail_url,
+                ce.enrolled_at AS enrolled_at
+            FROM course_enrollments ce
+            INNER JOIN courses c ON c.id = ce.course_id
+            WHERE ce.user_id = %s
+            ORDER BY ce.enrolled_at DESC;
+            """,
+            (current_user.user_id,),
+        )
+        rows = cur.fetchall()
+    return rows

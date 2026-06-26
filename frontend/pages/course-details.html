@@ -93,9 +93,10 @@
                             </template>
                             <template x-if="$store.auth.isAuthenticated && $store.auth.user?.role !== 'admin'">
                                 <button @click="enroll()" 
-                                        :disabled="enrolling"
-                                        class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition"
-                                        x-text="enrolling ? 'Enrolling...' : 'Enroll in Course'">
+                                        :disabled="enrolling || isEnrolled"
+                                        class="px-8 py-3.5 rounded-xl font-bold transition disabled:cursor-not-allowed"
+                                        :class="isEnrolled ? 'bg-slate-100 text-slate-400 border border-slate-200 shadow-none' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200'"
+                                        x-text="enrolling ? 'Enrolling...' : (isEnrolled ? 'Already Enrolled' : 'Enroll in Course')">
                                 </button>
                             </template>
                             <template x-if="$store.auth.isAuthenticated && $store.auth.user?.role === 'admin'">
@@ -117,109 +118,8 @@
     <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { courseService } from "../services/courseService.js";
-        import { enrollmentService } from "../services/enrollmentService.js";
-        import { helpers } from "../utils/helpers.js";
-        import { notifications } from "../utils/notifications.js";
-        
-        window.courseDetailsController = function() {
-            return {
-                course: null,
-                loading: true,
-                enrolling: false,
-                helpers: helpers,
-                
-                async init() {
-                    const slug = helpers.getQueryParam('slug');
-                    if (slug) {
-                        await this.loadCourse(slug);
-                    } else {
-                        this.loading = false;
-                    }
-                },
-                
-                async loadCourse(slug) {
-                    this.loading = true;
-                    try {
-                        this.course = await courseService.getCourseBySlug(slug);
-                        
-                        // SEO Dynamic Updates
-                        helpers.updateMetaTags({
-                            title: `${this.course.title} — MG-Academy`,
-                            description: this.course.description,
-                            canonical: `https://mg-trainingcenter.com/pages/course-details.html?slug=${this.course.slug}`,
-                            image: this.course.thumbnail_url
-                        });
-                        
-                        helpers.injectSchema({
-                            "@context": "https://schema.org",
-                            "@type": "Course",
-                            "name": this.course.title,
-                            "description": this.course.description,
-                            "provider": {
-                                "@type": "Organization",
-                                "name": "MG-Academy",
-                                "sameAs": "https://mg-academy.com"
-                            },
-                            "offers": {
-                                "@type": "Offer",
-                                "category": "Paid",
-                                "price": this.course.price,
-                                "priceCurrency": "USD"
-                            }
-                        });
-                    } catch (error) {
-                        notifications.error("Failed to load course details.");
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                async enroll() {
-                    if (!this.course) return;
-                    this.enrolling = true;
-                    try {
-                        await enrollmentService.enrollSelf(this.course.id);
-                        notifications.success("Successfully enrolled! Redirecting to dashboard...");
-                        setTimeout(() => {
-                            window.location.href = '/pages/dashboard.html';
-                        }, 2000);
-                    } catch (error) {
-                        notifications.error(error.message || "Enrollment failed. Already enrolled?");
-                    } finally {
-                        this.enrolling = false;
-                    }
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/courseDetailsController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

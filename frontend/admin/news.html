@@ -43,6 +43,7 @@
                     <table class="w-full text-left text-sm text-slate-600">
                         <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
                             <tr>
+                                <th class="px-4 py-4 w-10"></th>
                                 <th class="px-6 py-4">Title</th>
                                 <th class="px-6 py-4">Slug</th>
                                 <th class="px-6 py-4">Order</th>
@@ -54,7 +55,7 @@
                         <tbody class="divide-y divide-slate-100">
                             <template x-if="loading">
                                 <tr>
-                                    <td colspan="6" class="px-6 py-12 text-center text-slate-400">
+                                    <td colspan="7" class="px-6 py-12 text-center text-slate-400">
                                         <div class="h-6 w-full skeleton rounded"></div>
                                     </td>
                                 </tr>
@@ -62,14 +63,23 @@
                             
                             <template x-if="!loading && articles.length === 0">
                                 <tr>
-                                    <td colspan="6" class="px-6 py-12 text-center">
+                                    <td colspan="7" class="px-6 py-12 text-center">
                                         <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
                                     </td>
                                 </tr>
                             </template>
 
-                            <template x-for="item in articles" :key="item.id">
-                                <tr class="hover:bg-slate-50 transition">
+                            <template x-for="(item, index) in articles" :key="item.id">
+                                <tr class="hover:bg-slate-50 transition cursor-grab active:cursor-grabbing select-none"
+                                    draggable="true"
+                                    @dragstart="dragStart($event, index)"
+                                    @dragover.prevent="dragOver($event, index)"
+                                    @dragleave="dragLeave($event)"
+                                    @drop="drop($event, index)"
+                                    @dragend="dragEnd($event)">
+                                    <td class="px-4 py-4 text-center text-slate-350">
+                                        <i class="fa-solid fa-grip-vertical"></i>
+                                    </td>
                                     <td class="px-6 py-4 font-bold text-slate-800" x-text="item.title"></td>
                                     <td class="px-6 py-4 text-xs font-mono text-slate-500" x-text="item.slug"></td>
                                     <td class="px-6 py-4 text-xs font-bold text-slate-600" x-text="item.display_order"></td>
@@ -134,12 +144,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="newsOrder" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Display Order</label>
-                        <input id="newsOrder" type="number" x-model="formData.display_order" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="positionType" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Display Position</label>
+                            <select id="positionType" x-model="positionType" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                                <option value="bottom">At the bottom</option>
+                                <option value="above">Above another news article</option>
+                            </select>
+                        </div>
+                        <div x-show="positionType === 'above'" style="display: none;">
+                            <label for="aboveArticleSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Select Article</label>
+                            <select id="aboveArticleSelect" x-model="aboveArticleId" :required="positionType === 'above'" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                                <option value="">-- Choose Article --</option>
+                                <template x-for="item in articles.filter(a => !editMode || a.id !== formData.id)" :key="item.id">
+                                    <option :value="item.id" x-text="item.title"></option>
+                                </template>
+                            </select>
+                        </div>
                     </div>
-                    <div class="flex items-center pt-6 space-x-2">
+                    
+                    <div class="flex items-center space-x-2 pt-2">
                         <input id="newsPublished" type="checkbox" x-model="formData.published" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
                         <label for="newsPublished" class="text-sm font-semibold text-slate-700">Published</label>
                     </div>
@@ -154,174 +179,8 @@
     </div>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { newsService } from "../services/newsService.js";
-        import { helpers } from "../utils/helpers.js";
-        import { notifications } from "../utils/notifications.js";
-        
-        window.adminNewsController = function() {
-            return {
-                articles: [],
-                loading: true,
-                formOpen: false,
-                editMode: false,
-                currentPage: 1,
-                totalPages: 1,
-                limit: 10,
-                helpers: helpers,
-                coverFile: null,
-                coverFileName: '',
-                formData: {
-                    title: '',
-                    slug: '',
-                    content: '',
-                    cover_image: '',
-                    display_order: 0,
-                    published: false
-                },
-                
-                async init() {
-                    await this.fetchNews();
-                },
-                
-                async fetchNews() {
-                    this.loading = true;
-                    try {
-                        const offset = (this.currentPage - 1) * this.limit;
-                        const data = await newsService.getNewsAdmin({
-                            limit: this.limit,
-                            offset: offset
-                        });
-                        this.articles = data || [];
-                        this.totalPages = this.articles.length === this.limit ? this.currentPage + 1 : this.currentPage;
-                    } catch (error) {
-                        notifications.error("Failed to load news records database.");
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                openCreateModal() {
-                    this.editMode = false;
-                    this.coverFile = null;
-                    this.coverFileName = '';
-                    this.formData = {
-                        title: '',
-                        slug: '',
-                        content: '',
-                        cover_image: '',
-                        display_order: 0,
-                        published: false
-                    };
-                    this.formOpen = true;
-                },
-                
-                openEditModal(item) {
-                    this.editMode = true;
-                    this.coverFile = null;
-                    this.coverFileName = '';
-                    this.formData = { ...item };
-                    this.formOpen = true;
-                },
-                
-                async submitForm() {
-                    try {
-                        window.Alpine.store('app').setLoading(true);
-                        
-                        if (this.coverFile) {
-                            try {
-                                let uploadSlug = this.formData.slug;
-                                if (!uploadSlug && this.formData.title) {
-                                    const normalized = this.formData.title.toLowerCase().replace(/[\s\_]+/g, '-').replace(/[^a-z0-9\-]+/g, '').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
-                                    const day = new Date().getDate();
-                                    uploadSlug = `${normalized}-${day}`;
-                                }
-                                const url = await helpers.uploadFile(this.coverFile, uploadSlug);
-                                this.formData.cover_image = url;
-                            } catch (err) {
-                                notifications.error("Cover image upload failed.");
-                                return;
-                            }
-                        }
-                        
-                        const payload = {
-                            title: this.formData.title,
-                            content: this.formData.content,
-                            cover_image: this.formData.cover_image,
-                            display_order: parseInt(this.formData.display_order),
-                            published: this.formData.published
-                        };
-
-                        if (this.editMode) {
-                            await newsService.updateNews(this.formData.slug, payload);
-                            notifications.success("News article updated.");
-                        } else {
-                            await newsService.createNews(payload);
-                            notifications.success("News article successfully published/drafted.");
-                        }
-                        
-                        this.formOpen = false;
-                        await this.fetchNews();
-                    } catch (error) {
-                        notifications.error(error.message || "Failed to save news article.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                confirmDelete(slug) {
-                    window.dispatchEvent(new CustomEvent('open-modal', {
-                        detail: {
-                            title: 'Delete News Article',
-                            message: `Are you sure you want to permanently delete news article slug: "${slug}"?`,
-                            onConfirm: async () => {
-                                try {
-                                    window.Alpine.store('app').setLoading(true);
-                                    await newsService.deleteNews(slug);
-                                    notifications.success("Article deleted successfully.");
-                                    await this.fetchNews();
-                                } catch (error) {
-                                    notifications.error(error.message || "Failed to delete article.");
-                                } finally {
-                                    window.Alpine.store('app').setLoading(false);
-                                }
-                            }
-                        }
-                    }));
-                },
-                
-                async changePage() {
-                    await this.fetchNews();
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/adminNewsController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

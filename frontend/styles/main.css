@@ -153,3 +153,184 @@ body {
     animation-play-state: paused;
 }
 
+/* ============================================
+   DARK MODE OVERRIDES
+   Activated via .dark class on <html>
+   ============================================ */
+
+/* Root dark theme variables */
+.dark {
+    --glass-bg: rgba(12, 17, 27, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+}
+
+/* Body & page backgrounds */
+.dark body,
+html.dark body {
+    background-color: #0c111b !important;
+    color: #d1d5db !important;
+}
+
+/* White cards, panels, modals → elevated dark surfaces */
+.dark .bg-white,
+.dark [class*="bg-white"] {
+    background-color: #151c2c !important;
+}
+
+.dark .bg-slate-50,
+.dark [class*="bg-slate-50"] {
+    background-color: #0e1525 !important;
+}
+
+.dark .bg-slate-100,
+.dark [class*="bg-slate-100"] {
+    background-color: #1a2236 !important;
+}
+
+/* Text overrides — softer whites, better readability */
+.dark .text-slate-900,
+.dark .text-slate-800 {
+    color: #e5e7eb !important;
+}
+
+.dark .text-slate-700 {
+    color: #b8bfca !important;
+}
+
+.dark .text-slate-600 {
+    color: #8b95a5 !important;
+}
+
+.dark .text-slate-500 {
+    color: #6b7688 !important;
+}
+
+.dark .text-slate-400 {
+    color: #5a6475 !important;
+}
+
+/* Border overrides — subtle warm edges */
+.dark .border-slate-200,
+.dark .border-slate-100 {
+    border-color: #1e2740 !important;
+}
+
+.dark .border-slate-300 {
+    border-color: #2a3550 !important;
+}
+
+/* Navbar dark treatment */
+.dark nav.bg-white\/80,
+.dark nav[class*="bg-white"] {
+    background-color: rgba(12, 17, 27, 0.88) !important;
+    border-bottom-color: #1e2740 !important;
+}
+
+.dark .backdrop-blur-md {
+    backdrop-filter: blur(14px) !important;
+}
+
+/* Dropdown panels */
+.dark [class*="bg-white/90"] {
+    background-color: rgba(21, 28, 44, 0.96) !important;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover {
+    background-color: #1a2236 !important;
+}
+
+/* Input fields */
+.dark input,
+.dark textarea,
+.dark select {
+    background-color: #111827 !important;
+    border-color: #2a3550 !important;
+    color: #d1d5db !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #4b5563 !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+    border-color: #0a9aad !important;
+    box-shadow: 0 0 0 2px rgba(10, 154, 173, 0.15) !important;
+}
+
+/* Disabled inputs */
+.dark input:disabled,
+.dark input.cursor-not-allowed {
+    background-color: #0e1525 !important;
+    color: #4b5563 !important;
+}
+
+/* Sidebar overrides */
+.dark .bg-slate-900 {
+    background-color: #090e18 !important;
+}
+
+/* Shadow overrides — deeper for dark surfaces */
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl {
+    --tw-shadow-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .hover-card:hover {
+    box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Skeleton loading dark */
+.dark .skeleton {
+    background: linear-gradient(90deg, #1a2236 25%, #2a3550 50%, #1a2236 75%) !important;
+    background-size: 200% 100%;
+}
+
+/* Scrollbar dark */
+.dark ::-webkit-scrollbar-track {
+    background: #0e1525;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: #2a3550;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #3b4a65;
+}
+
+/* Badge / pill background overrides — richer tints */
+.dark .bg-indigo-50 { background-color: rgba(10, 154, 173, 0.12) !important; }
+.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.10) !important; }
+.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.10) !important; }
+.dark .bg-rose-50 { background-color: rgba(225, 29, 72, 0.10) !important; }
+.dark .bg-red-50 { background-color: rgba(225, 29, 72, 0.10) !important; }
+
+.dark .border-emerald-200 { border-color: rgba(16, 185, 129, 0.20) !important; }
+.dark .border-indigo-200 { border-color: rgba(10, 154, 173, 0.20) !important; }
+
+/* Hero & accent sections — slightly adjusted for dark contrast */
+.dark .bg-indigo-600 { background-color: #005d6d !important; }
+.dark .bg-indigo-100 { background-color: rgba(10, 154, 173, 0.15) !important; }
+
+/* Theme toggle button active state */
+.dark .theme-option.active {
+    background-color: #1a2236;
+    color: #e5e7eb;
+}
+
+/* Smooth color transitions for theme switching */
+body,
+nav,
+.bg-white,
+input,
+textarea,
+select {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}

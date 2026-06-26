@@ -134,14 +134,15 @@ export const helpers = {
         return module.newsService;
     },
 
-    async uploadFile(file, slug = null) {
+    async uploadFile(file, slug = null, folder = 'courses') {
         const formData = new FormData();
         formData.append('file', file);
         
         let url = 'http://127.0.0.1:8000/v1/upload';
-        if (slug) {
-            url += `?slug=${encodeURIComponent(slug)}`;
-        }
+        const params = new URLSearchParams();
+        params.append('folder', folder);
+        if (slug) params.append('slug', encodeURIComponent(slug));
+        url += `?${params.toString()}`;
         
         const response = await fetch(url, {
             method: 'POST',

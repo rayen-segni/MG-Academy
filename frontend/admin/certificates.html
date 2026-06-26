@@ -36,6 +36,20 @@
                 </div>
             </div>
 
+            <!-- Search & Actions Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 rounded-3xl border border-slate-200 shadow-sm">
+                <div class="relative flex-grow max-w-md">
+                    <input type="text" 
+                           x-model="searchQuery" 
+                           placeholder="Search by course, student ID, first or last name..." 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-slate-50 transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold text-slate-500" x-text="`Showing ${filteredCertificates.length} of ${certificates.length} credentials`"></span>
+                </div>
+            </div>
+
             <!-- Main Data Table -->
             <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
                 <div class="overflow-x-auto">
@@ -43,8 +57,8 @@
                         <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
                             <tr>
                                 <th class="px-6 py-4">Verification Code</th>
-                                <th class="px-6 py-4">Student ID</th>
-                                <th class="px-6 py-4">Course ID</th>
+                                <th class="px-6 py-4">Student</th>
+                                <th class="px-6 py-4">Course</th>
                                 <th class="px-6 py-4">Issued Date</th>
                                 <th class="px-6 py-4">Status</th>
                                 <th class="px-6 py-4 text-right">Actions</th>
@@ -59,7 +73,7 @@
                                 </tr>
                             </template>
                             
-                            <template x-if="!loading && certificates.length === 0">
+                            <template x-if="!loading && filteredCertificates.length === 0">
                                 <tr>
                                     <td colspan="6" class="px-6 py-12 text-center">
                                         <div id="empty-state-container" x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
@@ -67,27 +81,56 @@
                                 </tr>
                             </template>
 
-                            <template x-for="cert in certificates" :key="cert.certificate_code">
+                            <template x-for="cert in filteredCertificates" :key="cert.certificate_code">
                                 <tr class="hover:bg-slate-50 transition">
                                     <td class="px-6 py-4">
                                         <div class="flex flex-col">
                                             <span class="font-bold text-slate-800 font-mono text-xs" x-text="cert.certificate_code"></span>
-                                            <a :href="cert.certification_url" target="_blank" class="text-xs text-indigo-500 hover:underline mt-0.5">Verification Page</a>
+                                            <a @click.prevent="downloadQRCode(cert)" href="#" class="text-xs text-indigo-500 hover:underline mt-0.5 cursor-pointer">Verification QR Code</a>
                                         </div>
                                     </td>
-                                    <td class="px-6 py-4 font-semibold text-slate-800" x-text="cert.user_id"></td>
-                                    <td class="px-6 py-4 font-semibold text-slate-800" x-text="cert.course_id"></td>
+                                    <td class="px-6 py-4 font-semibold text-slate-800" x-text="cert.user_first_name + ' ' + cert.user_last_name"></td>
+                                    <td class="px-6 py-4 font-semibold text-slate-800" x-text="cert.course_title"></td>
                                     <td class="px-6 py-4 text-xs font-medium text-slate-400" x-text="helpers.formatDate(cert.issued_at)"></td>
                                     <td class="px-6 py-4">
-                                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border"
-                                              :class="cert.status === 'valid' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'"
-                                              x-text="cert.status"></span>
+                                        <div class="flex flex-col items-start">
+                                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border"
+                                                  :class="cert.status === 'valid' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'"
+                                                  x-text="cert.status"></span>
+                                            
+                                            <!-- PDF Status link or upload button -->
+                                            <div class="mt-1.5 flex items-center space-x-1.5">
+                                                <template x-if="cert.pdf_url">
+                                                    <div class="flex items-center space-x-1">
+                                                        <a :href="cert.pdf_url" target="_blank" class="inline-flex items-center text-[10px] font-semibold text-emerald-600 hover:text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-100 transition">
+                                                            <i class="fa-solid fa-file-pdf mr-1"></i>PDF Link
+                                                        </a>
+                                                        <button @click="openUploadPdfModal(cert)" class="inline-flex items-center text-[10px] font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100 transition" title="Modify PDF">
+                                                            <i class="fa-solid fa-pen mr-1"></i>Modify
+                                                        </button>
+                                                    </div>
+                                                </template>
+                                                <template x-if="!cert.pdf_url">
+                                                    <button @click="openUploadPdfModal(cert)" class="inline-flex items-center text-[10px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-100 transition">
+                                                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i>No PDF (Upload)
+                                                    </button>
+                                                </template>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="px-6 py-4 text-right">
-                                        <!-- Revocation/Renewal Toggle -->
-                                        <button @click="toggleStatus(cert)" 
-                                                class="text-indigo-600 hover:text-indigo-800 text-xs font-bold transition"
-                                                x-text="cert.status === 'valid' ? 'Revoke' : 'Reinstate'"></button>
+                                        <div class="flex items-center justify-end space-x-3">
+                                            <!-- Revocation/Renewal Toggle -->
+                                            <button @click="toggleStatus(cert)" 
+                                                    class="text-indigo-600 hover:text-indigo-800 text-xs font-bold transition"
+                                                    x-text="cert.status === 'valid' ? 'Revoke' : 'Reinstate'"></button>
+                                            
+                                            <!-- Delete Button -->
+                                            <button @click="deleteCertificate(cert)" 
+                                                    class="text-rose-600 hover:text-rose-800 text-xs font-bold transition">
+                                                Delete
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             </template>
@@ -102,198 +145,140 @@
         </main>
     </div>
 
-    <!-- Issue Certificate Modal Overlay -->
+    <!-- Issue/Upload Certificate Modal Overlay -->
     <div x-show="modalOpen" 
          x-transition:enter="transition duration-300"
          style="display: none;"
          class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-8">
-            <h3 class="text-xl font-extrabold text-slate-900 mb-6">Issue Certification</h3>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-8 relative animate-scale-up">
             
-            <form @submit.prevent="issueCertificate()" class="space-y-4">
-                <div>
-                    <label for="enrollmentSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Enrolled Student & Course</label>
-                    <select id="enrollmentSelect" x-model="selectedEnrollmentIndex" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
-                        <option value="">-- Select Enrollment --</option>
-                        <template x-for="(enroll, index) in enrollments" :key="index">
-                            <option :value="index" x-text="`${enroll.user_first_name} ${enroll.user_last_name} (${enroll.user_email}) - ${enroll.course_title}`"></option>
-                        </template>
-                    </select>
+            <!-- Phase 1: Issue Certificate -->
+            <div x-show="modalPhase === 1">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-6">Issue Certification</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label for="enrollmentSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Enrolled Student & Course</label>
+                        <select id="enrollmentSelect" x-model="selectedEnrollmentIndex" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
+                            <option value="">-- Select Enrollment --</option>
+                            <template x-for="(enroll, index) in enrollments" :key="index">
+                                <option :value="index" x-text="`${enroll.user_first_name} ${enroll.user_last_name} (${enroll.user_email}) - ${enroll.course_title}`"></option>
+                            </template>
+                        </select>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
+                        <button type="button" @click="modalOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
+                        <button type="button" @click="issueCertificate()" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition">Generate QR Code</button>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">PDF File (Optional)</label>
-                    <div class="mt-1 flex items-center space-x-3">
-                        <div class="flex-grow">
-                            <input id="certPdf" type="text" x-model="pdfUrlInput" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition" @input="pdfFile = null; pdfFileName = ''">
-                        </div>
-                        <div class="flex-shrink-0">
-                            <input type="file" id="certPdfFile" accept="application/pdf" class="hidden" @change="(e) => {
-                                const file = e.target.files[0];
-                                if (!file) return;
-                                pdfFile = file;
-                                pdfFileName = file.name;
-                                pdfUrlInput = file.name;
-                            }">
-                            <button type="button" @click="document.getElementById('certPdfFile').click()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center space-x-2">
-                                <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
-                                <span>Choose File</span>
-                            </button>
-                        </div>
+            </div>
+
+            <!-- Phase 2: QR Code Generated & Optional PDF Upload -->
+            <div x-show="modalPhase === 2 && issuedCert">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-1 text-center">Certificate Generated</h3>
+                <p class="text-xs text-slate-500 text-center mb-6">Certificate is active and approved.</p>
+
+                <!-- QR Code Display -->
+                <div class="flex flex-col items-center mb-6">
+                    <template x-if="issuedCert">
+                        <img :src="issuedCert ? (issuedCert.certification_url.startsWith('http') ? issuedCert.certification_url : 'http://127.0.0.1:8000/' + issuedCert.certification_url) : ''" 
+                             class="w-32 h-32 border border-slate-200 rounded-xl p-2 shadow-sm bg-white" alt="QR Code">
+                    </template>
+                    <button type="button" @click="downloadQRCode(issuedCert)" class="mt-3 inline-flex items-center text-xs font-bold text-indigo-600 hover:underline">
+                        <i class="fa-solid fa-download mr-1"></i> Download QR Code
+                    </button>
+                </div>
+
+                <!-- PDF Warning Message -->
+                <div class="bg-amber-50 border border-amber-200/50 rounded-xl p-4 mb-6 flex items-start space-x-3 text-amber-805">
+                    <i class="fa-solid fa-circle-exclamation text-amber-500 mt-0.5"></i>
+                    <div class="text-xs leading-relaxed">
+                        <span class="font-bold">PDF certificate has not been uploaded yet.</span>
+                        <p class="mt-1 text-amber-700/90">You can upload the PDF file now using the input below, or close this and upload it later.</p>
                     </div>
                 </div>
 
-                <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
-                    <button type="button" @click="modalOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
-                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition">Generate Certificate</button>
+                <!-- PDF File Upload Form -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">Upload PDF Certificate (Optional)</label>
+                        <div class="mt-1 flex items-center space-x-3">
+                            <div class="flex-grow">
+                                <input id="certPdf" type="text" x-model="pdfUrlInput" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition" @input="pdfFile = null; pdfFileName = ''">
+                            </div>
+                            <div class="flex-shrink-0">
+                                <input type="file" id="certPdfFile" accept="application/pdf" class="hidden" @change="(e) => {
+                                    const file = e.target.files[0];
+                                    if (!file) return;
+                                    pdfFile = file;
+                                    pdfFileName = file.name;
+                                    pdfUrlInput = file.name;
+                                }">
+                                <button type="button" @click="document.getElementById('certPdfFile').click()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center space-x-2">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
+                                    <span x-text="pdfFileName ? 'Selected' : 'Choose File'">Choose File</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 flex justify-between items-center">
+                        <button type="button" @click="modalOpen = false; fetchCertificates();" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Close & Finish</button>
+                        <button type="button" @click="uploadPdfToCertificate()" :disabled="!pdfFile && !pdfUrlInput" 
+                                class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm transition">
+                            Upload PDF
+                        </button>
+                    </div>
                 </div>
-            </form>
+            </div>
+
+            <!-- Phase 3: Upload/Modify PDF for existing certificate -->
+            <div x-show="modalPhase === 3 && selectedCert">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2" x-text="selectedCert && selectedCert.pdf_url ? 'Modify Certificate PDF' : 'Upload Certificate PDF'">Upload Certificate PDF</h3>
+                <p class="text-xs text-slate-500 mb-6" x-text="selectedCert ? (selectedCert.pdf_url ? 'Replace the existing PDF document for this student certificate.' : 'Attach PDF document for student certificate.') : ''"></p>
+
+                <!-- PDF File Upload Form -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider font-bold">PDF File (URL or select file)</label>
+                        <div class="mt-1 flex items-center space-x-3">
+                            <div class="flex-grow">
+                                <input id="certPdf3" type="text" x-model="pdfUrlInput" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition" @input="pdfFile = null; pdfFileName = ''">
+                            </div>
+                            <div class="flex-shrink-0">
+                                <input type="file" id="certPdfFile3" accept="application/pdf" class="hidden" @change="(e) => {
+                                    const file = e.target.files[0];
+                                    if (!file) return;
+                                    pdfFile = file;
+                                    pdfFileName = file.name;
+                                    pdfUrlInput = file.name;
+                                }">
+                                <button type="button" @click="document.getElementById('certPdfFile3').click()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 text-sm font-semibold rounded-xl transition flex items-center space-x-2">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-500"></i>
+                                    <span x-text="pdfFileName ? 'Selected' : 'Choose File'">Choose File</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
+                        <button type="button" @click="modalOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
+                        <button type="button" @click="uploadPdfToCertificate()" :disabled="!pdfFile && !pdfUrlInput" 
+                                class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm transition"
+                                x-text="selectedCert && selectedCert.pdf_url ? 'Update PDF' : 'Upload PDF'">
+                            Upload PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
         </div>
     </div>
 
     <!-- Dependency Scripts Loader -->
-    <script type="module">
-        import { certificateService } from "../services/certificateService.js";
-        import { enrollmentService } from "../services/enrollmentService.js";
-        import { helpers } from "../utils/helpers.js";
-        import { notifications } from "../utils/notifications.js";
-        
-        window.adminCertificatesController = function() {
-            return {
-                certificates: [],
-                enrollments: [],
-                selectedEnrollmentIndex: '',
-                loading: true,
-                modalOpen: false,
-                pdfUrlInput: '',
-                currentPage: 1,
-                totalPages: 1,
-                limit: 10,
-                helpers: helpers,
-                pdfFile: null,
-                pdfFileName: '',
-                
-                async init() {
-                    await this.fetchCertificates();
-                },
-                
-                async fetchCertificates() {
-                    this.loading = true;
-                    try {
-                        const offset = (this.currentPage - 1) * this.limit;
-                        const data = await certificateService.getCertificates({
-                            limit: this.limit,
-                            offset: offset
-                        });
-                        this.certificates = data || [];
-                        this.totalPages = this.certificates.length === this.limit ? this.currentPage + 1 : this.currentPage;
-                    } catch (error) {
-                        notifications.error("Failed to load certificate registries.");
-                    } finally {
-                        this.loading = false;
-                    }
-                },
-                
-                async openIssueModal() {
-                    this.selectedEnrollmentIndex = '';
-                    this.pdfUrlInput = '';
-                    this.pdfFile = null;
-                    this.pdfFileName = '';
-                    this.enrollments = [];
-                    window.Alpine.store('app').setLoading(true);
-                    try {
-                        const data = await enrollmentService.getEnrollments({ limit: 1000 });
-                        this.enrollments = data || [];
-                        this.modalOpen = true;
-                    } catch (error) {
-                        notifications.error("Failed to load enrollments for selection.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                async issueCertificate() {
-                    if (this.selectedEnrollmentIndex === '') {
-                        notifications.error("Please select an enrollment.");
-                        return;
-                    }
-                    const selected = this.enrollments[this.selectedEnrollmentIndex];
-                    try {
-                        window.Alpine.store('app').setLoading(true);
-                        
-                        if (this.pdfFile) {
-                            try {
-                                const url = await helpers.uploadFile(this.pdfFile);
-                                this.pdfUrlInput = url;
-                            } catch (err) {
-                                notifications.error("PDF upload failed.");
-                                return;
-                            }
-                        }
-                        await certificateService.issueCertificate(
-                            selected.user_id, 
-                            selected.course_id,
-                            this.pdfUrlInput || null
-                        );
-                        notifications.success("Certificate issued successfully.");
-                        this.modalOpen = false;
-                        await this.fetchCertificates();
-                    } catch (error) {
-                        notifications.error(error.message || "Failed to issue certificate.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                async toggleStatus(cert) {
-                    const newStatus = cert.status === 'valid' ? 'revoked' : 'valid';
-                    try {
-                        window.Alpine.store('app').setLoading(true);
-                        await certificateService.updateCertificate(
-                            cert.user_id,
-                            cert.course_id,
-                            newStatus
-                        );
-                        notifications.success(`Certificate status toggled to ${newStatus}.`);
-                        await this.fetchCertificates();
-                    } catch (error) {
-                        notifications.error(error.message || "Failed to update certificate status.");
-                    } finally {
-                        window.Alpine.store('app').setLoading(false);
-                    }
-                },
-                
-                async changePage() {
-                    await this.fetchCertificates();
-                }
-            };
-        };
-    </script>
-        <!-- Dependency Scripts Loader -->
-    <script type=module>
-        import { CONFIG } from "../config.js";
-        import { storage } from "../utils/storage.js";
-        import { helpers } from "../utils/helpers.js";
-        import { validators } from "../utils/validators.js";
-        import { notifications } from "../utils/notifications.js";
-
-        import { tokenManager } from "../scripts/tokenManager.js";
-        import { routeGuard } from "../scripts/routeGuard.js";
-        import { apiClient } from "../services/apiClient.js";
-        import { authService } from "../services/authService.js";
-
-        import { appStore } from "../stores/appStore.js";
-        import { authStore } from "../stores/authStore.js";
-        import { authBootstrap } from "../scripts/auth.js";
-
-        // Register Alpine stores on initialization
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('app', appStore);
-            Alpine.store('auth', authStore);
-
-            // Bootstrap Auth (checks sessions and guards active route)
-            authBootstrap();
-        });
-    </script>
+    <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/adminCertificatesController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

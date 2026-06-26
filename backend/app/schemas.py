@@ -156,6 +156,7 @@ class CertificateResponse(CertificateBase):
     user_email: Optional[str] = None
     course_title: Optional[str] = None
     course_slug: Optional[str] = None
+    course_thumbnail_url: Optional[str] = None
 
 
 class VerifyResponse(BaseModel):
@@ -241,3 +242,35 @@ class NewsResponseUser(BaseModel):
         "from_attributes": True
     }
 
+
+# Service schemas
+class ServiceBase(BaseModel):
+    title: str
+    description: str
+    cover_image: str = ''
+    display_order: int = 0
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class ServiceCreate(ServiceBase):
+    pass
+
+
+class ServiceUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    cover_image: Optional[str] = None
+    display_order: Optional[int] = None
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class ServiceResponse(ServiceBase):
+    id: int
+    created_at: datetime
+    updated_at: datetime

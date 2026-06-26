@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../scripts/tailwindConfig.js"></script>
 </head>
-<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="profileController()">
+<body class="flex flex-col md:flex-row bg-slate-50 min-h-screen text-slate-900" x-data="profileController()">
 
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>

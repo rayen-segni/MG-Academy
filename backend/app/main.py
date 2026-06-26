@@ -19,7 +19,7 @@ app.add_middleware(
 )
 
 # Upload subfolders
-UPLOAD_SUBFOLDERS = ["courses", "news", "certificates", "qrcodes"]
+UPLOAD_SUBFOLDERS = ["courses", "news", "certificates", "qrcodes", "services"]
 for subfolder in UPLOAD_SUBFOLDERS:
     path = os.path.join("uploads", subfolder)
     os.makedirs(path, exist_ok=True)
@@ -40,7 +40,7 @@ def root():
     return {"message": "Welcome to the API v1!"}
 
 
-ALLOWED_FOLDERS = {"courses", "news", "certificates"}
+ALLOWED_FOLDERS = {"courses", "news", "certificates", "services"}
 
 @app.post("/v1/upload")
 def upload_file(

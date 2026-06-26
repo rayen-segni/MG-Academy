@@ -92,11 +92,11 @@
                                 </a>
                             </template>
                             <template x-if="$store.auth.isAuthenticated && $store.auth.user?.role !== 'admin'">
-                                <button @click="enroll()" 
-                                        :disabled="enrolling || isEnrolled"
+                                <button @click="isEnrolled ? goToEnrollments() : enroll()" 
+                                        :disabled="enrolling"
                                         class="px-8 py-3.5 rounded-xl font-bold transition disabled:cursor-not-allowed"
-                                        :class="isEnrolled ? 'bg-slate-100 text-slate-400 border border-slate-200 shadow-none' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200'"
-                                        x-text="enrolling ? 'Enrolling...' : (isEnrolled ? 'Already Enrolled' : 'Enroll in Course')">
+                                        :class="isEnrolled ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-200' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200'"
+                                        x-text="enrolling ? 'Enrolling...' : (isEnrolled ? 'Go to My Enrollments' : 'Enroll in Course')">
                                 </button>
                             </template>
                             <template x-if="$store.auth.isAuthenticated && $store.auth.user?.role === 'admin'">

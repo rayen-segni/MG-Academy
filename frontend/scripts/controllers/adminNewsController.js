@@ -9,6 +9,7 @@ window.adminNewsController = function() {
         loading: true,
         formOpen: false,
         editMode: false,
+        searchQuery: '',
         currentPage: 1,
         totalPages: 1,
         limit: 10,
@@ -38,7 +39,8 @@ window.adminNewsController = function() {
                 const offset = (this.currentPage - 1) * this.limit;
                 const data = await newsService.getNewsAdmin({
                     limit: this.limit,
-                    offset: offset
+                    offset: offset,
+                    search: this.searchQuery || undefined
                 });
                 this.articles = data || [];
                 this.totalPages = this.articles.length === this.limit ? this.currentPage + 1 : this.currentPage;

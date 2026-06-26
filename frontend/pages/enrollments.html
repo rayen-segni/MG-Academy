@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../scripts/tailwindConfig.js"></script>
 </head>
-<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="enrollmentsController()">
+<body class="flex flex-col md:flex-row bg-slate-50 min-h-screen text-slate-900" x-data="enrollmentsController()">
 
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
@@ -52,7 +52,7 @@
                             <div class="flex items-center space-x-3">
                                 <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-700">Active</span>
                                 <template x-if="getCertificateForCourse(item.course_id)">
-                                    <a :href="helpers.getBasePath() + '/pages/verify.html?code=' + getCertificateForCourse(item.course_id).certificate_code" class="px-4 py-2 border border-slate-200 text-slate-600 font-bold rounded-xl text-xs hover:bg-slate-50 transition">
+                                    <a :href="helpers.getBasePath() + '/pages/certificates.html'" class="px-4 py-2 border border-slate-200 text-slate-600 font-bold rounded-xl text-xs hover:bg-slate-50 transition">
                                         <i class="fa-solid fa-award mr-1"></i>View Cert
                                     </a>
                                 </template>

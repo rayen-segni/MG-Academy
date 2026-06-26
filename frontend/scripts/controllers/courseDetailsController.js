@@ -55,7 +55,7 @@ window.courseDetailsController = function() {
 
                 // Check if already enrolled
                 const authStore = window.Alpine?.store('auth');
-                if (authStore && authStore.isAuthenticated && authStore.user && authStore.user.role !== 'admin') {
+                if (authStore && authStore.isAuthenticated) {
                     const enrollments = await enrollmentService.getMyEnrollments().catch(() => []);
                     this.isEnrolled = enrollments.some(e => e.course_id === this.course.id);
                 }
@@ -81,6 +81,10 @@ window.courseDetailsController = function() {
             } finally {
                 this.enrolling = false;
             }
+        },
+
+        goToEnrollments() {
+            window.location.href = CONFIG.PATHS.ENROLLMENTS;
         },
 
         confirmUnenroll() {

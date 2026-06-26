@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../scripts/tailwindConfig.js"></script>
 </head>
-<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="usersController()">
+<body class="flex flex-col md:flex-row bg-slate-50 min-h-screen text-slate-900" x-data="usersController()">
 
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
@@ -47,10 +47,10 @@
             </div>
 
             <!-- Main Table Block -->
-            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-600">
-                        <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm p-4 md:p-0">
+                <div>
+                    <table class="w-full text-left text-sm text-slate-600 dark:text-slate-400 block md:table">
+                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 hidden md:table-header-group">
                             <tr>
                                 <th class="px-6 py-4">ID</th>
                                 <th class="px-6 py-4">User Details</th>
@@ -60,7 +60,7 @@
                                 <th class="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 block md:table-row-group">
                             <template x-if="loading">
                                 <tr>
                                     <td colspan="6" class="px-6 py-12 text-center text-slate-400">
@@ -78,28 +78,51 @@
                             </template>
 
                             <template x-for="user in users" :key="user.id">
-                                <tr class="hover:bg-slate-50 transition">
-                                    <td class="px-6 py-4 font-semibold text-slate-900" x-text="user.id"></td>
-                                    <td class="px-6 py-4">
-                                        <div class="flex flex-col">
-                                            <span class="font-bold text-slate-800" x-text="user.first_name + ' ' + user.last_name"></span>
-                                            <span class="text-xs text-slate-400" x-text="user.email"></span>
+                                <tr class="block md:table-row bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-0 mb-4 md:mb-0 shadow-sm md:shadow-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                    <!-- ID -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">ID</span>
+                                        <span class="font-semibold text-slate-900 dark:text-slate-200" x-text="user.id"></span>
+                                    </td>
+
+                                    <!-- User Details -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">User Details</span>
+                                        <div class="flex flex-col text-right md:text-left">
+                                            <span class="font-bold text-slate-805 dark:text-slate-200" x-text="user.first_name + ' ' + user.last_name"></span>
+                                            <span class="text-xs text-slate-400 dark:text-slate-500" x-text="user.email"></span>
                                         </div>
                                     </td>
-                                    <td class="px-6 py-4 text-xs font-medium" x-text="user.phone"></td>
-                                    <td class="px-6 py-4">
+
+                                    <!-- Phone -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Phone</span>
+                                        <span class="text-xs font-medium text-slate-600 dark:text-slate-400" x-text="user.phone || 'N/A'"></span>
+                                    </td>
+
+                                    <!-- Role -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Role</span>
                                         <span class="px-2.5 py-1 text-xs font-bold rounded-full border"
                                               :class="user.role === 'admin' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-slate-50 text-slate-700 border-slate-200'"
                                               x-text="user.role === 'admin' ? 'Admin' : 'Student'"></span>
                                     </td>
-                                    <td class="px-6 py-4">
-                                        <span class="px-2 py-0.5 text-xs font-bold rounded-full"
+
+                                    <!-- Status -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Status</span>
+                                        <span class="px-2 py-0.5 text-xs font-bold rounded-full border"
                                               :class="user.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'"
                                               x-text="user.is_active ? 'Active' : 'Suspended'"></span>
                                     </td>
-                                    <td class="px-6 py-4 text-right space-x-2">
-                                        <button @click="openEditModal(user)" class="text-indigo-600 hover:text-indigo-800 text-xs font-bold transition">Edit</button>
-                                        <button @click="confirmDelete(user.id)" class="text-rose-500 hover:text-rose-700 text-xs font-bold transition">Delete</button>
+
+                                    <!-- Actions -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center last:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</span>
+                                        <div class="space-x-2">
+                                            <button @click="openEditModal(user)" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-xs font-bold transition">Edit</button>
+                                            <button @click="confirmDelete(user.id)" class="text-rose-500 dark:text-rose-450 hover:text-rose-700 dark:hover:text-rose-350 text-xs font-bold transition">Delete</button>
+                                        </div>
                                     </td>
                                 </tr>
                             </template>

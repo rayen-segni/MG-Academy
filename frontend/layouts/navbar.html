@@ -1,42 +1,42 @@
-<nav class="bg-white/80 backdrop-blur-md border-b border-slate-200" x-data>
+<nav class="bg-white/80 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300" x-data="{ mobileMenuOpen: false }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
             <!-- Left: Logo -->
             <a :href="helpers.getBasePath() + '/index.html'" class="flex-shrink-0 flex items-center space-x-2">
                 <img :src="helpers.getBasePath() + '/assets/logo.png'" alt="MG Academy Logo" class="h-11 w-auto">
-                <span class="font-bold text-xl tracking-tight text-slate-800">MG-Academy</span>
+                <span class="font-bold text-xl tracking-tight text-slate-800 dark:text-white">MG-Academy</span>
             </a>
             
-            <!-- Center: Public Navigation Links -->
+            <!-- Center: Public Navigation Links (Desktop) -->
             <div class="hidden md:flex flex-grow justify-center items-center space-x-6">
                 <!-- Home -->
-                <a :href="helpers.getBasePath() + '/index.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Home</a>
+                <a :href="helpers.getBasePath() + '/index.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Home</a>
                 
                 <!-- Courses Dropdown -->
                 <div class="relative" 
                      x-data="{ 
-                         open: false, 
-                         items: [], 
-                         loading: false,
-                         async fetchCourses() {
-                             if (this.items.length > 0) return;
-                             this.loading = true;
-                             try {
-                                 const service = await helpers.getCourseService();
-                                 const data = await service.getCourses({ limit: 4 });
-                                 this.items = data || [];
-                             } catch(err) {
-                                 console.error('Dropdown courses fetch failed', err);
-                             } finally {
-                                 this.loading = false;
-                             }
-                         }
-                     }" 
+                          open: false, 
+                          items: [], 
+                          loading: false,
+                          async fetchCourses() {
+                              if (this.items.length > 0) return;
+                              this.loading = true;
+                              try {
+                                  const service = await helpers.getCourseService();
+                                  const data = await service.getCourses({ limit: 4 });
+                                  this.items = data || [];
+                              } catch(err) {
+                                  console.error('Dropdown courses fetch failed', err);
+                              } finally {
+                                  this.loading = false;
+                              }
+                          }
+                      }" 
                      @mouseenter="open = true; fetchCourses();" 
                      @mouseleave="open = false">
                     
                     <a :href="helpers.getBasePath() + '/pages/catalog.html'" 
-                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center space-x-1">
                         <span>Courses</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
@@ -50,7 +50,7 @@
                          x-transition:leave-start="opacity-100 translate-y-0"
                          x-transition:leave-end="opacity-0 translate-y-1"
                          style="display: none;"
-                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 z-50">
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 z-50">
                          
                          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Featured Courses</div>
                          
@@ -64,15 +64,15 @@
                              <div class="space-y-1">
                                  <template x-for="course in items" :key="course.id">
                                      <a :href="helpers.getBasePath() + '/pages/course-details.html?slug=' + course.slug" 
-                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
-                                          <div class="text-sm font-bold text-slate-800 truncate" x-text="course.title"></div>
-                                          <div class="text-xs text-slate-500 truncate" x-text="course.description"></div>
+                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition text-left">
+                                           <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate" x-text="course.title"></div>
+                                           <div class="text-xs text-slate-500 dark:text-slate-400 truncate" x-text="course.description"></div>
                                      </a>
                                  </template>
-                                 <hr class="border-slate-100 my-2">
+                                 <hr class="border-slate-100 dark:border-slate-700 my-2">
                                  <a :href="helpers.getBasePath() + '/pages/catalog.html'" 
-                                    class="block text-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition py-1">
-                                     View All Courses <i class="fa-solid fa-arrow-right ml-1"></i>
+                                    class="block text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition py-1">
+                                      View All Courses <i class="fa-solid fa-arrow-right ml-1"></i>
                                  </a>
                              </div>
                          </template>
@@ -86,28 +86,28 @@
                 <!-- Services Dropdown -->
                 <div class="relative" 
                      x-data="{ 
-                         open: false, 
-                         items: [], 
-                         loading: false,
-                         async fetchServices() {
-                             if (this.items.length > 0) return;
-                             this.loading = true;
-                             try {
-                                 const service = await helpers.getServiceService();
-                                 const data = await service.getServices();
-                                 this.items = data || [];
-                             } catch(err) {
-                                 console.error('Dropdown services fetch failed', err);
-                             } finally {
-                                 this.loading = false;
-                             }
-                         }
-                     }" 
+                          open: false, 
+                          items: [], 
+                          loading: false,
+                          async fetchServices() {
+                              if (this.items.length > 0) return;
+                              this.loading = true;
+                              try {
+                                  const service = await helpers.getServiceService();
+                                  const data = await service.getServices();
+                                  this.items = data || [];
+                              } catch(err) {
+                                  console.error('Dropdown services fetch failed', err);
+                              } finally {
+                                  this.loading = false;
+                              }
+                          }
+                      }" 
                      @mouseenter="open = true; fetchServices();" 
                      @mouseleave="open = false">
                     
                     <a :href="helpers.getBasePath() + '/pages/services.html'" 
-                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center space-x-1">
                         <span>Services</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
@@ -121,7 +121,7 @@
                          x-transition:leave-start="opacity-100 translate-y-0"
                          x-transition:leave-end="opacity-0 translate-y-1"
                          style="display: none;"
-                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 z-50">
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 z-50">
                          
                          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Featured Services</div>
                          
@@ -135,15 +135,15 @@
                              <div class="space-y-1">
                                  <template x-for="service in items" :key="service.id">
                                      <a :href="helpers.getBasePath() + '/pages/services.html'" 
-                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
-                                         <div class="text-sm font-bold text-slate-800 truncate" x-text="service.title"></div>
-                                         <div class="text-xs text-slate-500 truncate" x-text="service.description"></div>
+                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition text-left">
+                                         <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate" x-text="service.title"></div>
+                                         <div class="text-xs text-slate-500 dark:text-slate-400 truncate" x-text="service.description"></div>
                                      </a>
                                  </template>
-                                 <hr class="border-slate-100 my-2">
+                                 <hr class="border-slate-100 dark:border-slate-700 my-2">
                                  <a :href="helpers.getBasePath() + '/pages/services.html'" 
-                                    class="block text-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition py-1">
-                                     View All Services <i class="fa-solid fa-arrow-right ml-1"></i>
+                                    class="block text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition py-1">
+                                      View All Services <i class="fa-solid fa-arrow-right ml-1"></i>
                                  </a>
                              </div>
                          </template>
@@ -157,28 +157,28 @@
                 <!-- News Dropdown -->
                 <div class="relative" 
                      x-data="{ 
-                         open: false, 
-                         items: [], 
-                         loading: false,
-                         async fetchNews() {
-                             if (this.items.length > 0) return;
-                             this.loading = true;
-                             try {
-                                 const service = await helpers.getNewsService();
-                                 const data = await service.getNews({ limit: 4 });
-                                 this.items = data || [];
-                             } catch(err) {
-                                 console.error('Dropdown news fetch failed', err);
-                             } finally {
-                                 this.loading = false;
-                             }
-                         }
-                     }" 
+                          open: false, 
+                          items: [], 
+                          loading: false,
+                          async fetchNews() {
+                              if (this.items.length > 0) return;
+                              this.loading = true;
+                              try {
+                                  const service = await helpers.getNewsService();
+                                  const data = await service.getNews({ limit: 4 });
+                                  this.items = data || [];
+                              } catch(err) {
+                                  console.error('Dropdown news fetch failed', err);
+                              } finally {
+                                  this.loading = false;
+                              }
+                          }
+                      }" 
                      @mouseenter="open = true; fetchNews();" 
                      @mouseleave="open = false">
                     
                     <a :href="helpers.getBasePath() + '/pages/news.html'" 
-                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+                       class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center space-x-1">
                         <span>News</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
@@ -192,7 +192,7 @@
                          x-transition:leave-start="opacity-100 translate-y-0"
                          x-transition:leave-end="opacity-0 translate-y-1"
                          style="display: none;"
-                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 z-50">
+                         class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 z-50">
                          
                          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Latest Announcements</div>
                          
@@ -206,15 +206,15 @@
                              <div class="space-y-1">
                                  <template x-for="item in items" :key="item.id">
                                      <a :href="helpers.getBasePath() + '/pages/news-details.html?slug=' + item.slug" 
-                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 transition text-left">
-                                         <div class="text-sm font-bold text-slate-800 truncate" x-text="item.title"></div>
-                                         <div class="text-xs text-slate-500" x-text="item.published_at ? new Date(item.published_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : 'Recently'"></div>
+                                        class="block px-2 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition text-left">
+                                         <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate" x-text="item.title"></div>
+                                         <div class="text-xs text-slate-500 dark:text-slate-400" x-text="item.published_at ? new Date(item.published_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : 'Recently'"></div>
                                      </a>
                                  </template>
-                                 <hr class="border-slate-100 my-2">
+                                 <hr class="border-slate-100 dark:border-slate-700 my-2">
                                  <a :href="helpers.getBasePath() + '/pages/news.html'" 
-                                    class="block text-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition py-1">
-                                     View All News <i class="fa-solid fa-arrow-right ml-1"></i>
+                                    class="block text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition py-1">
+                                      View All News <i class="fa-solid fa-arrow-right ml-1"></i>
                                  </a>
                              </div>
                          </template>
@@ -226,22 +226,22 @@
                 </div>
 
                 <!-- Contact -->
-                <a :href="helpers.getBasePath() + '/pages/contact.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+                <a :href="helpers.getBasePath() + '/pages/contact.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Contact</a>
                 
                 <!-- Who Us -->
-                <a :href="helpers.getBasePath() + '/pages/about.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition">Who Us</a>
+                <a :href="helpers.getBasePath() + '/pages/about.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Who Us</a>
             </div>
             
-            <!-- Right area: Theme toggle + Authentication controls -->
+            <!-- Right area: Theme toggle + Authentication controls + Mobile Hamburger -->
             <div class="flex items-center space-x-3">
-                <!-- Theme Switcher -->
-                <div class="relative" x-data="{ themeOpen: false }" @click.away="themeOpen = false">
+                <!-- Theme Switcher (Desktop) -->
+                <div class="hidden md:block relative" x-data="{ themeOpen: false }" @click.away="themeOpen = false">
                     <button @click="themeOpen = !themeOpen" 
                             class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition focus:outline-none"
                             aria-label="Toggle theme">
-                        <i x-show="$store.theme.preference === 'light'" class="fa-solid fa-sun text-amber-500"></i>
-                        <i x-show="$store.theme.preference === 'dark'" class="fa-solid fa-moon text-indigo-400"></i>
-                        <i x-show="$store.theme.preference === 'system'" class="fa-solid fa-circle-half-stroke text-slate-500"></i>
+                        <i x-show="$store.theme.preference === 'light'" class="fa-solid fa-sun text-amber-500 text-base"></i>
+                        <i x-show="$store.theme.preference === 'dark'" class="fa-solid fa-moon text-indigo-400 text-base"></i>
+                        <i x-show="$store.theme.preference === 'system'" class="fa-solid fa-circle-half-stroke text-slate-500 text-base"></i>
                     </button>
                     
                     <div x-show="themeOpen" 
@@ -252,7 +252,7 @@
                          x-transition:leave-start="opacity-100 scale-100"
                          x-transition:leave-end="opacity-0 scale-95"
                          style="display: none;"
-                         class="absolute right-0 mt-2 w-40 rounded-xl bg-white/90 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50">
+                         class="absolute right-0 mt-2 w-40 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50">
                         
                         <div class="px-3 py-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Appearance</div>
                         
@@ -274,22 +274,49 @@
                     </div>
                 </div>
 
-                <!-- Guest controls -->
+                <!-- Guest controls (Desktop) -->
                 <template x-if="!$store.auth.isAuthenticated">
-                    <div class="flex items-center space-x-3">
-                        <a :href="helpers.getBasePath() + '/pages/login.html'" class="px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 transition">Sign In</a>
+                    <div class="hidden md:flex items-center space-x-3">
+                        <a :href="helpers.getBasePath() + '/pages/login.html'" class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-955 dark:hover:text-white transition">Sign In</a>
                         <a :href="helpers.getBasePath() + '/pages/register.html'" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">Sign Up</a>
                     </div>
                 </template>
+
+                <!-- Guest controls (Mobile Dropdown Icon) -->
+                <template x-if="!$store.auth.isAuthenticated">
+                    <div class="md:hidden relative" x-data="{ guestOpen: false }" @click.away="guestOpen = false">
+                        <button @click="guestOpen = !guestOpen" class="flex items-center justify-center p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition focus:outline-none">
+                            <i class="fa-solid fa-circle-user text-2xl"></i>
+                        </button>
+                        
+                        <div x-show="guestOpen" 
+                             x-transition:enter="transition ease-out duration-100"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             x-transition:leave="transition ease-in duration-75"
+                             x-transition:leave-start="opacity-100 scale-100"
+                             x-transition:leave-end="opacity-0 scale-95"
+                             style="display: none;"
+                             class="absolute right-0 mt-2 w-40 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50 focus:outline-none">
+                            
+                            <a :href="helpers.getBasePath() + '/pages/login.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition gap-2">
+                                <i class="fa-solid fa-right-from-bracket w-5 text-slate-450"></i>Sign In
+                            </a>
+                            <a :href="helpers.getBasePath() + '/pages/register.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition gap-2">
+                                <i class="fa-solid fa-user-plus w-5 text-slate-450"></i>Sign Up
+                            </a>
+                        </div>
+                    </div>
+                </template>
                 
-                <!-- Authenticated Dropdown -->
+                <!-- Authenticated Dropdown (Desktop & Mobile) -->
                 <template x-if="$store.auth.isAuthenticated">
                     <div class="relative" x-data="{ open: false }" @click.away="open = false">
-                        <button @click="open = !open" class="flex items-center space-x-2 focus:outline-none p-1.5 rounded-lg hover:bg-slate-100 transition">
-                            <div class="w-8 h-8 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                        <button @click="open = !open" class="flex items-center space-x-2 focus:outline-none p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <div class="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-sm">
                                 <span x-text="$store.auth.user ? $store.auth.user.first_name[0].toUpperCase() : 'U'"></span>
                             </div>
-                            <span class="hidden md:inline text-sm font-medium text-slate-700" x-text="$store.auth.user ? ($store.auth.user.first_name + ' ' + $store.auth.user.last_name) : 'User'"></span>
+                            <span class="hidden md:inline text-sm font-medium text-slate-700 dark:text-slate-300" x-text="$store.auth.user ? ($store.auth.user.first_name + ' ' + $store.auth.user.last_name) : 'User'"></span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                         </button>
                         
@@ -301,33 +328,123 @@
                              x-transition:leave-start="opacity-100 scale-100"
                              x-transition:leave-end="opacity-0 scale-95"
                              style="display: none;"
-                             class="absolute right-0 mt-2 w-48 rounded-xl bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl py-1 z-50 focus:outline-none">
+                             class="absolute right-0 mt-2 w-48 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50 focus:outline-none">
                             
-                            <div class="px-4 py-2 border-b border-slate-100">
+                            <div class="px-4 py-2 border-b border-slate-100 dark:border-slate-700">
                                 <p class="text-xs text-slate-400 font-normal">Signed in as</p>
-                                <p class="text-sm font-semibold text-slate-800 truncate" x-text="$store.auth.user ? $store.auth.user.email : ''"></p>
+                                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate" x-text="$store.auth.user ? $store.auth.user.email : ''"></p>
                             </div>
 
-
-                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
                                 <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i>My Dashboard
                             </a>
-                            <a :href="helpers.getBasePath() + '/pages/profile.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + '/pages/profile.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
                                 <i class="fa-solid fa-user w-5 text-slate-400 mr-2"></i>My Profile
                             </a>
-                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/enrollments.html' : '/pages/enrollments.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition">
+                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/enrollments.html' : '/pages/enrollments.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
                                 <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2"></i>Enrollments
                             </a>
                             
-                            <hr class="border-slate-100">
+                            <hr class="border-slate-100 dark:border-slate-700">
                             
-                            <button @click="$store.auth.logout()" class="w-full flex items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition text-left focus:outline-none">
+                            <button @click="$store.auth.logout()" class="w-full flex items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition text-left focus:outline-none">
                                 <i class="fa-solid fa-right-from-bracket w-5 mr-2"></i>Sign Out
                             </button>
                         </div>
                     </div>
                 </template>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" 
+                        class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition focus:outline-none" 
+                        aria-label="Toggle menu">
+                    <i x-show="!mobileMenuOpen" class="fa-solid fa-bars text-xl"></i>
+                    <i x-show="mobileMenuOpen" class="fa-solid fa-xmark text-xl" style="display: none;"></i>
+                </button>
             </div>
         </div>
+    </div>
+
+    <!-- Mobile Menu Drawer (Toggled) -->
+    <div x-show="mobileMenuOpen" 
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-4"
+         style="display: none;"
+         class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-4 shadow-xl">
+         
+         <div class="flex flex-col space-y-1">
+             <a :href="helpers.getBasePath() + '/index.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Home</a>
+             <a :href="helpers.getBasePath() + '/pages/catalog.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Courses</a>
+             <a :href="helpers.getBasePath() + '/pages/services.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Services</a>
+             <a :href="helpers.getBasePath() + '/pages/news.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">News</a>
+             <a :href="helpers.getBasePath() + '/pages/contact.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Contact</a>
+             <a :href="helpers.getBasePath() + '/pages/about.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Who Us</a>
+         </div>
+
+         <!-- Mobile Auth Section -->
+         <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+             <!-- Guest View -->
+             <template x-if="!$store.auth.isAuthenticated">
+                 <div class="grid grid-cols-2 gap-3 px-2">
+                     <a :href="helpers.getBasePath() + '/pages/login.html'" class="flex items-center justify-center px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Sign In</a>
+                     <a :href="helpers.getBasePath() + '/pages/register.html'" class="flex items-center justify-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition">Sign Up</a>
+                 </div>
+             </template>
+
+             <!-- Authenticated View -->
+             <template x-if="$store.auth.isAuthenticated">
+                 <div class="space-y-4">
+                     <div class="px-3 py-2 flex items-center space-x-3 bg-slate-50 dark:bg-slate-800/40 rounded-2xl">
+                         <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-base flex-shrink-0">
+                             <span x-text="$store.auth.user ? $store.auth.user.first_name[0].toUpperCase() : 'U'"></span>
+                         </div>
+                         <div class="flex-grow min-w-0">
+                             <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate" x-text="$store.auth.user ? ($store.auth.user.first_name + ' ' + $store.auth.user.last_name) : 'User'"></div>
+                             <div class="text-xs text-slate-400 truncate" x-text="$store.auth.user ? $store.auth.user.email : ''"></div>
+                         </div>
+                     </div>
+                     <div class="flex flex-col space-y-1">
+                         <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                             <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2.5"></i>My Dashboard
+                         </a>
+                         <a :href="helpers.getBasePath() + '/pages/profile.html'" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                             <i class="fa-solid fa-user w-5 text-slate-400 mr-2.5"></i>My Profile
+                         </a>
+                         <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/enrollments.html' : '/pages/enrollments.html')" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                             <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2.5"></i>Enrollments
+                         </a>
+                         <button @click="$store.auth.logout()" class="w-full flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition text-left focus:outline-none">
+                             <i class="fa-solid fa-right-from-bracket w-5 mr-2.5"></i>Sign Out
+                         </button>
+                     </div>
+                 </div>
+             </template>
+         </div>
+
+         <!-- Mobile Theme Switcher Section -->
+         <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between px-3">
+             <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Theme Preference</span>
+             <div class="flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                 <button @click="$store.theme.setTheme('light')" 
+                         class="p-2 rounded-lg transition"
+                         :class="$store.theme.preference === 'light' ? 'bg-white dark:bg-slate-700 text-amber-500 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-350'">
+                     <i class="fa-solid fa-sun text-sm"></i>
+                 </button>
+                 <button @click="$store.theme.setTheme('dark')" 
+                         class="p-2 rounded-lg transition"
+                         :class="$store.theme.preference === 'dark' ? 'bg-white dark:bg-slate-700 text-indigo-400 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-350'">
+                     <i class="fa-solid fa-moon text-sm"></i>
+                 </button>
+                 <button @click="$store.theme.setTheme('system')" 
+                         class="p-2 rounded-lg transition"
+                         :class="$store.theme.preference === 'system' ? 'bg-white dark:bg-slate-700 text-slate-500 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-350'">
+                     <i class="fa-solid fa-circle-half-stroke text-sm"></i>
+                 </button>
+             </div>
+         </div>
     </div>
 </nav>

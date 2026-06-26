@@ -1,6 +1,6 @@
 import os
 from fastapi import APIRouter, Depends, HTTPException, status, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from psycopg import Connection
 from psycopg.rows import dict_row
@@ -81,7 +81,7 @@ def create_certificate_admin(
                 SELECT 
                     c.user_id, c.course_id, c.certificate_code, c.issued_at, c.status, c.pdf_url, c.certification_url,
                     u.first_name AS user_first_name, u.last_name AS user_last_name, u.email AS user_email,
-                    co.title AS course_title, co.slug AS course_slug
+                    co.title AS course_title, co.slug AS course_slug, co.thumbnail_url AS course_thumbnail_url
                 FROM certificates c
                 JOIN users u ON c.user_id = u.id
                 JOIN courses co ON c.course_id = co.id
@@ -114,7 +114,7 @@ def list_certificates_admin(
             SELECT 
                 c.user_id, c.course_id, c.certificate_code, c.issued_at, c.status, c.pdf_url, c.certification_url,
                 u.first_name AS user_first_name, u.last_name AS user_last_name, u.email AS user_email,
-                co.title AS course_title, co.slug AS course_slug
+                co.title AS course_title, co.slug AS course_slug, co.thumbnail_url AS course_thumbnail_url
             FROM certificates c
             JOIN users u ON c.user_id = u.id
             JOIN courses co ON c.course_id = co.id
@@ -187,7 +187,7 @@ def update_certificate_admin(
                 SELECT 
                     c.user_id, c.course_id, c.certificate_code, c.issued_at, c.status, c.pdf_url, c.certification_url,
                     u.first_name AS user_first_name, u.last_name AS user_last_name, u.email AS user_email,
-                    co.title AS course_title, co.slug AS course_slug
+                    co.title AS course_title, co.slug AS course_slug, co.thumbnail_url AS course_thumbnail_url
                 FROM certificates c
                 JOIN users u ON c.user_id = u.id
                 JOIN courses co ON c.course_id = co.id
@@ -308,7 +308,7 @@ def list_certificates_user(
             SELECT 
                 c.user_id, c.course_id, c.certificate_code, c.issued_at, c.status, c.pdf_url, c.certification_url,
                 u.first_name AS user_first_name, u.last_name AS user_last_name, u.email AS user_email,
-                co.title AS course_title, co.slug AS course_slug
+                co.title AS course_title, co.slug AS course_slug, co.thumbnail_url AS course_thumbnail_url
             FROM certificates c
             JOIN users u ON c.user_id = u.id
             JOIN courses co ON c.course_id = co.id
@@ -318,6 +318,51 @@ def list_certificates_user(
             (current_user.user_id,),
         )
         return cur.fetchall()
+
+
+@router.get("/certificates/download/{code}", response_class=FileResponse)
+def download_certificate_pdf(code: str, db: Connection = Depends(database.get_db)):
+    with db.cursor(row_factory=dict_row) as cur:
+        cur.execute(
+            """
+            SELECT c.pdf_url, u.first_name, u.last_name, co.title
+            FROM certificates c
+            JOIN users u ON c.user_id = u.id
+            JOIN courses co ON c.course_id = co.id
+            WHERE c.certificate_code = %s AND c.status = 'valid';
+            """,
+            (code,),
+        )
+        cert = cur.fetchone()
+        if not cert or not cert["pdf_url"]:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Certificate PDF not found")
+        
+        pdf_url = cert["pdf_url"]
+        parts = pdf_url.split("/uploads/")
+        if len(parts) > 1:
+            file_path = os.path.join("uploads", parts[-1])
+        else:
+            file_path = pdf_url
+
+        if not os.path.exists(file_path):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="File not found on disk")
+
+        # Format filename: fullname-coursetitle
+        full_name = f"{cert['first_name']} {cert['last_name']}".strip()
+        course_title = cert["title"]
+        
+        import re
+        filename_suggested = f"{full_name}-{course_title}".lower()
+        filename_suggested = re.sub(r'[\s\W\_]+', '-', filename_suggested)
+        filename_suggested = re.sub(r'-+', '-', filename_suggested).strip('-')
+        filename_suggested = filename_suggested or "certificate"
+        filename_suggested = f"{filename_suggested}.pdf"
+
+        return FileResponse(
+            path=file_path,
+            filename=filename_suggested,
+            media_type="application/pdf"
+        )
 
 
 

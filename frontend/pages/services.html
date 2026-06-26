@@ -29,7 +29,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../scripts/tailwindConfig.js"></script>
 </head>
-<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900" x-data="servicesController()">
 
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
@@ -41,57 +41,61 @@
             <p class="text-slate-500 mt-2 text-lg">Empowering individual developers and enterprise teams with expert training.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Service 1 -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
-                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-laptop-code"></i>
+        <!-- Skeleton Loading Grid -->
+        <div x-show="loading" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <template x-for="i in 4">
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm p-6 space-y-4">
+                    <div class="h-48 w-full skeleton rounded-2xl"></div>
+                    <div class="h-6 w-3/4 skeleton rounded"></div>
+                    <div class="h-4 w-full skeleton rounded"></div>
+                    <div class="h-4 w-5/6 skeleton rounded"></div>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800">Interactive Coding Bootcamps</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                    Join our cohort-based, instructor-led bootcamps focusing on backend software engineering. Learn PostgreSQL schema architecture, FastAPI routing patterns, query optimization, and modern deployment strategies.
-                </p>
-            </div>
+            </template>
+        </div>
 
-            <!-- Service 2 -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
-                <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-users-gear"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-800">Enterprise Team Upskilling</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                    Customized training programs tailored to your company's development stack. We train your developers on building highly performant ASGI services, migrations handling with Alembic, and scalable security patterns.
-                </p>
-            </div>
+        <!-- Empty State Container -->
+        <div x-show="!loading && services.length === 0" 
+             id="empty-state-container"
+             x-init="$store.app.loadLayout('#empty-state-container', '/components/emptyState.html')"></div>
 
-            <!-- Service 3 -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
-                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-graduation-cap"></i>
+        <!-- Services Grid -->
+        <div x-show="!loading && services.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-8" style="display: none;">
+            <template x-for="item in services" :key="item.id">
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover-card flex flex-col h-full shadow-sm">
+                    <!-- Cover Image -->
+                    <div class="relative overflow-hidden h-52 bg-slate-100 flex-shrink-0">
+                        <img :src="item.cover_image || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'" 
+                             alt="Service Cover" 
+                             class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                             @error="$el.src = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow space-y-4">
+                        <h3 class="text-2xl font-bold text-slate-900" x-text="item.title"></h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-grow whitespace-pre-line" x-text="item.description"></p>
+                        
+                        <!-- Premium Action Details -->
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold tracking-wider text-indigo-600 uppercase">Premium Service</span>
+                            <a :href="helpers.getBasePath() + '/pages/contact.html?service=' + encodeURIComponent(item.title)" 
+                               class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition inline-flex items-center gap-1.5 group">
+                                Inquire Now 
+                                <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800">1-on-1 Mentorship Sessions</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                    Book dedicated consultation hours with senior backend engineers. Get hands-on code reviews, architecture diagram validation, and career path guidance centered on modern cloud-native systems.
-                </p>
-            </div>
-
-            <!-- Service 4 -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover-card space-y-4">
-                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-award"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-800">Accredited Certifications</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                    Earn verified cryptographic certificates with secure validation codes and QR validation. Validate your knowledge base in backend technologies with shareable credentials for LinkedIn.
-                </p>
-            </div>
+            </template>
         </div>
     </main>
 
     <footer id="footer-container" class="mt-auto w-full" x-init="$store.app.loadLayout('#footer-container', '/layouts/footer.html')"></footer>
 
-        <!-- Dependency Scripts Loader -->
+    <!-- Dependency Scripts Loader -->
     <script type="module" src="../scripts/bootstrap.js"></script>
+    <script type="module" src="../scripts/controllers/servicesController.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>

@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../scripts/tailwindConfig.js"></script>
 </head>
-<body class="flex bg-slate-50 min-h-screen text-slate-900" x-data="adminEnrollmentsController()">
+<body class="flex flex-col md:flex-row bg-slate-50 min-h-screen text-slate-900" x-data="adminEnrollmentsController()">
 
     <div id="loader-container" x-init="$store.app.loadLayout('#loader-container', '/components/loader.html')"></div>
     <div id="toast-container" x-init="$store.app.loadLayout('#toast-container', '/components/toast.html')"></div>
@@ -52,10 +52,10 @@
             </div>
 
             <!-- Main Data Table -->
-            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-600">
-                        <thead class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm p-4 md:p-0">
+                <div>
+                    <table class="w-full text-left text-sm text-slate-600 dark:text-slate-400 block md:table">
+                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 hidden md:table-header-group">
                             <tr>
                                 <th class="px-6 py-4">Student</th>
                                 <th class="px-6 py-4">Course</th>
@@ -63,7 +63,7 @@
                                 <th class="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 block md:table-row-group">
                             <template x-if="loading">
                                 <tr>
                                     <td colspan="4" class="px-6 py-12 text-center text-slate-400">
@@ -81,11 +81,28 @@
                             </template>
 
                             <template x-for="item in filteredEnrollments" :key="item.user_id + '-' + item.course_id">
-                                <tr class="hover:bg-slate-50 transition">
-                                    <td class="px-6 py-4 font-semibold text-slate-900" x-text="item.user_first_name + ' ' + item.user_last_name"></td>
-                                    <td class="px-6 py-4 font-bold text-slate-800" x-text="item.course_title"></td>
-                                    <td class="px-6 py-4 text-xs font-medium text-slate-400" x-text="helpers.formatDate(item.enrolled_at)"></td>
-                                    <td class="px-6 py-4 text-right">
+                                <tr class="block md:table-row bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-0 mb-4 md:mb-0 shadow-sm md:shadow-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                    <!-- Student -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Student</span>
+                                        <span class="font-semibold text-slate-900 dark:text-slate-200" x-text="item.user_first_name + ' ' + item.user_last_name"></span>
+                                    </td>
+
+                                    <!-- Course -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Course</span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-350" x-text="item.course_title"></span>
+                                    </td>
+
+                                    <!-- Enrolled At -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Enrolled At</span>
+                                        <span class="text-xs font-medium text-slate-400 dark:text-slate-550" x-text="helpers.formatDate(item.enrolled_at)"></span>
+                                    </td>
+
+                                    <!-- Actions -->
+                                    <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center last:border-b-0">
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</span>
                                         <button @click="confirmUnenroll(item.user_id, item.course_id)" class="text-rose-500 hover:text-rose-700 text-xs font-bold transition">Unenroll</button>
                                     </td>
                                 </tr>

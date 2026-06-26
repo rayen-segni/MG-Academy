@@ -70,6 +70,7 @@ export function initDragDropSupport(config) {
             // Only handle single touch dragging
             if (e.touches.length > 1) return;
             
+            this.stopAutoscroll();
             this.touchDraggedIndex = index;
             this.isTouchDragging = false;
             this.touchDragOverIndex = null;
@@ -91,7 +92,7 @@ export function initDragDropSupport(config) {
             };
             e.currentTarget.addEventListener('contextmenu', this._contextMenuHandler);
             
-            // Set 1.5s press hold threshold
+            // Set 1s press hold threshold
             this.touchTimer = setTimeout(() => {
                 this.isTouchDragging = true;
                 this.draggedIndex = index;
@@ -159,42 +160,22 @@ export function initDragDropSupport(config) {
                     }
                 };
                 window.addEventListener('touchmove', this._touchMoveHandler, { passive: false });
-            }, 1500);
+            }, 1000);
             
             // Store starting touch positions
             e.currentTarget.dataset.startX = startX;
             e.currentTarget.dataset.startY = startY;
         },
 
-        touchMove(e) {
-            const tr = e.currentTarget;
-            
-            if (!this.isTouchDragging) {
-                // If they haven't held for 1.5s but moved finger, cancel drag timer
-                const startX = parseFloat(tr.dataset.startX || 0);
-                const startY = parseFloat(tr.dataset.startY || 0);
-                const currentX = e.touches[0].clientX;
-                const currentY = e.touches[0].clientY;
-                
-                if (Math.abs(currentX - startX) > 10 || Math.abs(currentY - startY) > 10) {
-                    if (this.touchTimer) {
-                        clearTimeout(this.touchTimer);
-                        this.touchTimer = null;
-                    }
-                }
-                return;
+        stopAutoscroll() {
+            if (this.scrollInterval) {
+                clearInterval(this.scrollInterval);
+                this.scrollInterval = null;
             }
-            
-            // Perform dragging logic
-            const touch = e.touches[0];
-            
-            // Update floating clone position to track finger
-            if (this.floatingEl) {
-                this.floatingEl.style.left = `${touch.clientX - this.touchOffsetX}px`;
-                this.floatingEl.style.top = `${touch.clientY - this.touchOffsetY}px`;
-            }
-            
-            const element = document.elementFromPoint(touch.clientX, touch.clientY);
+        },
+
+        updateTouchDragOverAtPoint(clientX, clientY) {
+            const element = document.elementFromPoint(clientX, clientY);
             const targetTr = element ? element.closest('tr[draggable="true"]') : null;
             
             if (targetTr) {
@@ -214,7 +195,68 @@ export function initDragDropSupport(config) {
             }
         },
 
+        touchMove(e) {
+            const tr = e.currentTarget;
+            
+            if (!this.isTouchDragging) {
+                // If they haven't held for 1s but moved finger, cancel drag timer
+                const startX = parseFloat(tr.dataset.startX || 0);
+                const startY = parseFloat(tr.dataset.startY || 0);
+                const currentX = e.touches[0].clientX;
+                const currentY = e.touches[0].clientY;
+                
+                if (Math.abs(currentX - startX) > 10 || Math.abs(currentY - startY) > 10) {
+                    if (this.touchTimer) {
+                        clearTimeout(this.touchTimer);
+                        this.touchTimer = null;
+                    }
+                }
+                return;
+            }
+            
+            // Perform dragging logic
+            const touch = e.touches[0];
+            this.lastTouchX = touch.clientX;
+            this.lastTouchY = touch.clientY;
+            
+            // Update floating clone position to track finger
+            if (this.floatingEl) {
+                this.floatingEl.style.left = `${touch.clientX - this.touchOffsetX}px`;
+                this.floatingEl.style.top = `${touch.clientY - this.touchOffsetY}px`;
+            }
+            
+            // Autoscroll check at viewport boundaries
+            const threshold = 100;
+            const scrollSpeed = 10;
+            
+            const checkScroll = () => {
+                const touchY = this.lastTouchY;
+                let scrollAmt = 0;
+                if (touchY < threshold) {
+                    scrollAmt = -scrollSpeed;
+                } else if (touchY > window.innerHeight - threshold) {
+                    scrollAmt = scrollSpeed;
+                }
+                
+                if (scrollAmt !== 0) {
+                    window.scrollBy(0, scrollAmt);
+                    this.updateTouchDragOverAtPoint(this.lastTouchX, this.lastTouchY);
+                }
+            };
+            
+            if (touch.clientY < threshold || touch.clientY > window.innerHeight - threshold) {
+                if (!this.scrollInterval) {
+                    this.scrollInterval = setInterval(checkScroll, 30);
+                }
+            } else {
+                this.stopAutoscroll();
+            }
+            
+            this.updateTouchDragOverAtPoint(touch.clientX, touch.clientY);
+        },
+
         async touchEnd(e) {
+            this.stopAutoscroll();
             if (this.touchTimer) {
                 clearTimeout(this.touchTimer);
                 this.touchTimer = null;

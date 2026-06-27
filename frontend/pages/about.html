@@ -35,16 +35,16 @@
 
     <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in space-y-12">
         <div class="text-center">
-            <h1 class="text-4xl font-extrabold text-slate-900">About MG-Academy</h1>
-            <p class="text-slate-500 mt-2 text-lg">Pioneering standard backend developer education since 2026.</p>
+            <h1 class="text-4xl font-extrabold text-slate-900" x-text="$store.i18n.t('about.title')">About MG-Academy</h1>
+            <p class="text-slate-500 mt-2 text-lg" x-text="$store.i18n.t('about.subtitle')">Pioneering standard backend developer education since 2026.</p>
         </div>
 
         <section class="bg-white rounded-3xl border border-slate-200 p-8 md:p-12 shadow-sm space-y-6">
-            <h2 class="text-2xl font-bold text-slate-800">Our Mission</h2>
-            <p class="text-slate-600 leading-relaxed text-sm">
+            <h2 class="text-2xl font-bold text-slate-800" x-text="$store.i18n.t('about.our_mission')">Our Mission</h2>
+            <p class="text-slate-600 leading-relaxed text-sm" x-text="$store.i18n.t('about.mission_desc')">
                 At MG-Academy, we believe that top-tier engineering education should be accessible, self-paced, and securely accredited. We bridge the gap between educational foundations and real-world deployment challenges, teaching technologies that run active backend architectures worldwide.
             </p>
-            <p class="text-slate-600 leading-relaxed text-sm">
+            <p class="text-slate-600 leading-relaxed text-sm" x-text="$store.i18n.t('about.practical_desc')">
                 Each of our courses is engineered from the ground up, utilizing modern Python, FastAPI databases connectivity pooling, and robust client session handling logic, equipping learners with production-grade training.
             </p>
         </section>

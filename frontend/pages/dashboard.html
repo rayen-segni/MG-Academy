@@ -30,8 +30,8 @@
             <div class="bg-indigo-600 rounded-3xl p-8 text-white relative overflow-hidden shadow-lg shadow-indigo-150">
                 <div class="absolute w-60 h-60 rounded-full bg-indigo-500 blur-3xl -top-10 -right-10 opacity-60"></div>
                 <div class="relative z-10">
-                    <h1 class="text-3xl font-extrabold">Welcome back, <span x-text="$store.auth.user ? $store.auth.user.first_name : 'Student'"></span>!</h1>
-                    <p class="text-indigo-200 text-sm mt-2 max-w-md">Continue your courses, manage certifications, and develop new software modules.</p>
+                    <h1 class="text-3xl font-extrabold"><span x-text="$store.i18n.t('dashboard.welcome')">Welcome back</span>, <span x-text="$store.auth.user ? $store.auth.user.first_name : 'Student'"></span>!</h1>
+                    <p class="text-indigo-200 text-sm mt-2 max-w-md" x-text="$store.i18n.t('dashboard.welcome_desc')">Continue your courses, manage certifications, and develop new software modules.</p>
                 </div>
             </div>
 
@@ -40,14 +40,14 @@
                 <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
                     <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
                     <div>
-                        <p class="text-xs text-slate-400 font-medium">Registered Courses</p>
+                        <p class="text-xs text-slate-400 font-medium" x-text="$store.i18n.t('dashboard.active_courses')">Registered Courses</p>
                         <p class="text-xl font-bold text-slate-800" x-text="enrollmentCount"></p>
                     </div>
                 </div>
                 <div class="bg-white border border-slate-200 p-6 rounded-2xl flex items-center space-x-4 shadow-sm">
                     <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
                     <div>
-                        <p class="text-xs text-slate-400 font-medium">Earned Certificates</p>
+                        <p class="text-xs text-slate-400 font-medium" x-text="$store.i18n.t('dashboard.certificates_earned')">Earned Certificates</p>
                         <p class="text-xl font-bold text-slate-800" x-text="certsCount"></p>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                         <i :class="activeStatus === 'Active' ? 'fa-solid fa-user-check' : 'fa-solid fa-user-slash'"></i>
                     </div>
                     <div>
-                        <p class="text-xs text-slate-400 font-medium">Active Status</p>
+                        <p class="text-xs text-slate-400 font-medium" x-text="$store.i18n.t('enrollments.status')">Active Status</p>
                         <p class="text-xl font-bold text-slate-800" x-text="activeStatus"></p>
                     </div>
                 </div>
@@ -65,7 +65,7 @@
 
             <!-- Active Enrollments Section -->
             <div class="space-y-4">
-                <h2 class="text-xl font-bold text-slate-800">Your Active Courses</h2>
+                <h2 class="text-xl font-bold text-slate-800" x-text="$store.i18n.t('dashboard.my_active_enrollments')">Your Active Courses</h2>
                 
                 <div x-show="loading" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div class="h-32 bg-white skeleton rounded-2xl border border-slate-200"></div>
@@ -81,7 +81,7 @@
                         <a :href="CONFIG.PATHS.ENROLLMENTS" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover-card flex items-center justify-between block transition hover:border-indigo-200">
                             <div class="space-y-1">
                                 <h3 class="text-lg font-bold text-slate-800" x-text="item.title"></h3>
-                                <p class="text-xs text-slate-400 font-semibold" x-text="'Enrolled'"></p>
+                                <p class="text-xs text-slate-400 font-semibold" x-text="$store.i18n.t('enrollments.active')"></p>
                             </div>
                             <i class="fa-solid fa-circle-chevron-right text-2xl text-indigo-500"></i>
                         </a>

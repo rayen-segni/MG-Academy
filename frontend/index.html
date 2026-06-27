@@ -93,17 +93,18 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
                     <!-- Left: Content Column -->
-                    <div class="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+                    <div class="lg:col-span-7 flex flex-col items-start text-start space-y-6">
                         <span
-                            class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-600/30 text-indigo-300 border border-brand-600/50">
+                            class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-600/30 text-indigo-300 border border-brand-600/50"
+                            x-text="$store.i18n.t('home.hero_badge')">
                             Unlock Unlimited Knowledge
                         </span>
 
-                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight" x-html="$store.i18n.t('home.hero_title_rich')">
                             Empower Your Career with <span class="text-indigo-400">MG-Academy</span>
                         </h1>
 
-                        <p class="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
+                        <p class="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed" x-text="$store.i18n.t('home.hero_desc')">
                             High-quality courses designed by industrial experts. Learn at your own pace, get recognized
                             certificates, and stay updated with technology.
                         </p>
@@ -111,11 +112,11 @@
                         <div class="flex flex-wrap gap-4 pt-2">
                             <a href="pages/catalog.html"
                                 class="px-8 py-4 rounded-xl font-medium text-white shadow-lg bg-indigo-600 hover:bg-indigo-700 transition duration-150 transform hover:-translate-y-0.5 flex items-center">
-                                <i class="fa-solid fa-graduation-cap mr-2"></i>Explore Catalog
+                                <i class="fa-solid fa-graduation-cap mr-2"></i><span x-text="$store.i18n.t('home.explore_courses')">Explore Catalog</span>
                             </a>
                             <a href="pages/verify.html"
                                 class="px-8 py-4 rounded-xl font-medium text-indigo-400 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition duration-150 transform hover:-translate-y-0.5 flex items-center">
-                                <i class="fa-solid fa-certificate mr-2"></i>Verify Certificate
+                                <i class="fa-solid fa-certificate mr-2"></i><span x-text="$store.i18n.t('home.verify_cert')">Verify Certificate</span>
                             </a>
                         </div>
 
@@ -173,7 +174,7 @@
                             <!-- Badge 1: API Online -->
                             <div class="absolute -top-4 -right-4 bg-emerald-500/20 border border-emerald-500/50 backdrop-blur-md text-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold shadow-lg flex items-center space-x-1.5 animate-pulse-soft">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span>API Live (200 OK)</span>
+                                <span x-text="$store.i18n.t('home.api_live')"></span>
                             </div>
                             
                             <!-- Badge 2: Certified Student Badge -->
@@ -182,8 +183,8 @@
                                     <i class="fa-solid fa-award"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-xs font-bold text-white">Cryptographic Certificate</p>
-                                    <p class="text-[10px] text-slate-400">Secure QR Verification Enabled</p>
+                                    <p class="text-xs font-bold text-white" x-text="$store.i18n.t('home.crypto_cert')"></p>
+                                    <p class="text-[10px] text-slate-400" x-text="$store.i18n.t('home.secure_qr')"></p>
                                 </div>
                             </div>
                         </div>
@@ -203,21 +204,17 @@
                     </div>
                     <!-- Right: Content -->
                     <div class="lg:col-span-7 space-y-6">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
-                            Who We Are
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150" x-text="$store.i18n.t('home.who_we_are')">
                         </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                            Pioneering Next-Gen <span class="gradient-text">Software Engineering</span> Education
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" x-html="$store.i18n.t('home.who_title')">
                         </h2>
-                        <p class="text-slate-600 text-base leading-relaxed">
-                            At MG-Academy, we bridge the gap between academic theory and industry reality. Founded by senior system architects, we specialize in high-impact backend training, cloud-native design patterns, database performance profiling, and secure ASGI system integrations.
+                        <p class="text-slate-600 text-base leading-relaxed" x-text="$store.i18n.t('home.who_p1')">
                         </p>
-                        <p class="text-slate-600 text-base leading-relaxed">
-                            Whether you're an aspiring developer wanting to master professional API systems or an enterprise team upgrading your technical stack, our structured bootcamps deliver validated, hands-on mastery.
+                        <p class="text-slate-600 text-base leading-relaxed" x-text="$store.i18n.t('home.who_p2')">
                         </p>
                         <div class="pt-2">
                             <a href="pages/about.html" class="inline-flex items-center px-6 py-3.5 rounded-xl font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
-                                Discover Our Journey <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                                <span x-text="$store.i18n.t('home.discover_journey')"></span> <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>
@@ -229,14 +226,11 @@
         <section class="py-20 bg-slate-50 border-b border-slate-100">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-150">
-                        Our Services
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-150" x-text="$store.i18n.t('home.our_services')">
                     </span>
-                    <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                        Tailored Professional Solutions
+                    <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl" x-text="$store.i18n.t('home.services_title')">
                     </h2>
-                    <p class="text-slate-500 text-lg">
-                        Empowering builders with expert mentorship, interactive bootcamps, and accredited career certificates.
+                    <p class="text-slate-500 text-lg" x-text="$store.i18n.t('home.services_subtitle')">
                     </p>
                 </div>
 
@@ -273,7 +267,7 @@
                                 </div>
                                 <div class="pt-2">
                                     <a href="pages/services.html" class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm inline-flex items-center group">
-                                        Learn More <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                                        <span x-text="$store.i18n.t('home.learn_more')"></span> <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
                                     </a>
                                 </div>
                             </div>
@@ -289,14 +283,11 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                     <!-- Left: Content & Values -->
                     <div class="lg:col-span-6 space-y-6">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-150">
-                            Our Vision
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-150" x-text="$store.i18n.t('home.our_vision')">
                         </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                            Building a World of <span class="gradient-text">Competent Builders</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" x-html="$store.i18n.t('home.vision_title')">
                         </h2>
-                        <p class="text-slate-600 text-base leading-relaxed">
-                            Our vision is simple: to make world-class developer education accessible, practical, and highly rigorous. We believe software engineering is about solving real-world constraints, not just memorizing syntax.
+                        <p class="text-slate-600 text-base leading-relaxed" x-text="$store.i18n.t('home.vision_desc')">
                         </p>
                         
                         <!-- Core Values Grid -->
@@ -306,8 +297,8 @@
                                     <i class="fa-solid fa-check"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">Industry-Aligned Mastery</h4>
-                                    <p class="text-slate-500 text-xs mt-1">Our curriculum mirrors tools and constraints used at modern tech firms.</p>
+                                    <h4 class="font-bold text-slate-800 text-sm" x-text="$store.i18n.t('home.val_industry_title')"></h4>
+                                    <p class="text-slate-500 text-xs mt-1" x-text="$store.i18n.t('home.val_industry_desc')"></p>
                                 </div>
                             </div>
                             <div class="flex items-start space-x-3">
@@ -315,8 +306,8 @@
                                     <i class="fa-solid fa-check"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">Cryptographic Verification</h4>
-                                    <p class="text-slate-500 text-xs mt-1">Every certificate represents verifiable, cryptographically signed credentials.</p>
+                                    <h4 class="font-bold text-slate-800 text-sm" x-text="$store.i18n.t('home.val_crypto_title')"></h4>
+                                    <p class="text-slate-500 text-xs mt-1" x-text="$store.i18n.t('home.val_crypto_desc')"></p>
                                 </div>
                             </div>
                             <div class="flex items-start space-x-3">
@@ -324,8 +315,8 @@
                                     <i class="fa-solid fa-check"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">Active Developer Community</h4>
-                                    <p class="text-slate-500 text-xs mt-1">Graduate into a lifelong network of backend builders and engineering peers.</p>
+                                    <h4 class="font-bold text-slate-800 text-sm" x-text="$store.i18n.t('home.val_community_title')"></h4>
+                                    <p class="text-slate-500 text-xs mt-1" x-text="$store.i18n.t('home.val_community_desc')"></p>
                                 </div>
                             </div>
                             <div class="flex items-start space-x-3">
@@ -333,8 +324,8 @@
                                     <i class="fa-solid fa-check"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">Practical Coding Labs</h4>
-                                    <p class="text-slate-500 text-xs mt-1">Hands-on profiling and stress-testing rather than static slide lectures.</p>
+                                    <h4 class="font-bold text-slate-800 text-sm" x-text="$store.i18n.t('home.val_labs_title')"></h4>
+                                    <p class="text-slate-500 text-xs mt-1" x-text="$store.i18n.t('home.val_labs_desc')"></p>
                                 </div>
                             </div>
                         </div>
@@ -364,16 +355,14 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
                     <div class="space-y-3">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
-                            Academy News
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150" x-text="$store.i18n.t('home.academy_news')">
                         </span>
-                        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
-                            Latest Platform & Class Announcements
+                        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight" x-text="$store.i18n.t('home.news_title')">
                         </h2>
                     </div>
                     <div class="mt-4 md:mt-0">
                         <a href="pages/news.html" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 font-semibold text-sm group">
-                            Read All Articles <i class="fa-solid fa-arrow-right ml-1.5 transition-transform group-hover:translate-x-1"></i>
+                            <span x-text="$store.i18n.t('home.read_all')"></span> <i class="fa-solid fa-arrow-right ml-1.5 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 </div>
@@ -412,13 +401,12 @@
                                         <h3 class="text-lg font-bold text-slate-800 hover:text-indigo-600 transition line-clamp-2">
                                             <a :href="'pages/news-details.html?slug=' + item.slug" x-text="item.title"></a>
                                         </h3>
-                                        <p class="text-slate-500 text-sm line-clamp-2 leading-relaxed">
-                                            Stay up-to-date with our latest learning updates, schedules, and developer resources.
+                                        <p class="text-slate-500 text-sm line-clamp-2 leading-relaxed" x-text="$store.i18n.t('home.news_fallback_desc')">
                                         </p>
                                     </div>
                                     <div class="pt-3">
                                         <a :href="'pages/news-details.html?slug=' + item.slug" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold inline-flex items-center group">
-                                            Read More <i class="fa-solid fa-chevron-right ml-1 text-[10px] transition-transform group-hover:translate-x-0.5"></i>
+                                            <span x-text="$store.i18n.t('home.read_more')"></span> <i class="fa-solid fa-chevron-right ml-1 text-[10px] transition-transform group-hover:translate-x-0.5"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -442,13 +430,13 @@
                         <!-- Left: Info -->
                         <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
                             <div class="space-y-4 text-left">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700" x-text="$store.i18n.t('home.get_in_touch')">
                                     Get In Touch
                                 </span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight" x-text="$store.i18n.t('home.contact_title')">
                                     Have Questions? Let's Build Together.
                                 </h2>
-                                <p class="text-slate-400 text-base leading-relaxed">
+                                <p class="text-slate-400 text-base leading-relaxed" x-text="$store.i18n.t('home.contact_desc')">
                                     Need help picking a course? Want custom training details for your dev team? Our coordinators are here to support your goals.
                                 </p>
                             </div>
@@ -478,29 +466,29 @@
 
                         <!-- Right: Form Snapshot -->
                         <div class="lg:col-span-7 bg-slate-800/50 border border-slate-700/50 backdrop-blur-md rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white text-left">Send a Fast Message</h3>
+                            <h3 class="text-xl font-bold text-white text-left" x-text="$store.i18n.t('home.contact_form_title')">Send a Fast Message</h3>
                             
                             <form @submit.prevent="submitContact" class="space-y-4 text-left">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div class="space-y-2">
-                                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Name</label>
-                                        <input type="text" x-model="contactForm.name" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm">
+                                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('home.contact_label_name')">Your Name</label>
+                                        <input type="text" x-model="contactForm.name" :placeholder="$store.i18n.t('home.contact_placeholder_name')" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm">
                                     </div>
                                     <div class="space-y-2">
-                                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Email Address</label>
-                                        <input type="email" x-model="contactForm.email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm">
+                                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('home.contact_label_email')">Email Address</label>
+                                        <input type="email" x-model="contactForm.email" :placeholder="$store.i18n.t('home.contact_placeholder_email')" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm">
                                     </div>
                                 </div>
                                 <div class="space-y-2">
-                                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Message</label>
-                                    <textarea x-model="contactForm.message" rows="3" placeholder="Tell us how we can help you..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm resize-none"></textarea>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('home.contact_label_msg')">Your Message</label>
+                                    <textarea x-model="contactForm.message" rows="3" :placeholder="$store.i18n.t('home.contact_placeholder_msg')" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition text-sm resize-none"></textarea>
                                 </div>
                                 <button type="submit" :disabled="sendingContact" class="w-full py-4 rounded-xl font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition flex items-center justify-center space-x-2 shadow-lg disabled:opacity-50">
                                     <template x-if="sendingContact">
                                         <i class="fa-solid fa-spinner animate-spin"></i>
                                     </template>
                                     <template x-if="!sendingContact">
-                                        <span>Send Message</span>
+                                        <span x-text="$store.i18n.t('home.contact_send')">Send Message</span>
                                     </template>
                                     <i class="fa-solid fa-paper-plane text-xs"></i>
                                 </button>
@@ -516,13 +504,13 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Row 1: Header Content -->
                 <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-150" x-text="$store.i18n.t('home.enterprise_trust')">
                         Enterprise Trust
                     </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" x-text="$store.i18n.t('home.trust_title')">
                         Who Confidences Us
                     </h2>
-                    <p class="text-slate-600 text-base leading-relaxed">
+                    <p class="text-slate-600 text-base leading-relaxed" x-text="$store.i18n.t('home.trust_desc')">
                         Graduates and professional teams from leading engineering organizations worldwide leverage our training center. We collaborate with companies to build resilient backend workflows and scalable microservices.
                     </p>
                     
@@ -530,14 +518,14 @@
                     <div class="flex justify-center space-x-12 pt-2">
                         <div>
                             <p class="text-3xl font-extrabold text-indigo-600">50+</p>
-                            <p class="text-slate-500 text-xs mt-1">Global Tech Partners</p>
+                            <p class="text-slate-500 text-xs mt-1" x-text="$store.i18n.t('home.trust_stat_partners')">Global Tech Partners</p>
                         </div>
                         <div>
                             <p class="text-3xl font-extrabold text-indigo-600">1.2k+</p>
-                            <p class="text-slate-500 text-xs mt-1">Enterprise Graduates</p>
+                            <p class="text-slate-500 text-xs mt-1" x-text="$store.i18n.t('home.trust_stat_graduates')">Enterprise Graduates</p>
                         </div>
                     </div>
-                </div>
+                </div></div>
 
                 <!-- Row 2: Full Width Horizontal Marquee -->
                 <div class="relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-8 flex items-center mt-8">

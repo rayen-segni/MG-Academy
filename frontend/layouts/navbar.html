@@ -10,7 +10,7 @@
             <!-- Center: Public Navigation Links (Desktop) -->
             <div class="hidden md:flex flex-grow justify-center items-center space-x-6">
                 <!-- Home -->
-                <a :href="helpers.getBasePath() + '/index.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Home</a>
+                <a :href="helpers.getBasePath() + '/index.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition" x-text="$store.i18n.t('nav.home')">Home</a>
                 
                 <!-- Courses Dropdown -->
                 <div class="relative" 
@@ -37,7 +37,7 @@
                     
                     <a :href="helpers.getBasePath() + '/pages/catalog.html'" 
                        class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center space-x-1">
-                        <span>Courses</span>
+                        <span x-text="$store.i18n.t('nav.courses')">Courses</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
 
@@ -108,7 +108,7 @@
                     
                     <a :href="helpers.getBasePath() + '/pages/services.html'" 
                        class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center space-x-1">
-                        <span>Services</span>
+                        <span x-text="$store.i18n.t('nav.services')">Services</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
 
@@ -179,7 +179,7 @@
                     
                     <a :href="helpers.getBasePath() + '/pages/news.html'" 
                        class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center space-x-1">
-                        <span>News</span>
+                        <span x-text="$store.i18n.t('nav.news')">News</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
 
@@ -226,14 +226,43 @@
                 </div>
 
                 <!-- Contact -->
-                <a :href="helpers.getBasePath() + '/pages/contact.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Contact</a>
+                <a :href="helpers.getBasePath() + '/pages/contact.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition" x-text="$store.i18n.t('nav.contact')">Contact</a>
                 
                 <!-- Who Us -->
-                <a :href="helpers.getBasePath() + '/pages/about.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Who Us</a>
+                <a :href="helpers.getBasePath() + '/pages/about.html'" class="nav-link px-1 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition" x-text="$store.i18n.t('nav.who_us')">Who Us</a>
             </div>
             
             <!-- Right area: Theme toggle + Authentication controls + Mobile Hamburger -->
             <div class="flex items-center space-x-3">
+                <!-- Language Switcher (Desktop) -->
+                <div class="hidden md:block relative" x-data="{ langOpen: false }" @click.away="langOpen = false">
+                    <button @click="langOpen = !langOpen" 
+                            class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition focus:outline-none flex items-center space-x-1.5"
+                            aria-label="Toggle language">
+                        <i class="fa-solid fa-globe text-base text-slate-500 dark:text-slate-400"></i>
+                        <span class="text-xs font-bold uppercase" x-text="$store.i18n.locale"></span>
+                    </button>
+                    
+                    <div x-show="langOpen" 
+                         x-transition:enter="transition ease-out duration-100"
+                         x-transition:enter-start="opacity-0 scale-95"
+                         x-transition:enter-end="opacity-100 scale-100"
+                         x-transition:leave="transition ease-in duration-75"
+                         x-transition:leave-start="opacity-100 scale-100"
+                         x-transition:leave-end="opacity-0 scale-95"
+                         style="display: none;"
+                         class="absolute right-0 mt-2 w-32 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50">
+                        
+                        <template x-for="lang in $store.i18n.languages" :key="lang.code">
+                            <button @click="$store.i18n.setLocale(lang.code); langOpen = false"
+                                    class="w-full flex items-center px-3 py-2 text-xs transition text-left"
+                                    :class="$store.i18n.locale === lang.code ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
+                                <span x-text="lang.name"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
                 <!-- Theme Switcher (Desktop) -->
                 <div class="hidden md:block relative" x-data="{ themeOpen: false }" @click.away="themeOpen = false">
                     <button @click="themeOpen = !themeOpen" 
@@ -254,22 +283,22 @@
                          style="display: none;"
                          class="absolute right-0 mt-2 w-40 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50">
                         
-                        <div class="px-3 py-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Appearance</div>
+                        <div class="px-3 py-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('nav.appearance')">Appearance</div>
                         
                         <button @click="$store.theme.setTheme('light'); themeOpen = false"
                                 class="w-full flex items-center px-3 py-2 text-sm transition text-left"
                                 :class="$store.theme.preference === 'light' ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
-                            <i class="fa-solid fa-sun w-5 mr-2.5 text-amber-500"></i>Light
+                            <i class="fa-solid fa-sun w-5 mr-2.5 text-amber-500"></i><span x-text="$store.i18n.t('nav.light')">Light</span>
                         </button>
                         <button @click="$store.theme.setTheme('dark'); themeOpen = false"
                                 class="w-full flex items-center px-3 py-2 text-sm transition text-left"
                                 :class="$store.theme.preference === 'dark' ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
-                            <i class="fa-solid fa-moon w-5 mr-2.5 text-indigo-400"></i>Dark
+                            <i class="fa-solid fa-moon w-5 mr-2.5 text-indigo-400"></i><span x-text="$store.i18n.t('nav.dark')">Dark</span>
                         </button>
                         <button @click="$store.theme.setTheme('system'); themeOpen = false"
                                 class="w-full flex items-center px-3 py-2 text-sm transition text-left"
                                 :class="$store.theme.preference === 'system' ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'">
-                            <i class="fa-solid fa-circle-half-stroke w-5 mr-2.5 text-slate-500"></i>System
+                            <i class="fa-solid fa-circle-half-stroke w-5 mr-2.5 text-slate-500"></i><span x-text="$store.i18n.t('nav.system')">System</span>
                         </button>
                     </div>
                 </div>
@@ -277,8 +306,8 @@
                 <!-- Guest controls (Desktop) -->
                 <template x-if="!$store.auth.isAuthenticated">
                     <div class="hidden md:flex items-center space-x-3">
-                        <a :href="helpers.getBasePath() + '/pages/login.html'" class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-955 dark:hover:text-white transition">Sign In</a>
-                        <a :href="helpers.getBasePath() + '/pages/register.html'" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">Sign Up</a>
+                        <a :href="helpers.getBasePath() + '/pages/login.html'" class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-955 dark:hover:text-white transition" x-text="$store.i18n.t('nav.sign_in')">Sign In</a>
+                        <a :href="helpers.getBasePath() + '/pages/register.html'" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition" x-text="$store.i18n.t('nav.sign_up')">Sign Up</a>
                     </div>
                 </template>
 
@@ -300,10 +329,10 @@
                              class="absolute right-0 mt-2 w-40 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl py-1 z-50 focus:outline-none">
                             
                             <a :href="helpers.getBasePath() + '/pages/login.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition gap-2">
-                                <i class="fa-solid fa-right-from-bracket w-5 text-slate-450"></i>Sign In
+                                <i class="fa-solid fa-right-from-bracket w-5 text-slate-450"></i><span x-text="$store.i18n.t('nav.sign_in')">Sign In</span>
                             </a>
                             <a :href="helpers.getBasePath() + '/pages/register.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition gap-2">
-                                <i class="fa-solid fa-user-plus w-5 text-slate-450"></i>Sign Up
+                                <i class="fa-solid fa-user-plus w-5 text-slate-450"></i><span x-text="$store.i18n.t('nav.sign_up')">Sign Up</span>
                             </a>
                         </div>
                     </div>
@@ -335,20 +364,20 @@
                                 <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate" x-text="$store.auth.user ? $store.auth.user.email : ''"></p>
                             </div>
 
-                            <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
-                                <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i>My Dashboard
+                             <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/dashboard.html' : '/pages/dashboard.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                                <i class="fa-solid fa-graduation-cap w-5 text-slate-400 mr-2"></i><span x-text="$store.i18n.t('nav.my_dashboard')">My Dashboard</span>
                             </a>
                             <a :href="helpers.getBasePath() + '/pages/profile.html'" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
-                                <i class="fa-solid fa-user w-5 text-slate-400 mr-2"></i>My Profile
+                                <i class="fa-solid fa-user w-5 text-slate-400 mr-2"></i><span x-text="$store.i18n.t('nav.my_profile')">My Profile</span>
                             </a>
                             <a :href="helpers.getBasePath() + ($store.auth.user && $store.auth.user.role === 'admin' ? '/admin/enrollments.html' : '/pages/enrollments.html')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
-                                <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2"></i>Enrollments
+                                <i class="fa-solid fa-book-bookmark w-5 text-slate-400 mr-2"></i><span x-text="$store.i18n.t('nav.enrollments')">Enrollments</span>
                             </a>
                             
                             <hr class="border-slate-100 dark:border-slate-700">
                             
                             <button @click="$store.auth.logout()" class="w-full flex items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition text-left focus:outline-none">
-                                <i class="fa-solid fa-right-from-bracket w-5 mr-2"></i>Sign Out
+                                <i class="fa-solid fa-right-from-bracket w-5 mr-2"></i><span x-text="$store.i18n.t('nav.sign_out')">Sign Out</span>
                             </button>
                         </div>
                     </div>
@@ -377,19 +406,17 @@
          class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-4 shadow-xl">
          
          <div class="flex flex-col space-y-1">
-             <a :href="helpers.getBasePath() + '/index.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Home</a>
-             <a :href="helpers.getBasePath() + '/pages/catalog.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Courses</a>
-             <a :href="helpers.getBasePath() + '/pages/services.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Services</a>
-             <a :href="helpers.getBasePath() + '/pages/news.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">News</a>
-             <a :href="helpers.getBasePath() + '/pages/contact.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Contact</a>
-             <a :href="helpers.getBasePath() + '/pages/about.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Who Us</a>
+             <a :href="helpers.getBasePath() + '/index.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" x-text="$store.i18n.t('nav.home')">Home</a>
+             <a :href="helpers.getBasePath() + '/pages/catalog.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" x-text="$store.i18n.t('nav.courses')">Courses</a>
+             <a :href="helpers.getBasePath() + '/pages/services.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" x-text="$store.i18n.t('nav.services')">Services</a>
+             <a :href="helpers.getBasePath() + '/pages/news.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" x-text="$store.i18n.t('nav.news')">News</a>
+             <a :href="helpers.getBasePath() + '/pages/contact.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" x-text="$store.i18n.t('nav.contact')">Contact</a>
+             <a :href="helpers.getBasePath() + '/pages/about.html'" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" x-text="$store.i18n.t('nav.who_us')">Who Us</a>
          </div>
-
-
 
          <!-- Mobile Theme Switcher Section -->
          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between px-3">
-             <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Theme Preference</span>
+             <span class="text-sm font-semibold text-slate-700 dark:text-slate-300" x-text="$store.i18n.t('nav.appearance')">Theme Preference</span>
              <div class="flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                  <button @click="$store.theme.setTheme('light')" 
                          class="p-2 rounded-lg transition"
@@ -406,6 +433,20 @@
                          :class="$store.theme.preference === 'system' ? 'bg-white dark:bg-slate-700 text-slate-500 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-350'">
                      <i class="fa-solid fa-circle-half-stroke text-sm"></i>
                  </button>
+             </div>
+         </div>
+
+         <!-- Mobile Language Switcher Section -->
+         <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between px-3">
+             <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Language</span>
+             <div class="flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                 <template x-for="lang in $store.i18n.languages" :key="lang.code">
+                     <button @click="$store.i18n.setLocale(lang.code)" 
+                             class="px-2.5 py-1 rounded-lg text-xs font-semibold transition"
+                             :class="$store.i18n.locale === lang.code ? 'bg-white dark:bg-slate-700 text-indigo-650 dark:text-indigo-400 shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'"
+                             x-text="lang.name">
+                     </button>
+                 </template>
              </div>
          </div>
     </div>

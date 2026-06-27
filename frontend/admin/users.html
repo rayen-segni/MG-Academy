@@ -21,27 +21,25 @@
     <div id="admin-sidebar-container" x-init="$store.app.loadLayout('#admin-sidebar-container', '/layouts/adminSidebar.html')"></div>
 
     <div class="flex-grow flex flex-col min-h-screen">
-        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>
-
-        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-7xl w-full mx-auto space-y-6">
+        <header id="navbar-container" class="sticky top-0 z-40 w-full" x-init="$store.app.loadLayout('#navbar-container', '/layouts/navbar.html')"></header>        <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-7xl w-full mx-auto space-y-6">
             <!-- Header Operations -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 class="text-3xl font-extrabold text-slate-900">User Accounts</h1>
-                    <p class="text-slate-500 mt-1 text-sm">Review, modify user authorization roles, or terminate student registrations.</p>
+                    <h1 class="text-3xl font-extrabold text-slate-900" x-text="$store.i18n.t('admin.users_title')">User Accounts</h1>
+                    <p class="text-slate-500 mt-1 text-sm" x-text="$store.i18n.t('admin.users_subtitle')">Review, modify user authorization roles, or terminate student registrations.</p>
                 </div>
                 <div class="flex items-center gap-3 max-w-md w-full sm:justify-end">
                     <div class="relative flex-grow sm:max-w-xs">
                         <input type="text" 
                                x-model="searchQuery" 
                                @input.debounce.300ms="fetchUsers()"
-                               placeholder="Search users..." 
-                               class="w-full px-4 py-2 pl-9 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                               :placeholder="$store.i18n.t('admin.search')" 
+                               class="w-full px-4 py-2 ps-9 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                        <i class="fa-solid fa-magnifying-glass absolute start-3 top-3 text-slate-400 text-sm"></i>
                     </div>
                     <button @click="openCreateModal()" 
                             class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-plus text-xs"></i> Add User
+                        <i class="fa-solid fa-plus text-xs"></i> <span x-text="$store.i18n.t('admin.add_new')">Add User</span>
                     </button>
                 </div>
             </div>
@@ -52,12 +50,12 @@
                     <table class="w-full text-left text-sm text-slate-600 dark:text-slate-400 block md:table">
                         <thead class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 hidden md:table-header-group">
                             <tr>
-                                <th class="px-6 py-4">ID</th>
-                                <th class="px-6 py-4">User Details</th>
-                                <th class="px-6 py-4">Phone</th>
-                                <th class="px-6 py-4">Role</th>
-                                <th class="px-6 py-4">Status</th>
-                                <th class="px-6 py-4 text-right">Actions</th>
+                                <th class="px-6 py-4" x-text="$store.i18n.t('admin.table_id')">ID</th>
+                                <th class="px-6 py-4" x-text="$store.i18n.t('admin.table_name')">User Details</th>
+                                <th class="px-6 py-4" x-text="$store.i18n.t('auth.phone_number')">Phone</th>
+                                <th class="px-6 py-4" x-text="$store.i18n.t('admin.table_role')">Role</th>
+                                <th class="px-6 py-4" x-text="$store.i18n.t('enrollments.status')">Status</th>
+                                <th class="px-6 py-4 text-right" x-text="$store.i18n.t('admin.table_actions')">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800 block md:table-row-group">
@@ -81,13 +79,13 @@
                                 <tr class="block md:table-row bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-0 mb-4 md:mb-0 shadow-sm md:shadow-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
                                     <!-- ID -->
                                     <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
-                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">ID</span>
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('admin.table_id')">ID</span>
                                         <span class="font-semibold text-slate-900 dark:text-slate-200" x-text="user.id"></span>
                                     </td>
 
                                     <!-- User Details -->
                                     <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
-                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">User Details</span>
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('admin.table_name')">User Details</span>
                                         <div class="flex flex-col text-right md:text-left">
                                             <span class="font-bold text-slate-805 dark:text-slate-200" x-text="user.first_name + ' ' + user.last_name"></span>
                                             <span class="text-xs text-slate-400 dark:text-slate-500" x-text="user.email"></span>
@@ -96,13 +94,13 @@
 
                                     <!-- Phone -->
                                     <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
-                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Phone</span>
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('auth.phone_number')">Phone</span>
                                         <span class="text-xs font-medium text-slate-600 dark:text-slate-400" x-text="user.phone || 'N/A'"></span>
                                     </td>
 
                                     <!-- Role -->
                                     <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
-                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Role</span>
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('admin.table_role')">Role</span>
                                         <span class="px-2.5 py-1 text-xs font-bold rounded-full border"
                                               :class="user.role === 'admin' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-slate-50 text-slate-700 border-slate-200'"
                                               x-text="user.role === 'admin' ? 'Admin' : 'Student'"></span>
@@ -110,7 +108,7 @@
 
                                     <!-- Status -->
                                     <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center border-b border-slate-100 dark:border-slate-800 md:border-b-0">
-                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Status</span>
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('enrollments.status')">Status</span>
                                         <span class="px-2 py-0.5 text-xs font-bold rounded-full border"
                                               :class="user.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'"
                                               x-text="user.is_active ? 'Active' : 'Suspended'"></span>
@@ -118,10 +116,10 @@
 
                                     <!-- Actions -->
                                     <td class="block md:table-cell py-2 md:py-4 px-0 md:px-6 flex justify-between md:justify-start items-center last:border-b-0">
-                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Actions</span>
+                                        <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider" x-text="$store.i18n.t('admin.table_actions')">Actions</span>
                                         <div class="space-x-2">
-                                            <button @click="openEditModal(user)" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-xs font-bold transition">Edit</button>
-                                            <button @click="confirmDelete(user.id)" class="text-rose-500 dark:text-rose-450 hover:text-rose-700 dark:hover:text-rose-350 text-xs font-bold transition">Delete</button>
+                                            <button @click="openEditModal(user)" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-xs font-bold transition" x-text="$store.i18n.t('admin.edit')">Edit</button>
+                                            <button @click="confirmDelete(user.id)" class="text-rose-500 dark:text-rose-450 hover:text-rose-700 dark:hover:text-rose-350 text-xs font-bold transition" x-text="$store.i18n.t('admin.delete')">Delete</button>
                                         </div>
                                     </td>
                                 </tr>
@@ -143,48 +141,48 @@
          style="display: none;"
          class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto">
-            <h3 class="text-xl font-extrabold text-slate-900 mb-6" x-text="editMode ? 'Edit User Profile' : 'Add New User'"></h3>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-6" x-text="editMode ? $store.i18n.t('admin.edit') : $store.i18n.t('admin.add_new')"></h3>
             
             <form @submit.prevent="submitForm()" class="space-y-4">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label for="userFirstName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">First Name</label>
+                        <label for="userFirstName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.first_name')">First Name</label>
                         <input id="userFirstName" type="text" x-model="formData.first_name" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                     </div>
                     <div>
-                        <label for="userLastName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Last Name</label>
+                        <label for="userLastName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.last_name')">Last Name</label>
                         <input id="userLastName" type="text" x-model="formData.last_name" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                     </div>
                 </div>
                 <div>
-                    <label for="userEmail" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Email Address</label>
+                    <label for="userEmail" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.email_label')">Email Address</label>
                     <input id="userEmail" type="email" x-model="formData.email" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                 </div>
                 <div>
-                    <label for="userPhone" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Phone Number</label>
+                    <label for="userPhone" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.phone_number')">Phone Number</label>
                     <input id="userPhone" type="text" x-model="formData.phone" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                 </div>
                 <div x-show="!editMode">
-                    <label for="userPassword" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Password</label>
+                    <label for="userPassword" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.password_label')">Password</label>
                     <input id="userPassword" type="password" x-model="formData.password" :required="!editMode" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label for="userRoleSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Role</label>
+                        <label for="userRoleSelect" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('admin.table_role')">Role</label>
                         <select id="userRoleSelect" x-model="formData.role_id" required class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white transition">
-                            <option value="2">Student (User)</option>
-                            <option value="1">Administrator</option>
+                            <option value="2" x-text="'Student'"></option>
+                            <option value="1" x-text="'Admin'"></option>
                         </select>
                     </div>
                     <div class="flex items-center pt-6 space-x-2">
                         <input id="userActive" type="checkbox" x-model="formData.is_active" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
-                        <label for="userActive" class="text-sm font-semibold text-slate-700">Account Active</label>
+                        <label for="userActive" class="text-sm font-semibold text-slate-700" x-text="$store.i18n.t('enrollments.active')">Account Active</label>
                     </div>
                 </div>
 
                 <div class="pt-6 border-t border-slate-100 flex justify-end space-x-3">
-                    <button type="button" @click="formOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
-                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition" x-text="editMode ? 'Save Changes' : 'Create User'"></button>
+                    <button type="button" @click="formOpen = false" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition" x-text="$store.i18n.t('admin.cancel')">Cancel</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition" x-text="editMode ? $store.i18n.t('admin.save') : $store.i18n.t('admin.add_new')"></button>
                 </div>
             </form>
         </div>

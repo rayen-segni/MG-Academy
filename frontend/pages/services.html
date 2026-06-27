@@ -35,8 +35,8 @@
 
     <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full animate-fade-in space-y-12">
         <div class="text-center">
-            <h1 class="text-4xl font-extrabold text-slate-900">Our Services & Solutions</h1>
-            <p class="text-slate-500 mt-2 text-lg">Empowering individual developers and enterprise teams with expert training.</p>
+            <h1 class="text-4xl font-extrabold text-slate-900" x-text="$store.i18n.t('services.title')">Our Services & Solutions</h1>
+            <p class="text-slate-500 mt-2 text-lg" x-text="$store.i18n.t('services.subtitle')">Empowering individual developers and enterprise teams with expert training.</p>
         </div>
 
         <!-- Skeleton Loading Grid -->
@@ -76,10 +76,10 @@
                         
                         <!-- Premium Action Details -->
                         <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                            <span class="text-xs font-semibold tracking-wider text-indigo-600 uppercase">Premium Service</span>
+                            <span class="text-xs font-semibold tracking-wider text-indigo-600 uppercase" x-text="$store.i18n.t('home.featured_services')">Premium Service</span>
                             <a :href="helpers.getBasePath() + '/pages/contact.html?service=' + encodeURIComponent(item.title)" 
                                class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition inline-flex items-center gap-1.5 group">
-                                Inquire Now 
+                                <span x-text="$store.i18n.t('services.inquire')">Inquire Now</span> 
                                 <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                             </a>
                         </div>

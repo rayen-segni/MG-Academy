@@ -1,3 +1,5 @@
+const BACKEND_BASE_URL = "https://mg-academy.onrender.com";
+
 const getBasePath = () => {
     const path = window.location.pathname;
     const match = path.match(/^.*\/(frontend)\/?/);
@@ -11,8 +13,8 @@ const basePath = getBasePath();
 
 export const CONFIG = {
     APP_BASE_URL: "https://mg-trainingcenter.com",
-    MEDIA_BASE_URL: "https://mg-academy.onrender.com",
-    API_BASE_URL: "https://mg-academy.onrender.com/v1",
+    MEDIA_BASE_URL: BACKEND_BASE_URL,
+    API_BASE_URL: `${BACKEND_BASE_URL}/v1`,
     APP_NAME: "MG-Academy",
     PATHS: {
         HOME: basePath + "/index.html",

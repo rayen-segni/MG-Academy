@@ -24,8 +24,8 @@
 
         <main class="flex-grow p-6 md:p-10 animate-fade-in max-w-5xl w-full mx-auto space-y-8">
             <div>
-                <h1 class="text-3xl font-extrabold text-slate-900">My Certificates</h1>
-                <p class="text-slate-500 mt-1 text-sm">Review your earned achievements, certified paths, and download official PDF certifications.</p>
+                <h1 class="text-3xl font-extrabold text-slate-900" x-text="$store.i18n.t('certificates.title')">My Certificates</h1>
+                <p class="text-slate-500 mt-1 text-sm" x-text="$store.i18n.t('certificates.subtitle')">Review your earned achievements, certified paths, and download official PDF certifications.</p>
             </div>
 
             <!-- Certificates Grid -->
@@ -51,8 +51,8 @@
                                      class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
                                 <div class="absolute bottom-4 left-6 right-6 flex justify-between items-end">
-                                    <span class="px-2.5 py-1 bg-emerald-500 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-md">
-                                        <i class="fa-solid fa-circle-check mr-1"></i>Verified
+                                    <span class="px-2.5 py-1 bg-emerald-500 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-md" x-text="$store.i18n.t('enrollments.completed')">
+                                        Verified
                                     </span>
                                 </div>
                             </div>
@@ -60,11 +60,11 @@
                             <!-- Certificate Details -->
                             <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
                                 <div class="space-y-1.5">
-                                    <span class="text-[10px] font-bold text-indigo-650 uppercase tracking-wider block">Achievement Awarded</span>
+                                    <span class="text-[10px] font-bold text-indigo-650 uppercase tracking-wider block" x-text="$store.i18n.t('home.crypto_cert')">Achievement Awarded</span>
                                     <h3 class="text-lg font-bold text-slate-800 leading-snug" x-text="item.course_title"></h3>
                                     
                                     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 font-medium pt-2">
-                                        <span><i class="fa-solid fa-calendar mr-1.5 text-slate-350"></i>Issued on <span class="font-semibold text-slate-500" x-text="formatDate(item.issued_at)"></span></span>
+                                        <span><i class="fa-solid fa-calendar mr-1.5 text-slate-350"></i><span x-text="$store.i18n.t('certificates.issue_date')">Issued on</span> <span class="font-semibold text-slate-500" x-text="formatDate(item.issued_at)"></span></span>
                                         <span><i class="fa-solid fa-key mr-1.5 text-slate-350"></i>ID: <span class="font-mono text-[10px] text-slate-400 select-all" x-text="item.certificate_code.substring(0,8) + '...'"></span></span>
                                     </div>
                                 </div>
@@ -73,20 +73,20 @@
                                     <template x-if="item.pdf_url">
                                         <button @click="downloadCertificate(item)" 
                                                 class="flex-grow flex items-center justify-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-md shadow-indigo-150 transition">
-                                            <i class="fa-solid fa-cloud-arrow-down mr-1.5"></i>Download PDF
+                                            <i class="fa-solid fa-cloud-arrow-down mr-1.5"></i><span x-text="$store.i18n.t('certificates.download_pdf')">Download PDF</span>
                                         </button>
                                     </template>
                                     <template x-if="!item.pdf_url">
                                         <button disabled 
                                                 class="flex-grow flex items-center justify-center px-4 py-2.5 bg-slate-100 text-slate-400 font-bold rounded-xl text-xs cursor-not-allowed border border-slate-200">
-                                            <i class="fa-solid fa-spinner animate-spin mr-1.5"></i>PDF Processing
+                                            <i class="fa-solid fa-spinner animate-spin mr-1.5"></i><span>PDF Processing</span>
                                         </button>
                                     </template>
                                     
                                     <a :href="`${CONFIG.API_BASE_URL}/certificates/verify/${item.certificate_code}`" 
                                        target="_blank" 
                                        class="px-3.5 py-2.5 border border-slate-200 text-slate-500 font-bold rounded-xl text-xs hover:bg-slate-50 transition"
-                                       title="Verify Certificate">
+                                       :title="$store.i18n.t('certificates.verify_online')">
                                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     </a>
                                 </div>

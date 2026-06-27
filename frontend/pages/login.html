@@ -27,28 +27,28 @@
         <div class="max-w-md w-full space-y-8 glass-panel p-8 md:p-10 rounded-3xl border border-white shadow-2xl relative z-10">
             <div class="text-center">
                 <img src="../assets/logo.png" alt="MG Academy Logo" class="mx-auto h-12 w-auto mb-4">
-                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Welcome Back</h2>
-                <p class="mt-2 text-sm text-slate-500">Sign in to your learning dashboard</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900" x-text="$store.i18n.t('auth.sign_in_title')">Welcome Back</h2>
+                <p class="mt-2 text-sm text-slate-500" x-text="$store.i18n.t('auth.sign_in_subtitle')">Sign in to your learning dashboard</p>
             </div>
             
             <form class="mt-8 space-y-6" @submit.prevent="submitForm()">
                 <div class="space-y-4">
                     <div>
-                        <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Email Address</label>
+                        <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.email_label')">Email Address</label>
                         <div class="mt-1 relative">
                             <input id="email" 
                                    type="email" 
                                    x-model="email"
                                    required 
                                    placeholder="student@academy.com" 
-                                   class="w-full px-4 py-3 pl-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
-                            <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                                   class="w-full px-4 py-3 ps-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                            <i class="fa-solid fa-envelope absolute start-3.5 top-3.5 text-slate-400 text-sm"></i>
                         </div>
                     </div>
-
+ 
                     <div>
                         <div class="flex justify-between items-center">
-                            <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Password</label>
+                            <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider" x-text="$store.i18n.t('auth.password_label')">Password</label>
                         </div>
                         <div class="mt-1 relative">
                             <input id="password" 
@@ -56,24 +56,25 @@
                                    x-model="password"
                                    required 
                                    placeholder="••••••••" 
-                                   class="w-full px-4 py-3 pl-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                                   class="w-full px-4 py-3 ps-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-sm transition">
+                            <i class="fa-solid fa-lock absolute start-3.5 top-3.5 text-slate-400 text-sm"></i>
                         </div>
                     </div>
                 </div>
-
+ 
                 <div>
                     <button type="submit" 
-                            class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 transform hover:-translate-y-0.5">
+                            class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 transform hover:-translate-y-0.5"
+                            x-text="$store.i18n.t('nav.sign_in')">
                         Sign In
                     </button>
                 </div>
             </form>
-
+ 
             <div class="text-center mt-6">
                 <p class="text-sm text-slate-500">
-                    Don't have an account? 
-                    <a href="../pages/register.html" class="font-bold text-indigo-600 hover:text-indigo-800 transition">Create Account</a>
+                    <span x-text="$store.i18n.t('auth.dont_have_acct')">Don't have an account?</span> 
+                    <a href="../pages/register.html" class="font-bold text-indigo-600 hover:text-indigo-800 transition" x-text="$store.i18n.t('auth.register_title')">Create Account</a>
                 </p>
             </div>
         </div>

@@ -36,8 +36,8 @@
     <main class="flex-grow max-w-xl mx-auto px-4 py-16 w-full flex flex-col justify-center animate-fade-in">
         <div class="text-center mb-8">
             <i class="fa-solid fa-award text-5xl text-indigo-600 mb-4 animate-pulse-soft"></i>
-            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Certificate Verification</h1>
-            <p class="text-slate-500 text-sm mt-2">Enter the verification code to validate credentials issued by MG-Academy.</p>
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900" x-text="$store.i18n.t('verify.title')">Certificate Verification</h1>
+            <p class="text-slate-500 text-sm mt-2" x-text="$store.i18n.t('verify.subtitle')">Enter the verification code to validate credentials issued by MG-Academy.</p>
         </div>
 
         <!-- Input Box -->
@@ -45,15 +45,15 @@
             <div class="relative">
                 <input type="text" 
                        x-model="code"
-                       placeholder="Enter Certificate UUID Code" 
-                       class="w-full px-4 py-3 pl-11 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-inner uppercase tracking-wider font-semibold transition">
-                <i class="fa-solid fa-key absolute left-4 top-4 text-slate-400 text-sm"></i>
+                       :placeholder="$store.i18n.t('verify.uuid_placeholder')" 
+                       class="w-full px-4 py-3 ps-11 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white shadow-inner uppercase tracking-wider font-semibold transition">
+                <i class="fa-solid fa-key absolute start-4 top-4 text-slate-400 text-sm"></i>
             </div>
             
             <button @click="verify()" 
                     :disabled="loading"
                     class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md transition disabled:opacity-55"
-                    x-text="loading ? 'Verifying...' : 'Verify Certificate'">
+                    x-text="loading ? $store.i18n.t('verify.btn') + '...' : $store.i18n.t('verify.btn')">
             </button>
         </div>
 
@@ -65,9 +65,9 @@
              style="display: none;"
              class="p-6 rounded-2xl border text-center shadow-lg bg-white"
              :class="{
-                 'border-emerald-200 bg-emerald-50 text-emerald-900': result && result.status === 'valid',
-                 'border-rose-200 bg-rose-50 text-rose-900': result && result.status === 'revoked'
-             }">
+                  'border-emerald-200 bg-emerald-50 text-emerald-900': result && result.status === 'valid',
+                  'border-rose-200 bg-rose-50 text-rose-900': result && result.status === 'revoked'
+              }">
             <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl mx-auto mb-4"
                  :class="{
                      'bg-emerald-100 text-emerald-600': result && result.status === 'valid',
@@ -76,15 +76,15 @@
                 <i :class="result && result.status === 'valid' ? 'fa-solid fa-check-double' : 'fa-solid fa-ban'"></i>
             </div>
             
-            <h3 class="text-lg font-bold" x-text="result && result.status === 'valid' ? 'Verified Credential' : 'Revoked Certificate'"></h3>
+            <h3 class="text-lg font-bold" x-text="result && result.status === 'valid' ? $store.i18n.t('verify.result_valid') : $store.i18n.t('verify.result_invalid')"></h3>
             
             <div class="mt-4 space-y-2 text-left text-sm border-t border-slate-200/50 pt-4">
-                <div class="flex justify-between"><span class="text-slate-500">Student ID:</span><span class="font-semibold text-slate-800" x-text="result ? result.user_id : ''"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Course ID:</span><span class="font-semibold text-slate-800" x-text="result ? result.course_id : ''"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Status:</span><span class="font-bold uppercase tracking-wider text-xs px-2 py-0.5 rounded" 
+                <div class="flex justify-between"><span class="text-slate-500" x-text="$store.i18n.t('verify.student') + ' ID:'">Student ID:</span><span class="font-semibold text-slate-800" x-text="result ? result.user_id : ''"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500" x-text="$store.i18n.t('verify.course') + ' ID:'">Course ID:</span><span class="font-semibold text-slate-800" x-text="result ? result.course_id : ''"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500" x-text="$store.i18n.t('enrollments.status') + ':'">Status:</span><span class="font-bold uppercase tracking-wider text-xs px-2 py-0.5 rounded" 
                                                                                                     :class="result && result.status === 'valid' ? 'bg-emerald-200 text-emerald-800' : 'bg-rose-200 text-rose-800'"
                                                                                                     x-text="result ? result.status : ''"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Validation Date:</span><span class="font-semibold text-slate-800" x-text="result ? helpers.formatDate(result.validation_time) : ''"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500" x-text="$store.i18n.t('verify.issued_at') + ':'">Validation Date:</span><span class="font-semibold text-slate-800" x-text="result ? helpers.formatDate(result.validation_time) : ''"></span></div>
             </div>
         </div>
     </main>

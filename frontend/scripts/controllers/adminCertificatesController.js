@@ -19,6 +19,7 @@ window.adminCertificatesController = function() {
         totalPages: 1,
         limit: 10,
         helpers: helpers,
+        CONFIG: CONFIG,
         pdfFile: null,
         pdfFileName: '',
         searchQuery: '',

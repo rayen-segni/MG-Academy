@@ -86,7 +86,11 @@
                                         <span class="md:hidden text-xs font-bold text-slate-400 uppercase tracking-wider">Verification Code</span>
                                         <div class="flex flex-col text-right md:text-left">
                                             <span class="font-bold text-slate-800 dark:text-slate-200 font-mono text-xs" x-text="cert.certificate_code"></span>
-                                            <a @click.prevent="downloadQRCode(cert)" href="#" class="text-xs text-indigo-500 hover:underline mt-0.5 cursor-pointer">Verification QR Code</a>
+                                            <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                                                <a @click.prevent="downloadQRCode(cert)" href="#" class="text-xs text-indigo-500 hover:underline cursor-pointer">Verification QR Code</a>
+                                                <span class="text-slate-350 dark:text-slate-600 text-xs">•</span>
+                                                <a :href="`${CONFIG.API_BASE_URL}/certificates/verify/${cert.certificate_code}`" target="_blank" class="text-xs text-indigo-500 hover:underline cursor-pointer">Verify Link</a>
+                                            </div>
                                         </div>
                                     </td>
 

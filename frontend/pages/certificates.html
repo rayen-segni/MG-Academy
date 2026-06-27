@@ -83,14 +83,12 @@
                                         </button>
                                     </template>
                                     
-                                    <template x-if="item.pdf_url">
-                                        <a :href="helpers.getMediaUrl(item.pdf_url)" 
-                                           target="_blank" 
-                                           class="px-3.5 py-2.5 border border-slate-200 text-slate-500 font-bold rounded-xl text-xs hover:bg-slate-50 transition"
-                                           title="View PDF in New Tab">
-                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                        </a>
-                                    </template>
+                                    <a :href="`${CONFIG.API_BASE_URL}/certificates/verify/${item.certificate_code}`" 
+                                       target="_blank" 
+                                       class="px-3.5 py-2.5 border border-slate-200 text-slate-500 font-bold rounded-xl text-xs hover:bg-slate-50 transition"
+                                       title="Verify Certificate">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
                                 </div>
                             </div>
                         </div>

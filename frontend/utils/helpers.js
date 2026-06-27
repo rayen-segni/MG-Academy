@@ -7,19 +7,19 @@ export const helpers = {
     
     getMediaUrl(path) {
         if (!path) return '';
+        
+        // Extract the actual uploads path, stripping any /v1 prefix or leading slashes
+        const uploadsMatch = path.match(/(?:\/v1)?\/?(uploads\/.*)/);
+        if (uploadsMatch) {
+            // uploadsMatch[1] contains 'uploads/...'
+            return `${CONFIG.MEDIA_BASE_URL}/${uploadsMatch[1]}`;
+        }
+
         try {
             const urlObj = new URL(path);
-            // If it's an absolute URL but points to uploads, replace the origin
-            if (urlObj.pathname.startsWith('/uploads')) {
-                return CONFIG.MEDIA_BASE_URL + urlObj.pathname;
-            }
-            return path; // External URLs (like unsplash placeholders) remain intact
+            return path; // External URLs remain intact
         } catch (e) {
-            // It's a relative path
-            if (path.startsWith('/uploads')) {
-                return CONFIG.MEDIA_BASE_URL + path;
-            }
-            return path;
+            return path; // Fallback for other relative paths
         }
     },
     

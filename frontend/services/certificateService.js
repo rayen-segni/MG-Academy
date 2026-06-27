@@ -24,7 +24,7 @@ export const certificateService = {
     },
     
     async verifyCertificate(code) {
-        return await apiClient.get(`/certificates/verify/${code}`);
+        return await apiClient.get(`/certificates/api/verify/${code}`);
     },
     
     async updateCertificate(userId, courseId, status = null, pdfUrl = null) {

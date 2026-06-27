@@ -126,7 +126,7 @@ def list_certificates_admin(
         return cur.fetchall()
 
 
-@router.get("/certificates/verify/{code}", response_model=schemas.VerifyResponse)
+@router.get("/certificates/api/verify/{code}", response_model=schemas.VerifyResponse)
 def verify_certificate(code: str, db: Connection = Depends(database.get_db)):
     with db.cursor(row_factory=dict_row) as cur:
         cur.execute("SELECT user_id, course_id, status FROM certificates WHERE certificate_code = %s;", (code,))
@@ -203,6 +203,7 @@ def update_certificate_admin(
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Failed to update certificate")
 
 
+@router.get("/certificates/verify/{code}", response_class=HTMLResponse)
 @public_router.get("/certificates/verify/{code}", response_class=HTMLResponse)
 def verify_certificate_html(code: str, request: Request, db: Connection = Depends(database.get_db)):
     with db.cursor(row_factory=dict_row) as cur:
@@ -246,6 +247,10 @@ def verify_certificate_html(code: str, request: Request, db: Connection = Depend
 
         issued_date_str = cert["issued_at"].strftime("%B %d, %Y")
         
+        pdf_url = cert["pdf_url"]
+        if pdf_url and "uploads/" in pdf_url:
+            pdf_url = "/uploads/" + pdf_url.split("uploads/")[-1]
+            
         return templates.TemplateResponse(
             request=request,
             name="verify_certificate.html",
@@ -258,7 +263,7 @@ def verify_certificate_html(code: str, request: Request, db: Connection = Depend
                 "course_description": cert["course_description"],
                 "issued_at": issued_date_str,
                 "certificate_code": cert["certificate_code"],
-                "pdf_url": cert["pdf_url"] or None
+                "pdf_url": pdf_url or None
             }
         )
 

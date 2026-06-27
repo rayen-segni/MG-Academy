@@ -183,9 +183,7 @@ window.adminCertificatesController = function() {
             const email = cert.user_email || 'user';
             const slug = cert.course_slug || 'course';
             const filename = `${email}-${slug}.png`;
-            const url = cert.certification_url.startsWith('http') 
-                ? cert.certification_url 
-                : `${CONFIG.MEDIA_BASE_URL}/${cert.certification_url}`;
+            const url = window.helpers.getMediaUrl(cert.certification_url);
 
             try {
                 const response = await fetch(url);

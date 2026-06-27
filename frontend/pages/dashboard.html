@@ -78,7 +78,7 @@
 
                 <div x-show="!loading && enrollments.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-6" style="display: none;">
                     <template x-for="item in enrollments">
-                        <a :href="helpers.getBasePath() + '/pages/course-details.html?slug=' + item.slug" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover-card flex items-center justify-between block transition hover:border-indigo-200">
+                        <a :href="CONFIG.PATHS.ENROLLMENTS" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover-card flex items-center justify-between block transition hover:border-indigo-200">
                             <div class="space-y-1">
                                 <h3 class="text-lg font-bold text-slate-800" x-text="item.title"></h3>
                                 <p class="text-xs text-slate-400 font-semibold" x-text="'Enrolled'"></p>

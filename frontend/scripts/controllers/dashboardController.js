@@ -1,6 +1,7 @@
 import { enrollmentService } from "../../services/enrollmentService.js";
 import { certificateService } from "../../services/certificateService.js";
 import { helpers } from "../../utils/helpers.js";
+import { CONFIG } from "../../config.js";
 
 window.dashboardController = function() {
     return {
@@ -10,6 +11,7 @@ window.dashboardController = function() {
         activeStatus: 'Active',
         loading: true,
         helpers: helpers,
+        CONFIG: CONFIG,
         
         async init() {
             try {

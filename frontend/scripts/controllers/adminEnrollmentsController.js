@@ -1,6 +1,7 @@
 import { enrollmentService } from "../../services/enrollmentService.js";
 import { userService } from "../../services/userService.js";
 import { courseService } from "../../services/courseService.js";
+import { certificateService } from "../../services/certificateService.js";
 import { helpers } from "../../utils/helpers.js";
 import { notifications } from "../../utils/notifications.js";
 
@@ -116,6 +117,26 @@ window.adminEnrollmentsController = function() {
             }));
         },
         
+        confirmIssueCertificate(userId, courseId, userName, courseTitle) {
+            window.dispatchEvent(new CustomEvent('open-modal', {
+                detail: {
+                    title: 'Issue Certificate',
+                    message: `Are you sure you want to issue a certificate to ${userName} for the course "${courseTitle}"?`,
+                    onConfirm: async () => {
+                        try {
+                            window.Alpine.store('app').setLoading(true);
+                            await certificateService.issueCertificate(userId, courseId);
+                            notifications.success("Certificate issued successfully! You can manage it on the Certificates page.");
+                        } catch (error) {
+                            notifications.error(error.message || "Failed to issue certificate. Does it already exist?");
+                        } finally {
+                            window.Alpine.store('app').setLoading(false);
+                        }
+                    }
+                }
+            }));
+        },
+
         async changePage() {
             await this.fetchEnrollments();
         }

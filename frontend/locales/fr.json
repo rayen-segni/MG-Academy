@@ -131,7 +131,10 @@
     "last_name": "Nom",
     "confirm_pwd": "Confirmer le mot de passe",
     "already_member": "Déjà membre ?",
-    "register_btn": "S'inscrire et commencer à apprendre"
+    "register_btn": "S'inscrire et commencer à apprendre",
+    "lockout_title": "Sécurité Verrouillée",
+    "lockout_desc": "Trop de tentatives de connexion échouées. Pour protéger votre compte, la connexion a été temporairement désactivée.",
+    "lockout_footer": "Votre adresse IP est temporairement limitée."
   },
   "catalog": {
     "title": "Catalogue de cours",

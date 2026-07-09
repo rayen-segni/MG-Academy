@@ -134,7 +134,10 @@
     "last_name": "Last Name",
     "confirm_pwd": "Confirm Password",
     "already_member": "Already a member?",
-    "register_btn": "Register & Start Learning"
+    "register_btn": "Register & Start Learning",
+    "lockout_title": "Security Lockout",
+    "lockout_desc": "Too many failed login attempts. To protect your account, login has been temporarily disabled.",
+    "lockout_footer": "Your IP address is temporarily throttled."
   },
   "catalog": {
     "title": "Courses Catalog",

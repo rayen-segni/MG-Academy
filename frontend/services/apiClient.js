@@ -66,11 +66,21 @@ export const apiClient = {
             // Handle error response messages
             if (!response.ok) {
                 let errorMessage = `HTTP error! status: ${response.status}`;
+                let errBody = null;
                 try {
-                    const errBody = await response.json();
-                    errorMessage = errBody.detail || errorMessage;
+                    errBody = await response.json();
+                    if (errBody && errBody.detail) {
+                        errorMessage = typeof errBody.detail === 'string' 
+                            ? errBody.detail 
+                            : (errBody.detail.message || JSON.stringify(errBody.detail));
+                    }
                 } catch {}
-                throw new Error(errorMessage);
+                const error = new Error(errorMessage);
+                error.status = response.status;
+                if (errBody && errBody.detail) {
+                    error.detail = errBody.detail;
+                }
+                throw error;
             }
             
             if (response.status === 204) {

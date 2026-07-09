@@ -1,9 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 from psycopg import Connection
 from app import database
 from .. import schemas, database, oauth2
 from app.utils import hash_password, verify_password
+from app.limiter import limiter
 
 
 router = APIRouter(
@@ -12,9 +13,29 @@ router = APIRouter(
 )
 
 @router.post("/", status_code=status.HTTP_200_OK, response_model=schemas.Token)
-def login(user_credentials: OAuth2PasswordRequestForm = Depends(),
+def login(request: Request,
+            user_credentials: OAuth2PasswordRequestForm = Depends(),
             db: Connection = Depends(database.get_db)):
     
+    # Extract client IP
+    forwarded_for = request.headers.get("x-forwarded-for")
+    if forwarded_for:
+        client_ip = forwarded_for.split(",")[0].strip()
+    else:
+        client_ip = request.client.host if request.client else "127.0.0.1"
+
+    # Check rate limit
+    is_allowed, retry_after = limiter.check_rate_limit(client_ip)
+    if not is_allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail={
+                "message": "Too many login attempts. Please try again later.",
+                "retry_after": retry_after
+            },
+            headers={"Retry-After": str(retry_after)}
+        )
+
     query = """SELECT u.id id, u.password password, u.is_active, r.name role
     FROM users u 
     INNER JOIN roles r ON r.id = u.role_id 
@@ -36,6 +57,9 @@ def login(user_credentials: OAuth2PasswordRequestForm = Depends(),
 
         access_token = oauth2.create_access_token(data={"user_id": user.id, "role": user.role})
         refresh_token = oauth2.create_refresh_token(data={"user_id": user.id, "role": user.role})
+
+        # Reset rate limiter on successful login
+        limiter.reset_attempts(client_ip)
 
         return {"access_token": access_token, "refresh_token": refresh_token, "token_type": "bearer"}
 
